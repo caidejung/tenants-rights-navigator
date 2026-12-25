@@ -1,7 +1,8 @@
+import { Print } from "./Print"
 import { Preparation } from "./Preparation"
 import { Guidance } from "./Guidance"
 import { usePublication } from "./data"
-import { MapPin, Printer } from "lucide-react"
+import { MapPin } from "lucide-react"
 import { IssueChoice, MoreIssues, LocationChoice, type Choices } from "./Choices"
 import { NationalLinks } from "./ui"
 
@@ -63,10 +64,7 @@ export function Navigator({ choices }: { choices: Choices }) {
         </section>
         <NationalLinks />
       </div>
-      <button className="text-link" onClick={() => window.print()}>
-        <Printer />
-        Print this summary
-      </button>
+      <Print feed="guidance" rows={feed.data} retry={feed.retry} />
     </div>
   )
 }

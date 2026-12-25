@@ -97,3 +97,13 @@ test("mismatched geographic editions prevent false matches", async ({ page }) =>
   await expect(page.getByRole("alert")).toContainText("Location data changed")
   await expect(page.getByRole("article")).toHaveCount(0)
 })
+test("R29 prevents printing withdrawn listings", async ({ page }) => {
+  let active = true
+  await page.route("**/api/resources", (r) => r.fulfill({ json: active ? [item] : [] }))
+  await page.goto("/#resources")
+  await expect(page.getByRole("article")).toBeVisible()
+  active = false
+  await page.getByText("Print this summary").click()
+  await expect(page.getByText(/no verified listings/)).toBeVisible()
+  await expect(page.getByRole("article")).toHaveCount(0)
+})
