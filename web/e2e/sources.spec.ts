@@ -42,3 +42,19 @@ test("a state directory cannot crowd out a relevant federal section", async ({ p
   await page.getByLabel("Rental issue").selectOption("I01")
   await expect(page.locator(".source-list a").first()).toHaveAttribute("href", /t_i_r.pdf#page=23$/)
 })
+
+test("section history is searchable without leaving the site", async ({ page }) => {
+  await page.route("**/api/sources", async (route) => {
+    const data = await (await route.fetch()).json()
+    data[0].credits = ["test-credit"]
+    await route.fulfill({ json: data })
+  })
+  await page.goto("/#sources")
+  await page.getByRole("searchbox").fill("test-credit")
+  await page.getByText("Public laws cited for this section").click()
+  await expect(page.getByText("Pub. L. test-credit")).toBeVisible()
+  await expect(page.getByText("Read the full source credit")).toHaveAttribute(
+    "href",
+    "https://uscode.house.gov/us/usc/t42/s3604/#sourcecredit",
+  )
+})

@@ -40,10 +40,15 @@ def test_source_feed(client, db):
 
     assert len({r.area for r in HUD}) == 51
     assert all(r.url.startswith("https://www.hud.gov/states/") for r in HUD)
-    record(db, INDEX[0].url.split("#")[0], Snapshot("private fingerprint", "test cutoff"))
+    record(
+        db,
+        INDEX[0].url.split("#")[0],
+        Snapshot("private fingerprint", "test cutoff", ["test-credit"]),
+    )
     result = client.get("/api/sources")
     assert "private fingerprint" not in result.text
     assert result.json()[0]["currency"] == "test cutoff"
+    assert result.json()[0]["credits"] == ["test-credit"]
     assert result.json()[-1]["outcome"] == "manual"
     assert client.get("/api/guidance").json() == []
 

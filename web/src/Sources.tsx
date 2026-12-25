@@ -23,6 +23,19 @@ function Entry({ page }: { page: SourcePage }) {
       </External>
       <p>{r.issuer}</p>
       {currency && <p className="small">{currency}</p>}
+      {r.area === "US" && page.credits?.length ? (
+        <details>
+          <summary>Public laws cited for this section</summary>
+          <p>
+            Numbers found in the publisher’s source credit for the full section. Check the original
+            for dates and amendments.
+          </p>
+          <p>{page.credits.map((id) => "Pub. L. " + id).join(", ")}</p>
+          <External href={r.url.split("#")[0] + "#sourcecredit"}>
+            Read the full source credit
+          </External>
+        </details>
+      ) : null}
       {last_change && (
         <p>Page change detected {last_change.slice(0, 10)}. Check the original for updates.</p>
       )}
@@ -63,7 +76,7 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
     Number(entry.reference.issues.some((id) => selected.includes(id)))
   const query = normalize(q)
   const matches = (sources.data ?? [])
-    .filter(({ reference: r }) => {
+    .filter(({ reference: r, credits }) => {
       const scope = r.area === "US" || r.area === choices.city || r.area === state
       return (
         (all ||
@@ -79,6 +92,7 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
                 r.title,
                 r.issuer,
                 r.citation,
+                ...(credits ?? []).map((id) => "Public Law Pub L " + id),
                 ...(choices.topics.data ?? [])
                   .filter((t) => r.issues.includes(t.code))
                   .flatMap((t) => [t.title, ...t.terms]),

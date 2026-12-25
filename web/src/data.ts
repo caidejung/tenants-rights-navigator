@@ -79,6 +79,7 @@ export interface SourcePage {
   observed: string | null
   outcome: string
   currency: string | null
+  credits: string[] | null
   last_change: string | null
 }
 export interface City {

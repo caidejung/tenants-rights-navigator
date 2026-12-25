@@ -246,6 +246,7 @@ class SourcePage(BaseModel):
     outcome: str
     currency: str | None
     last_change: datetime | None
+    credits: list[str] | None
 
 
 @app.get("/api/sources")
@@ -256,12 +257,15 @@ def sources(db: DB) -> list[SourcePage]:
     for ref in (*INDEX, *HUD):
         observation = checks.get(urldefrag(ref.url).url)
         check, change = observation or (None, None)
+        status = check_status(check, now) if ref in INDEX else "manual"
+        current = check if status in {"initial", "changed", "unchanged"} else None
         result.append(
             SourcePage(
                 reference=ref,
                 observed=check.observed if check else None,
-                outcome=check_status(check, now) if ref in INDEX else "manual",
-                currency=check.currency if check and check_status(check, now) != "stale" else None,
+                outcome=status,
+                currency=current.currency if current else None,
+                credits=current.credits if current else None,
                 last_change=change,
             )
         )
