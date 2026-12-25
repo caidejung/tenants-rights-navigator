@@ -13,6 +13,9 @@ for (const route of ["home", "navigator", "issues", "resources"]) {
         .analyze()
       expect(issues.violations.map((v) => [v.id, v.nodes[0].target])).toEqual([])
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+      await page.setViewportSize({ width: 390, height: 844 })
+      await page.addStyleTag({ content: ":root {font-size: 225% !important}" })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
     },
   )
 }

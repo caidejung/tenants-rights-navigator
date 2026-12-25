@@ -7,7 +7,7 @@
 }
 .choice > button,
 .select-icon select {
-  height: 56px;
+  min-height: max(56px, 2.2rem);
   width: 100%;
   background: white;
   border-radius: 7px;
@@ -51,7 +51,7 @@
 }
 .select-icon svg {
   position: absolute;
-  top: 16px;
+  top: calc(50% - 12px);
   left: 15px;
   pointer-events: none;
 }

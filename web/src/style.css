@@ -11,7 +11,7 @@
   --serif: "Source Serif 4 Variable", Georgia, serif;
   color: var(--ink);
   font:
-    18px/1.5 "Source Sans 3 Variable",
+    112.5%/1.5 "Source Sans 3 Variable",
     system-ui,
     sans-serif;
   background: #fff;
@@ -150,6 +150,7 @@ header {
   left: 10px;
 }
 .page {
+  grid-template-columns: minmax(0, 1fr);
   padding-block: clamp(30px, 5vw, 66px);
   display: grid;
   gap: 24px;
@@ -298,7 +299,7 @@ select,
   border: 1px solid #78918d;
   background: white;
   border-radius: 7px;
-  height: 54px;
+  height: max(54px, 2.2rem);
   width: 100%;
   padding: 0 14px;
   font-weight: 400;
@@ -427,6 +428,7 @@ details p {
     overflow-wrap: anywhere;
   }
   .page {
+    grid-template-columns: minmax(0, 1fr);
     padding: 0;
   }
 }
@@ -441,5 +443,39 @@ footer .row {
   .clear,
   .result .primary {
     display: none;
+  }
+}
+
+.page > *,
+.fields > *,
+.input,
+.result,
+.national,
+.group {
+  min-width: 0;
+}
+.row {
+  flex-wrap: wrap;
+}
+h1,
+h2,
+h3,
+summary,
+button,
+a,
+p,
+li,
+label {
+  overflow-wrap: anywhere;
+}
+.fields .input {
+  width: 100%;
+}
+.dialog-inner {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 600px) {
+  .brand {
+    max-width: min(100%, max(175px, 8rem));
   }
 }
