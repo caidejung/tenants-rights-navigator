@@ -29,3 +29,18 @@ test("J05 browses and follows a topic without a location", async ({ page }) => {
   await expect(page.locator(".context")).toContainText("No location selected")
   await expect(page.getByLabel("Rental issue")).toHaveValue("I17")
 })
+
+test("J01 distinguishes an outage from a coverage gap and keeps the search", async ({ page }) => {
+  await page.route("**/api/resources", (route) => route.abort())
+  await page.goto("/#resources")
+  await page.getByRole("searchbox").fill("rent assistance")
+  await expect(page.getByText(/couldn’t load the directory/)).toBeVisible()
+  await expect(page.getByRole("link", { name: /Help paying rent/ })).toBeVisible()
+  await expect(page.getByRole("link", { name: /Landlord complaints/ })).toHaveCount(0)
+  await page.unroute("**/api/resources")
+  await page.getByRole("button", { name: "Try again" }).click()
+  await expect(page.getByText(/no verified listings/)).toBeVisible()
+  await expect(page.getByRole("searchbox")).toHaveValue("rent assistance")
+  await page.getByText("Clear search and issue").click()
+  await expect(page.getByRole("link", { name: /Landlord complaints/ })).toBeVisible()
+})

@@ -95,7 +95,7 @@ export function Directory({ choices }: { choices: Choices }) {
             </>
           )}
         </section>
-        <NationalLinks />
+        <NationalLinks query={query} />
       </div>
     </div>
   )

@@ -75,7 +75,34 @@ export function External({ href, children }: { href: string; children: ReactNode
     </a>
   )
 }
-export function NationalLinks() {
+const startingPoints = [
+  {
+    href: "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
+    label: "Find legal aid · Legal Services Corporation",
+    terms: "lawyer attorney eviction notice court help lsc",
+  },
+  {
+    href: "https://www.usa.gov/emergency-pay-rent",
+    label: "Help paying rent · USA.gov",
+    terms: "rent assistance back rent payment financial aid",
+  },
+  {
+    href: "https://www.usa.gov/tenant-rights",
+    label: "Landlord complaints · USA.gov",
+    terms: "rental dispute tenant rights maintenance repairs",
+  },
+  {
+    href: "https://www.usa.gov/emergency-housing",
+    label: "Emergency housing · USA.gov",
+    terms: "shelter homeless 211 immediate help",
+  },
+]
+export function NationalLinks({ query = "" }: { query?: string }) {
+  const words = query.toLowerCase().trim().split(/\s+/)
+  const matches = startingPoints.filter(({ label, terms }) =>
+    words.every((w) => (label.toLowerCase() + " " + terms).includes(w)),
+  )
+  const filtered = matches.length > 0 && matches.length < startingPoints.length
   return (
     <section className="national">
       <h2>National starting points</h2>
@@ -83,12 +110,21 @@ export function NationalLinks() {
         These links open other websites. Check availability and eligibility directly with the
         provider.
       </p>
-      <External href="https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help">
-        Find legal aid · Legal Services Corporation
-      </External>
-      <External href="https://www.usa.gov/emergency-pay-rent">Help paying rent · USA.gov</External>
-      <External href="https://www.usa.gov/tenant-rights">Landlord complaints · USA.gov</External>
-      <External href="https://www.usa.gov/emergency-housing">Emergency housing · USA.gov</External>
+      {query.trim() && (
+        <p role="status">
+          {matches.length
+            ? matches.length +
+              " national " +
+              (matches.length === 1 ? "link matches" : "links match") +
+              " your search."
+            : "No matching national links. Showing all starting points."}
+        </p>
+      )}
+      {(filtered ? matches : startingPoints).map((link) => (
+        <External key={link.href} href={link.href}>
+          {link.label}
+        </External>
+      ))}
     </section>
   )
 }
