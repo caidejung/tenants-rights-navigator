@@ -1,16 +1,29 @@
+from datetime import datetime
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
-from sqlalchemy import select, text
+from pydantic import BaseModel, HttpUrl, ValidationError
+from sqlalchemy import and_, func, select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
 from .db import session
-from .models import Area, Issue, IssueGroup, IssueLink, IssueTerm, Release
+from .models import (
+    Area,
+    Issue,
+    IssueGroup,
+    IssueLink,
+    IssueTerm,
+    Organization,
+    Program,
+    ProgramIssue,
+    Release,
+    Review,
+    ServiceArea,
+)
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 DB = Annotated[Session, Depends(session)]
@@ -105,3 +118,77 @@ def locations(db: DB) -> Locations:
         source=release.source_url,
         areas=[Place.model_validate(a, from_attributes=True) for a, _ in rows],
     )
+
+
+class Resource(BaseModel):
+    title: str
+    organization: str
+    service: str
+    description: str
+    eligibility: str | None
+    website: HttpUrl
+    intake: HttpUrl
+    source: HttpUrl
+    checked_at: datetime
+    issues: list[str]
+    areas: list[str]
+
+
+@app.get("/api/resources")
+def resources(db: DB) -> list[Resource]:
+    latest = (
+        select(Review.program, func.max(Review.checked_at).label("at"))
+        .group_by(Review.program)
+        .subquery()
+    )
+    query = (
+        select(
+            Program,
+            Organization,
+            Review,
+            func.array_agg(ProgramIssue.issue.distinct()),
+            func.array_agg(ServiceArea.code.distinct()),
+        )
+        .join(Organization, Organization.key == Program.operator)
+        .join(latest, latest.c.program == Program.key)
+        .join(Review, and_(Review.program == Program.key, Review.checked_at == latest.c.at))
+        .join(ProgramIssue, ProgramIssue.program == Program.key)
+        .join(ServiceArea, ServiceArea.program == Program.key)
+        .join(Release, Release.edition == ServiceArea.edition)
+        .where(
+            Release.active,
+            Program.withdrawn_at.is_(None),
+            Review.disposition == "approved",
+            Review.checked_at <= func.now(),
+            Review.expires_at > func.now(),
+        )
+        .group_by(Program.key, Organization.key, Review.program, Review.checked_at)
+        .order_by(Program.title, Program.key)
+    )
+    result = []
+    for program, operator, review, topics, areas in db.execute(query):
+        try:
+            links = [
+                HttpUrl(value)
+                for value in (operator.website, program.intake_url, program.evidence_url)
+            ]
+        except ValidationError:
+            continue
+        if any(url.scheme != "https" or url.username or url.password for url in links):
+            continue
+        result.append(
+            Resource(
+                title=program.title,
+                organization=operator.name,
+                service=program.service,
+                description=program.description,
+                eligibility=program.eligibility,
+                website=links[0],
+                intake=links[1],
+                source=links[2],
+                checked_at=review.checked_at,
+                issues=sorted(topics),
+                areas=sorted(areas),
+            )
+        )
+    return result

@@ -43,3 +43,9 @@ def test_only_active_locations(client, db):
     locations = client.get("/api/locations").json()
     assert [a["code"] for a in locations["areas"]] == ["11", "11001"]
     assert "legal" not in locations
+
+
+def test_directory_closed_to_public_writes(client):
+    response = client.get("/api/resources")
+    assert response.status_code == 200 and response.json() == []
+    assert client.post("/api/resources", json={}).status_code == 405
