@@ -35,3 +35,19 @@ it("distinguishes independent browsing from an area match", () => {
   expect(findResources(rows, { ...filters, state: "42" })).toHaveLength(0)
   expect(findResources(rows, { ...filters, state: "34", county: "34013" })).toHaveLength(1)
 })
+it("returns shared referrals once and excludes unrelated and out-of-state entries", () => {
+  const rows = [["I17", "I18"], ["I18"], ["I01"]].map((issues) => ({
+    issues,
+    areas: ["34"],
+  })) as Resource[]
+  const filters = {
+    issue: "I17",
+    selected: ["I17", "I18"],
+    state: "34",
+    county: "",
+    query: "",
+    service: "",
+  }
+  expect(findResources(rows, filters)).toEqual(rows.slice(0, 2))
+  expect(findResources(rows, { ...filters, state: "11" })).toEqual([])
+})
