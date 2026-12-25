@@ -213,3 +213,15 @@ test("J14 Compare accessible mediation routes without implying travel distance",
   await expect(page.getByRole("article")).not.toContainText("miles")
   await expect(page.getByText("Contact the program online")).toBeVisible()
 })
+
+test("J15 Keep rent stabilization questions separate from county recognition", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByLabel("County or equivalent").selectOption("34013")
+  await page.getByText("Apply location").click()
+  await page.getByLabel("Rental issue").selectOption("I44")
+  await expect(page.getByText(/cannot establish city coverage/)).toBeVisible()
+  await expect(page.getByText(/haven’t verified local/)).toBeVisible()
+  await expect(page.locator(".explanation")).toHaveCount(0)
+})
