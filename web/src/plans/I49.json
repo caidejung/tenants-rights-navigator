@@ -1,0 +1,9 @@
+{
+  "prepare": "If you need a place to stay, open Urgent help. Note when access stopped and any explanation you received.",
+  "missing": "If your rental papers are inside, describe any other way you can show where you live.",
+  "questions": [
+    "Who can help me explore safe ways to regain access promptly?",
+    "How can I ask for urgent access to essential items?"
+  ],
+  "followUp": { "if": "Are belongings missing or being held elsewhere?", "issue": "I34" }
+}
