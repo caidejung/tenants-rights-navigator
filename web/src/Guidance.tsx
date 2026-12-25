@@ -1,7 +1,7 @@
 import { Report } from "./Report"
 import type { Choices } from "./Choices"
 import { applicable } from "./coverage"
-import { Evidence } from "./Evidence"
+import { Evidence, utcDate } from "./Evidence"
 import { Status } from "./ui"
 import { usePublication } from "./data"
 
@@ -46,7 +46,7 @@ export function Guidance({
               <strong>Possible next step</strong> — {r.next_step}
             </p>
             <p>
-              Effective from {r.effective.slice(0, 10)} (UTC). Earlier events may follow different
+              Effective from {utcDate(r.effective)} (UTC). Earlier events may follow different
               rules.
             </p>
             <Evidence record={r} />

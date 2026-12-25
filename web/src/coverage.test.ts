@@ -1,3 +1,4 @@
+import { utcDate } from "./Evidence"
 import { expect, it } from "vitest"
 import type { Explanation } from "./data"
 import { applicable } from "./coverage"
@@ -17,4 +18,9 @@ it("limits each level to confirmed scope and active dates", () => {
   expect(find("34", "34013")).toEqual(["US", "34", "34013"])
   expect(find("34", "", "2025-02-01")).toEqual([])
   expect(find("34", "", "2024-12-31")).toEqual([])
+})
+
+it("converts date boundaries across time zones before labeling a review", () => {
+  expect(utcDate("2025-03-01T23:00:00-05:00")).toBe("2025-03-02")
+  expect(utcDate("2025-03-01T01:00:00+08:00")).toBe("2025-02-28")
 })
