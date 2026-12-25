@@ -1,0 +1,9 @@
+{
+  "prepare": "Sort claimed charges by month. Mark any fees and payments you think are missing.",
+  "missing": "Without a ledger, start with the last month you remember paying in full.",
+  "questions": [
+    "How can I check the balance before agreeing to a plan?",
+    "What happens if I cannot keep up with a proposed installment?"
+  ],
+  "followUp": { "if": "Is a payment missing from the balance?", "issue": "I05" }
+}
