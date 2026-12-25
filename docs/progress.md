@@ -53,3 +53,14 @@ Score each area from 0 to 1. Allow roughly a quarter for a tested foundation, ha
 4. Record measured results and remaining risks before another assignment.
 
 See the [roadmap](roadmap.md) for the longer-term research and expansion sequence.
+
+## Next milestone plan
+
+Start from f8eef41 and keep the existing weights. Prioritize the following work in dependency order.
+
+1. Protect new versions, source details, independent decisions, and review cutoffs in PostgreSQL. Retain an audit trail, including withdrawn and superseded records.
+2. Connect approved guidance and program versions to public reads with explicit location and topic boundaries. Exercise positive paths only with isolated test inputs.
+3. Help tenants resolve ambiguous counties, follow overlapping issues, compare contact routes, and check optional criteria privately.
+4. Test stale information, keyboard access, and recovery. Reassess each workstream using the evidence available. Keep real publication contingent on independent human review.
+
+The target is roughly halfway through engineering delivery. Continue to report reviewed geographic, legal, and referral coverage separately.
