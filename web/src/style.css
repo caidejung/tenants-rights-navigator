@@ -363,3 +363,70 @@ details p {
     font-size: 0.87rem;
   }
 }
+
+.controls {
+  padding: 22px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.columns {
+  display: grid;
+  gap: 40px;
+  margin-top: 10px;
+}
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+.result h3 {
+  font-size: 1.2rem;
+  margin-top: 10px;
+}
+.result ul {
+  margin: 0;
+  padding-left: 24px;
+}
+.context {
+  color: var(--teal);
+  font-weight: 620;
+}
+.related {
+  display: grid;
+}
+@media (min-width: 850px) {
+  .columns {
+    grid-template-columns: 1.4fr 1fr;
+    gap: 6vw;
+  }
+  .columns .national {
+    border-left: 1px solid var(--rule);
+    padding-left: 32px;
+    align-self: start;
+  }
+}
+@media print {
+  header,
+  .skip,
+  .controls,
+  button,
+  .related,
+  .result h3:last-of-type {
+    display: none !important;
+  }
+  .columns {
+    display: block;
+  }
+  .national {
+    margin-top: 18px;
+  }
+  .external:after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+  .page {
+    padding: 0;
+  }
+}

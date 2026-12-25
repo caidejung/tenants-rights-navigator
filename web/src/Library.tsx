@@ -1,11 +1,11 @@
 import { useState } from "react"
 import { ChevronDown, Search } from "lucide-react"
-import { usePublicData } from "./data"
+import type { Choices } from "./Choices"
 import { findTopics } from "./filter"
 import { Status } from "./ui"
 
-export function Library() {
-  const { data, failed, retry } = usePublicData("issues")
+export function Library({ choices }: { choices: Choices }) {
+  const { data, failed, retry } = choices.topics
   const [query, search] = useState(""),
     [group, filter] = useState("")
   const topics = findTopics(data ?? [], query).filter((t) => !group || t.group === group)
@@ -73,6 +73,13 @@ export function Library() {
                       </summary>
                       <p>{topic.description}</p>
                       <p>You might search for “{topic.example}”</p>
+                      <a
+                        href="#navigator"
+                        className="text-link"
+                        onClick={() => choices.setIssue(topic.code)}
+                      >
+                        Explore this issue →
+                      </a>
                     </details>
                   ))}
                 </section>

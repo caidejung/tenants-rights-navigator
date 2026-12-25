@@ -1,3 +1,5 @@
+import { useChoices } from "./Choices"
+import { Navigator } from "./Navigator"
 import { Library } from "./Library"
 import { useEffect, useState } from "react"
 import { LifeBuoy } from "lucide-react"
@@ -22,13 +24,14 @@ function Brand() {
     </a>
   )
 }
-const pages = { home: "Home", issues: "Issue library" }
+const pages = { home: "Home", navigator: "Navigator", issues: "Issue library" }
 type Page = keyof typeof pages
 function current(): Page {
   const hash = location.hash.slice(1)
   return Object.hasOwn(pages, hash) ? (hash as Page) : "home"
 }
 export function App() {
+  const choices = useChoices()
   const [page, setPage] = useState(current)
   useEffect(() => {
     function navigate() {
@@ -72,8 +75,10 @@ export function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {page === "issues" ? (
-          <Library />
+        {page === "navigator" ? (
+          <Navigator choices={choices} />
+        ) : page === "issues" ? (
+          <Library choices={choices} />
         ) : (
           <div className="wrap page">
             <h1>Find help with your rental</h1>
