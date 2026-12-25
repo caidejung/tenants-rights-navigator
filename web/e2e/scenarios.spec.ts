@@ -106,3 +106,15 @@ test("J08 Show a shared referral once for dampness and retaliation", async ({ pa
   await expect(page.getByRole("article")).toContainText("mold")
   await expect(page.getByRole("article")).toContainText("complained")
 })
+
+test("J09 Clear a lockout journey on a borrowed phone after urgent help", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I49")
+  await page.getByRole("button", { name: "Urgent help" }).click()
+  await expect(page.getByRole("link", { name: /call 211/ })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await page.getByText("Clear my choices").click()
+  await page.getByRole("link", { name: "Navigator", exact: true }).click()
+  await expect(page.locator(".topic-plan")).toHaveCount(0)
+  await expect(page.getByLabel("Rental issue")).toHaveValue("")
+})
