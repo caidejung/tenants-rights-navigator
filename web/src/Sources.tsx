@@ -1,0 +1,128 @@
+import { useState } from "react"
+import type { Choices } from "./Choices"
+import type { SourcePage } from "./data"
+import { External, Status } from "./ui"
+import { normalize } from "./filter"
+import "./sources.css"
+
+function Entry({ page }: { page: SourcePage }) {
+  const { reference: r, observed, outcome, last_change, currency } = page
+  return (
+    <li>
+      <p className="source-label">
+        {r.area === "US"
+          ? "Federal statute"
+          : r.area.length === 7
+            ? "City office"
+            : r.issuer.includes("Judiciary")
+              ? "State court"
+              : "Government information"}
+      </p>
+      <External href={r.url}>
+        {r.title} · {r.citation}
+      </External>
+      <p>{r.issuer}</p>
+      {currency && <p className="small">{currency}</p>}
+      {last_change && (
+        <p>Page change detected {last_change.slice(0, 10)}. Check the original for updates.</p>
+      )}
+      <p className="small">
+        {outcome === "manual"
+          ? "Check directly with the publisher."
+          : outcome === "unavailable"
+            ? "Automatic check unavailable. Open the official site to confirm."
+            : observed
+              ? "Automated check on " + observed.slice(0, 10) + " (UTC)"
+              : "No automated check yet."}
+      </p>
+    </li>
+  )
+}
+
+export function Sources({ choices, full = false }: { choices: Choices; full?: boolean }) {
+  const { sources, state, selected } = choices
+  const [q, search] = useState("")
+  const [all, browse] = useState(false)
+  const query = normalize(q)
+  const matches = (sources.data ?? [])
+    .filter(({ reference: r }) => {
+      const scope = r.area === "US" || r.area === state
+      return (
+        (all ||
+          (scope &&
+            (!r.issues.length ||
+              !selected.length ||
+              r.issues.some((id) => selected.includes(id))))) &&
+        query
+          .split(" ")
+          .every((term) =>
+            normalize(
+              [
+                r.title,
+                r.issuer,
+                r.citation,
+                ...(choices.topics.data ?? [])
+                  .filter((t) => r.issues.includes(t.code))
+                  .map((t) => t.title),
+              ].join(" "),
+            ).includes(term),
+          )
+      )
+    })
+    .sort((a, b) => b.reference.area.length - a.reference.area.length)
+  return (
+    <section className="source-list">
+      {full ? <h1>Official sources</h1> : <h2>Official sources</h2>}
+      <p>
+        Read the original documents. These links are for research. An automated check cannot
+        establish which law applies or whether assistance is available.
+      </p>
+      {full && (
+        <>
+          <label>
+            Search by topic, publisher, or citation
+            <input
+              type="search"
+              autoComplete="off"
+              value={q}
+              onChange={(e) => search(e.target.value)}
+            />
+          </label>
+          <label className="browse-all">
+            <input type="checkbox" checked={all} onChange={(e) => browse(e.target.checked)} />{" "}
+            Search all locations and issues
+          </label>
+          {!all && (
+            <p>
+              {choices.location ?? "Federal sources only"} ·{" "}
+              {choices.selected.length
+                ? choices.selected
+                    .map((id) => choices.topics.data?.find((t) => t.code === id)?.title)
+                    .join(" · ")
+                : "All issues"}
+              . <a href="#navigator">Change choices</a>
+            </p>
+          )}
+        </>
+      )}
+      {!sources.data ? (
+        <Status {...sources} label="official sources" />
+      ) : (
+        <>
+          {full && <p role="status">{matches.length} sources found</p>}
+          {matches.length === 0 && <p>No source matches these choices. Try a broader search.</p>}
+          <ul>
+            {matches.slice(0, full ? undefined : 3).map((page) => (
+              <Entry key={page.reference.url} page={page} />
+            ))}
+          </ul>
+        </>
+      )}
+      {!full && (
+        <a className="text-link" href="#sources">
+          Search all official sources →
+        </a>
+      )}
+    </section>
+  )
+}

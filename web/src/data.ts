@@ -65,7 +65,22 @@ export interface Resource extends Publication {
   issues: string[]
   areas: string[]
 }
+export interface SourcePage {
+  reference: {
+    title: string
+    citation: string
+    issuer: string
+    url: string
+    area: string
+    issues: string[]
+  }
+  observed: string | null
+  outcome: string
+  currency: string | null
+  last_change: string | null
+}
 interface Endpoints {
+  sources: SourcePage[]
   guidance: Explanation[]
   issues: Topic[]
   locations: Locations

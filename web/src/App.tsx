@@ -1,3 +1,4 @@
+import { Sources } from "./Sources"
 import { Shared } from "./Shared"
 import { Directory } from "./Directory"
 import { useChoices } from "./Choices"
@@ -32,6 +33,7 @@ const pages = {
   navigator: "Navigator",
   issues: "Issue library",
   resources: "Resources",
+  sources: "Sources",
 }
 type Page = keyof typeof pages
 function current(): Page | `referral/${string}` {
@@ -99,7 +101,11 @@ function TenantSession({ clear }: { clear: () => void }) {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {page.startsWith("referral/") ? (
+        {page === "sources" ? (
+          <div className="wrap page">
+            <Sources choices={choices} full />
+          </div>
+        ) : page.startsWith("referral/") ? (
           <Shared key={page} choices={choices} reference={page.slice(9)} />
         ) : page === "resources" ? (
           <Directory choices={choices} />

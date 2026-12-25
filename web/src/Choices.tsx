@@ -8,6 +8,7 @@ import { Dialog, Status } from "./ui"
 export function useChoices() {
   const places = usePublicData("locations")
   const topics = usePublicData("issues")
+  const sources = usePublicData("sources")
   const [state, setState] = useState("")
   const [county, setCounty] = useState("")
   const [selected, select] = useState<string[]>([])
@@ -22,6 +23,7 @@ export function useChoices() {
   return {
     places,
     topics,
+    sources,
     state,
     county,
     issue,

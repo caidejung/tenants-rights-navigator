@@ -1,3 +1,4 @@
+import { Sources } from "./Sources"
 import { Print } from "./Print"
 import { Preparation } from "./Preparation"
 import { Guidance } from "./Guidance"
@@ -62,7 +63,10 @@ export function Navigator({ choices }: { choices: Choices }) {
             Check the resource directory →
           </a>
         </section>
-        <NationalLinks />
+        <div className="result">
+          <NationalLinks />
+          <Sources choices={choices} />
+        </div>
       </div>
       <Print feed="guidance" rows={feed.data} retry={feed.retry} />
     </div>

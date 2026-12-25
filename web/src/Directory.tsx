@@ -1,3 +1,4 @@
+import { Sources } from "./Sources"
 import { Print } from "./Print"
 import { Referral } from "./Referral"
 import { useState } from "react"
@@ -127,7 +128,10 @@ export function Directory({ choices }: { choices: Choices }) {
             </>
           )}
         </section>
-        <NationalLinks query={query} />
+        <div className="result">
+          <NationalLinks query={query} />
+          <Sources choices={choices} />
+        </div>
       </div>
       {results.length > 0 && <Print feed="resources" rows={records.data} retry={records.retry} />}
     </div>
