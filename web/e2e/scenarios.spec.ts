@@ -37,3 +37,16 @@ test("J02 Keep optional screening answers out of requests and browser storage", 
     "unsure",
   )
 })
+
+test("J03 Keep uncertain county selections out of rent increase results", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I01")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByText("Apply location").click()
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("County or equivalent").selectOption("34013")
+  await page.keyboard.press("Escape")
+  await expect(page.locator(".context")).toContainText("New Jersey")
+  await expect(page.getByText(/Which parts of the new amount/)).toBeVisible()
+})
