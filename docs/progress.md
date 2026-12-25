@@ -1,6 +1,40 @@
 # Development progress
 
-## Review and matching milestone · 2026-12-24
+## Public source and place milestone · 2026-12-25
+
+Estimated delivery is **about 60%** of the full product. This planning judgment uses the original weights and gives partial credit for tested local workflows. The [requirements register](product-requirements.md) has 22 Local and 21 Partial entries. A local result carries no certification of legal accuracy, usability, or production readiness.
+
+| Workstream | Weight | Credit within area | Weighted points | Basis |
+| --- | --- | --- | --- | --- |
+| Platform and operations | 15% | 50% | 7.5 | Compiled local preview, database upgrades, and a recurring worker. No maintained hosting or recovery exercise. |
+| Navigation and catalog | 15% | 75% | 11.25 | Issue preparation, related concerns, relevant national links, and searchable citations. A reviewed pilot remains open. |
+| Location | 15% | 75% | 11.25 | Dated county reconciliation, place selection, and county intersections. No boundary succession or complete municipal register. |
+| Directory and matching | 20% | 62.5% | 12.5 | Whole-place matching, public office validation, optional distance ordering, and HUD fallbacks. No approved service records or independent ranking evaluation. |
+| Legal information and review | 20% | 50% | 10 | Official documents, live publication metadata, source change detection, and blocked dependencies. No qualified sign-off on legal explanations. |
+| Access, privacy, and administration | 15% | 50% | 7.5 | Bilingual guide, anonymous browser flows, and print checks. Manual accessibility, language, security, and privacy assessments remain open. |
+
+### Data observed locally
+
+- The 2024 Census load contains 51 state-level areas, 3,144 counties and equivalents, 19,479 selected places, and 20,727 county links. See [geographic limitations](geographic-data.md). The catalog has 56 topics.
+- The source API returned 93 references to 70 destinations after stripping fragments. These comprise 17 federal section or paragraph references, 25 New Jersey and Newark references, and 51 HUD state and district routes. State routes come from the [HUD index](https://www.hud.gov/states) and need individual checks.
+- The [worker](source-monitoring.md) refreshed 50 HUD publication records. A Rule result linked to [Federal Register document 2026-25479](https://www.govinfo.gov/content/pkg/FR-2026-12-15/pdf/2026-25479.pdf). The federal section checks extracted 77 distinct public law identifiers from 13 sections. These observations describe the scan date only.
+- The last pass reached 16 of 19 monitored destinations. The [New Jersey court PDF](https://www.njcourts.gov/sites/default/files/forms/10288_info_tenants.pdf?cb=14596a12), [Newark rent office](https://www.newarknj.gov/255/Division-of-Rent-Control), and [Newark tenant office](https://www.newarknj.gov/617/Office-of-Tenant-Legal-Services) were unavailable to the worker. Manual follow-up remains necessary.
+- PostgreSQL contained 0 programs, editorial versions, or staff grants. The public referral and guidance feeds were empty. Automated source observations grant no approval.
+
+### Validation and limits
+
+- Application revision d608b07 passed 81 pytest tests, 69 Vitest tests, and 60 Playwright Chromium tests. Ruff, mypy, Alembic drift detection, ESLint, Prettier, TypeScript, and the production build passed. The existing Starlette test client deprecation warning remains.
+- The compiled local site passed a separate Chromium check at 360 CSS pixels. The check used real API responses, searched by section and public law number, selected a HUD document type, inspected the PDF destination, and checked page widths and browser errors. English and Spanish guides generated 2-page Letter PDFs. Physical printing, screen readers, translation fidelity, and non-Chromium engines still need review.
+- The worker ran against real sources and recorded repeated snapshots. The daily interval has not been observed over a full day. Long-term operation requires persistent storage, a scheduler, and monitored delivery of findings. The development database and servers are temporary.
+
+### Release priorities
+
+1. Assign qualified reviewers, confirm the affected sources manually, and complete a small [Newark pilot](coverage-strategy.md) across rent increases, deposits, and repairs. Verify providers independently. Exercise corrections and withdrawal with real evidence before public use.
+2. Select a deployment target and license. Separate database privileges, secure staff identities, limit abuse, and test restoration, incident response, and scheduled alerts.
+3. Review accessibility with assistive technology, validate translations, and test full journeys with tenants under appropriate privacy safeguards. Evaluate ranking on reviewed examples and measure [quality indicators](quality.md).
+4. Reconcile new boundaries and dates, account for partial service areas, and expand searchable legal evidence and verified services as review capacity permits.
+
+## Historical review and matching milestone · 2026-12-24
 
 Estimated engineering delivery is **about 49%** under the original weighting. The score reflects tested local workflows. There is no public launch, independently reviewed guidance, or verified provider coverage. See the [requirements](product-requirements.md) for 20 local, 21 partial, and 2 proposed behaviors and the [evidence map](traceability.md) for the boundaries of these assessments.
 
