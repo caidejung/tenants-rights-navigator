@@ -170,5 +170,44 @@
     "Procesos judiciales de vivienda",
     "Procédures judiciaires",
     "住房诉讼程序"
-  ]
+  ],
+  "Find help with": ["Encuentra ayuda", "Trouvez de l’aide", "寻找"],
+  "your rental": ["para tu alquiler", "pour votre location", "租房帮助"],
+  "No account needed": ["Sin crear una cuenta", "Sans compte", "无需注册"],
+  "Explore options": ["Ver opciones", "Voir mes options", "查看可选方案"],
+  "Common rental issues": ["Problemas frecuentes", "Problèmes courants", "常见租房问题"],
+  "View all issues": ["Ver todos los temas", "Voir tous les sujets", "查看所有问题"],
+  "Looking for a place to get help?": [
+    "¿Dónde puedes pedir ayuda?",
+    "Où demander de l’aide ?",
+    "需要找人帮忙？"
+  ],
+  "Check the directory or visit a national assistance website.": [
+    "Consulta el directorio o las páginas de ayuda nacional.",
+    "Consultez l’annuaire ou un site d’aide national.",
+    "查看服务目录或全国援助网站。"
+  ],
+  "Browse resources": ["Buscar recursos", "Consulter les aides", "浏览援助资源"],
+  "Choose a problem, a location, or both. You can skip any question.": [
+    "Elige un problema, un lugar o ambos. Puedes omitir cualquier pregunta.",
+    "Choisissez un problème, un lieu ou les deux. Toutes les questions sont facultatives.",
+    "请选择问题、地区或两者。所有问题均可跳过。"
+  ],
+  "Not sure which issue? Search in your own words": [
+    "¿Tienes dudas? Busca con tus propias palabras",
+    "Un doute ? Recherchez avec vos propres mots",
+    "不确定选哪项？用自己的话搜索"
+  ],
+  "Help paying rent": ["Ayuda para pagar el alquiler", "Aide au paiement du loyer", "房租援助"],
+  "Emergency housing": ["Alojamiento urgente", "Hébergement d’urgence", "紧急住所"],
+  "Court papers": ["Documentos judiciales", "Documents du tribunal", "法院文件"],
+  "Rent increases": ["Aumentos de alquiler", "Hausse du loyer", "房租上涨"],
+  "Repairs and maintenance": [
+    "Reparaciones y mantenimiento",
+    "Réparations et entretien",
+    "维修与保养"
+  ],
+  "Lease renewals": ["Renovación del contrato", "Renouvellement du bail", "续租"],
+  "Eviction notices": ["Avisos de desalojo", "Avis d’expulsion", "驱逐通知"],
+  "Landlord entry": ["Entrada del propietario", "Accès du propriétaire", "房东入户"]
 }

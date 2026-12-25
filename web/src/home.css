@@ -198,3 +198,35 @@
     width: min(46%, 660px);
   }
 }
+.unsure {
+  font-size: 0.94rem;
+  text-decoration: underline;
+}
+.unsure + .actions {
+  margin-top: 12px;
+}
+.start {
+  align-items: end;
+}
+@media (max-width: 700px) {
+  .intro {
+    padding-block: 26px;
+  }
+  .intro p {
+    margin: 14px 0 18px;
+  }
+  .unsure {
+    padding-block: 8px;
+  }
+}
+@media (min-width: 701px) and (max-width: 959px) {
+  .hero:before {
+    width: 30%;
+    right: 0;
+  }
+}
+@media screen {
+  .large .start {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

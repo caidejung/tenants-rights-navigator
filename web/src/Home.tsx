@@ -1,5 +1,9 @@
+import { useText } from "./language"
 import {
   ArrowRight,
+  Wallet,
+  BedDouble,
+  Scale,
   LockKeyhole,
   KeyRound,
   FileText,
@@ -13,6 +17,9 @@ import { LocationChoice, IssueChoice, type Choices } from "./Choices"
 import "./home.css"
 
 const common = [
+  ["I02", "Help paying rent", Wallet],
+  ["I50", "Emergency housing", BedDouble],
+  ["I52", "Court papers", Scale],
   ["I01", "Rent increases", ChartNoAxesCombined],
   ["I17", "Security deposits", HandCoins],
   ["I26", "Repairs and maintenance", Wrench],
@@ -22,30 +29,31 @@ const common = [
 ] as const
 
 export function Home({ choices }: { choices: Choices }) {
+  const { t } = useText()
   return (
     <>
       <section className="hero">
         <div className="wrap">
           <div className="intro">
             <h1>
-              Find help with
+              {t("Find help with")}
               <br />
-              <em>your rental</em>
+              <em>{t("your rental")}</em>
             </h1>
-            <p>
-              Explore rental issues and find places to turn for help. Start with your location, your
-              issue, or both.
-            </p>
+            <p>{t("Choose a problem, a location, or both. You can skip any question.")}</p>
             <div className="start">
               <LocationChoice choices={choices} />
               <IssueChoice choices={choices} />
             </div>
+            <a href="#issues" className="text-link unsure">
+              {t("Not sure which issue? Search in your own words")} →
+            </a>
             <div className="actions">
               <a href="#navigator" className="primary">
-                Explore options <ArrowRight size={21} aria-hidden="true" />
+                {t("Explore options")} <ArrowRight size={21} aria-hidden="true" />
               </a>
               <span>
-                <LockKeyhole aria-hidden="true" size={16} /> No account needed
+                <LockKeyhole aria-hidden="true" size={16} /> {t("No account needed")}
               </span>
             </div>
           </div>
@@ -53,9 +61,9 @@ export function Home({ choices }: { choices: Choices }) {
       </section>
       <section className="wrap common">
         <div className="row">
-          <h2>Common rental issues</h2>
+          <h2>{t("Common rental issues")}</h2>
           <a className="text-link" href="#issues">
-            View all issues <ArrowRight aria-hidden="true" />
+            {t("View all issues")} <ArrowRight aria-hidden="true" />
           </a>
         </div>
         <div className="links">
@@ -68,7 +76,7 @@ export function Home({ choices }: { choices: Choices }) {
               <span>
                 <Icon aria-hidden="true" strokeWidth={1.7} />
               </span>
-              {label}
+              {t(label)}
               <ArrowRight size={19} aria-hidden="true" />
             </a>
           ))}
@@ -77,11 +85,11 @@ export function Home({ choices }: { choices: Choices }) {
       <section className="wrap support">
         <ShieldCheck size={32} aria-hidden="true" />
         <div>
-          <h2>Looking for a place to get help?</h2>
-          <p>Check the directory or visit a national assistance website.</p>
+          <h2>{t("Looking for a place to get help?")}</h2>
+          <p>{t("Check the directory or visit a national assistance website.")}</p>
         </div>
         <a href="#resources" className="text-link">
-          Browse resources <ArrowRight aria-hidden="true" />
+          {t("Browse resources")} <ArrowRight aria-hidden="true" />
         </a>
       </section>
     </>
