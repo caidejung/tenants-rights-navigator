@@ -6,7 +6,7 @@ from hashlib import sha256
 from pathlib import Path
 from urllib.request import urlopen
 
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from .census import EDITION, GAZETTEER, REFERENCE, Location, parse
@@ -55,7 +55,9 @@ def install(db: Session, rows: list[Location], activate: bool) -> None:
         raise ValueError("Edition already exists with different sources")
     persisted = {
         a.code: Location(a.code, a.name, a.abbreviation, a.state)
-        for a in db.scalars(select(Area).where(Area.edition == EDITION))
+        for a in db.scalars(
+            select(Area).where(Area.edition == EDITION, func.length(Area.code) <= 5)
+        )
     }
     if persisted != expected:
         raise ValueError("Snapshot differs from stored data")

@@ -5,7 +5,7 @@ from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
-from sqlalchemy import select, text
+from sqlalchemy import func, select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -108,7 +108,10 @@ class Locations(BaseModel):
 def locations(db: DB) -> Locations:
     # Send public choices together so selecting a location needs no tracking URL.
     statement = (
-        select(Area, Release).join(Release).where(Release.active).order_by(Area.name, Area.code)
+        select(Area, Release)
+        .join(Release)
+        .where(Release.active, func.length(Area.code) <= 5)
+        .order_by(Area.name, Area.code)
     )
     rows = db.execute(statement).all()
     if not rows:

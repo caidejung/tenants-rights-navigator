@@ -77,7 +77,7 @@ class Area(Base):
     __table_args__ = (
         ForeignKeyConstraint(["edition", "state"], ["area.edition", "area.code"]),
         CheckConstraint(
-            "(state IS NULL AND code ~ '^[0-9]{2}$') OR (state IS NOT NULL AND code ~ '^[0-9]{5}$' AND state = left(code,2))"
+            "(state IS NULL AND code ~ '^[0-9]{2}$') OR (state IS NOT NULL AND code ~ '^[0-9]{5}([0-9]{2})?$' AND state = left(code,2))"
         ),
         CheckConstraint("abbreviation ~ '^[A-Z]{2}$' AND length(trim(name)) > 0"),
         Index("area_children", "edition", "state", "name"),
@@ -186,7 +186,7 @@ class Permission(Base):
             "role IN ('author','legal','provider','editor','publisher','duty','reader')"
         ),
         CheckConstraint(
-            "scope ~ '^(US|[0-9]{2}|[0-9]{5}|[*])$' AND (role <> 'legal' OR scope <> '*')"
+            "scope ~ '^(US|[0-9]{2}|[0-9]{5}|[0-9]{7}|[*])$' AND (role <> 'legal' OR scope <> '*')"
         ),
     )
 
@@ -220,4 +220,30 @@ class Signal(Base):
         ),
         CheckConstraint("reason IN ('contact','scope','outdated','access')"),
         CheckConstraint("num_nonnulls(resolved,editor,disposition) IN (0,3)"),
+    )
+
+
+class Locality(Base):
+    __tablename__ = "locality"
+    edition: Mapped[str] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(primary_key=True)
+    latitude: Mapped[float]
+    longitude: Mapped[float]
+    __table_args__ = (
+        ForeignKeyConstraint(["edition", "code"], ["area.edition", "area.code"]),
+        CheckConstraint(
+            "length(code)=7 AND latitude BETWEEN -90 AND 90 AND longitude BETWEEN -180 AND 180"
+        ),
+    )
+
+
+class CountyPart(Base):
+    __tablename__ = "county_part"
+    edition: Mapped[str] = mapped_column(primary_key=True)
+    place: Mapped[str] = mapped_column(primary_key=True)
+    county: Mapped[str] = mapped_column(primary_key=True)
+    __table_args__ = (
+        ForeignKeyConstraint(["edition", "place"], ["locality.edition", "locality.code"]),
+        ForeignKeyConstraint(["edition", "county"], ["area.edition", "area.code"]),
+        CheckConstraint("length(county)=5 AND left(place,2)=left(county,2)"),
     )
