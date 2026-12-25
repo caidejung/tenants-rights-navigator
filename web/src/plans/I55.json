@@ -1,0 +1,9 @@
+{
+  "prepare": "Identify the court, the event, and the communication method or support you need. Avoid posting case or health details here.",
+  "missing": "If you cannot use a phone, look for a written way to reach the court promptly.",
+  "questions": [
+    "Where can I ask for interpretation or an accommodation?",
+    "How can I confirm the arrangement before the event?"
+  ],
+  "followUp": { "if": "Would you like to review hearing logistics?", "issue": "I54" }
+}
