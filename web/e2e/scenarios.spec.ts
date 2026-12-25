@@ -61,3 +61,14 @@ test("J05 Carry a fee question into a lease discussion without losing the origin
   await expect(page.getByText(/Where should I look for the terms/)).toBeVisible()
   await expect(page.getByText(/What does this clause mean/)).toBeVisible()
 })
+
+test("J06 Keep urgent phone help usable when all catalog requests fail", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 620 })
+  await page.route("**/api/**", (r) => r.abort())
+  await page.goto("/#navigator")
+  await page.getByText("Urgent help", { exact: true }).click()
+  await expect(page.getByRole("link", { name: /call 211/ })).toHaveAttribute("href", "tel:211")
+  expect(await page.getByRole("dialog").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+    true,
+  )
+})
