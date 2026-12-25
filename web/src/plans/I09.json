@@ -1,0 +1,9 @@
+{
+  "prepare": "Separate the rule mentioned in the complaint from the events it describes. Note any dates shown.",
+  "missing": "If no rule was named, write down the specific behavior in question.",
+  "questions": [
+    "How can I clarify which rule the landlord means?",
+    "What response options and time limits should I check promptly?"
+  ],
+  "followUp": { "if": "Does the complaint ask you to leave?", "issue": "I48" }
+}
