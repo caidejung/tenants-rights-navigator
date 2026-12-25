@@ -2,7 +2,7 @@ import { Evidence } from "./Evidence"
 import { useState } from "react"
 import { Search } from "lucide-react"
 import { usePublication } from "./data"
-import { type Choices, IssueChoice, LocationChoice } from "./Choices"
+import { type Choices, IssueChoice, MoreIssues, LocationChoice } from "./Choices"
 import { findResources } from "./filter"
 import { External, NationalLinks, Status } from "./ui"
 
@@ -56,6 +56,7 @@ export function Directory({ choices }: { choices: Choices }) {
           </label>
         ) : null}
       </div>
+      <MoreIssues choices={choices} />
       <div className="columns">
         <section className="result">
           <h2>{choices.location ?? "All service areas"}</h2>
@@ -75,7 +76,7 @@ export function Directory({ choices }: { choices: Choices }) {
                 onClick={() => {
                   setQuery("")
                   setService("")
-                  choices.setIssue("")
+                  choices.clearIssues()
                 }}
               >
                 Clear search and issue

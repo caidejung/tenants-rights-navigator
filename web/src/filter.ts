@@ -21,12 +21,19 @@ export function findTopics(topics: Topic[], query: string) {
 }
 export function findResources(
   records: Resource[],
-  filters: { query: string; issue: string; state: string; county: string; service: string },
+  filters: {
+    query: string
+    selected?: string[]
+    issue: string
+    state: string
+    county: string
+    service: string
+  },
 ) {
   const { query, issue, state, county, service } = filters
   return records.filter(
     (r) =>
-      (!issue || r.issues.includes(issue)) &&
+      (!issue || (filters.selected ?? [issue]).some((code) => r.issues.includes(code))) &&
       (!service || service === r.service) &&
       (!state || r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
       matches(query, [r.title, r.organization, r.service, r.description]),

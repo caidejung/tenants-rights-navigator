@@ -86,3 +86,42 @@
   padding: 10px;
   margin-block: 10px;
 }
+.more-issues.controls {
+  background: white;
+  border: none;
+  padding: 0;
+}
+.more-issues label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  max-width: 30rem;
+}
+.more-issues select {
+  width: 100%;
+  font-weight: 400;
+  min-height: 44px;
+  border-radius: 6px;
+  border: 1px solid var(--muted);
+  background: white;
+  padding-inline: 10px;
+}
+.more-issues ul {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+.more-issues li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.topic-plan {
+  width: 100%;
+}
+.topic-plan + .topic-plan {
+  padding-top: 20px;
+  border-top: 1px solid var(--rule);
+}

@@ -1,0 +1,19 @@
+import { test, expect } from "@playwright/test"
+test("R06 carries both issues to help and lets either be removed", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I22")
+  await page.getByLabel("Add another issue").selectOption("I43")
+  await expect(page.locator(".topic-plan")).toHaveCount(2)
+  await page.getByText("Check the resource directory").click()
+  await page
+    .getByRole("button", { name: /^Remove/ })
+    .first()
+    .click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I43")
+  await page.getByLabel("Add another issue").selectOption("I22")
+  await page
+    .getByRole("button", { name: /^Remove/ })
+    .last()
+    .click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I43")
+})

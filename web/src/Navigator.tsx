@@ -1,11 +1,11 @@
 import { Guidance } from "./Guidance"
 import { usePublication } from "./data"
 import { MapPin, Printer } from "lucide-react"
-import { IssueChoice, LocationChoice, type Choices } from "./Choices"
+import { IssueChoice, MoreIssues, LocationChoice, type Choices } from "./Choices"
 import { NationalLinks } from "./ui"
 
 export function Navigator({ choices }: { choices: Choices }) {
-  const { topic, topics, location } = choices
+  const { topic, topics, location, selected } = choices
   const feed = usePublication("guidance")
   return (
     <div className="wrap page">
@@ -15,35 +15,49 @@ export function Navigator({ choices }: { choices: Choices }) {
         <LocationChoice choices={choices} />
         <IssueChoice choices={choices} />
       </div>
+      <MoreIssues choices={choices} />
       <div className="columns">
         <section aria-live="polite" aria-atomic="true" className="result">
           <p className="context">
             <MapPin size={18} aria-hidden="true" />{" "}
             {location ?? "United States · No location selected"}
           </p>
-          <h2>{topic?.title ?? "Not sure which issue fits?"}</h2>
+
           {topic ? (
             <>
-              <p>{topic.description}</p>
-              <Guidance choices={choices} feed={feed} issue={topic.code} />
-              <h3>Questions to ask a legal adviser</h3>
-              <ul>
-                <li>Which rules about {topic.group.toLowerCase()} apply where I rent?</li>
-                <li>What information should I bring, and is there a time limit?</li>
-              </ul>
-              <h3>Related issues</h3>
+              {selected.map((id) => {
+                const current = topics.data?.find((t) => t.code === id)
+                return (
+                  current && (
+                    <section className="result topic-plan" key={id}>
+                      <h2>{current.title}</h2>
+                      <p>{current.description}</p>
+                      <Guidance choices={choices} feed={feed} issue={id} />
+                      <h3>Questions to ask a legal adviser</h3>
+                      <ul>
+                        <li>Which rules about {current.group.toLowerCase()} apply where I rent?</li>
+                        <li>What information should I bring, and is there a time limit?</li>
+                      </ul>
+                    </section>
+                  )
+                )
+              })}
+              <h3 className="related">Related issues</h3>
               <div className="related">
-                {topic.related.map((id) => (
-                  <button className="text-link" key={id} onClick={() => choices.setIssue(id)}>
-                    {topics.data?.find((t) => t.code === id)?.title} →
-                  </button>
-                ))}
+                {topic.related
+                  .filter((id) => !selected.includes(id))
+                  .map((id) => (
+                    <button className="text-link" key={id} onClick={() => choices.setIssue(id)}>
+                      {topics.data?.find((t) => t.code === id)?.title} →
+                    </button>
+                  ))}
               </div>
             </>
           ) : (
             <p>
-              Search the <a href="#issues">issue library</a> using words you’d use to describe the
-              problem. You can also visit a national starting point directly.
+              Not sure which issue fits? Search the <a href="#issues">issue library</a> using words
+              you’d use to describe the problem. You can also visit a national starting point
+              directly.
             </p>
           )}
           <a href="#resources" className="primary">

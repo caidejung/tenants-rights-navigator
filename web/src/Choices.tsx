@@ -10,7 +10,10 @@ export function useChoices() {
   const topics = usePublicData("issues")
   const [state, setState] = useState("")
   const [county, setCounty] = useState("")
-  const [issue, setIssue] = useState("")
+  const [selected, select] = useState<string[]>([])
+  const issue = selected[0] ?? ""
+  const setIssue = (id: string) =>
+    select((prev) => (id ? [id, ...prev.slice(1).filter((code) => code !== id)] : prev.slice(1)))
   const all = places.data?.areas ?? []
   const region = all.find((a) => a.code === state)
   const local = all.find((a) => a.code === county && a.state === state)
@@ -25,6 +28,10 @@ export function useChoices() {
     location,
     topic,
     setIssue,
+    selected,
+    clearIssues: () => select([]),
+    add: (id: string) => select((prev) => (!id || prev.includes(id) ? prev : [...prev, id])),
+    remove: (id: string) => select((prev) => prev.filter((code) => code !== id)),
     updateArea: (s: string, c: string) => {
       setState(s)
       setCounty(c)
@@ -182,6 +189,47 @@ export function IssueChoice({ choices }: { choices: Choices }) {
         </span>
       ) : (
         <Status label="issues" {...topics} />
+      )}
+    </div>
+  )
+}
+
+export function MoreIssues({ choices }: { choices: Choices }) {
+  const { topics, selected, remove, add } = choices
+  if (!selected.length || !topics.data) return null
+  return (
+    <div className="more-issues controls">
+      <label>
+        Add another issue
+        <select autoComplete="off" value="" onChange={(e) => add(e.target.value)}>
+          <option value="">Choose another topic</option>
+          {topics.data
+            .filter((t) => !selected.includes(t.code))
+            .map((t) => (
+              <option value={t.code} key={t.code}>
+                {t.title}
+              </option>
+            ))}
+        </select>
+      </label>
+      {selected.length > 1 && (
+        <ul aria-label="Selected topics">
+          {selected.map((id) => {
+            const title = topics.data?.find((t) => t.code === id)?.title
+            return (
+              <li key={id}>
+                {title}{" "}
+                <button
+                  className="text-link"
+                  aria-label={"Remove " + title}
+                  onClick={() => remove(id)}
+                >
+                  Remove
+                </button>
+              </li>
+            )
+          })}
+        </ul>
       )}
     </div>
   )
