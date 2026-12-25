@@ -1,0 +1,64 @@
+.choice {
+  display: grid;
+  min-width: 0;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 620;
+}
+.choice > button,
+.select-icon select {
+  height: 56px;
+  width: 100%;
+  background: white;
+  border-radius: 7px;
+  border: 1px solid #79958d;
+  font-weight: 450;
+  font-size: 1rem;
+}
+.choice > button {
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+}
+.choice > button span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+.choice > button:hover,
+.select-icon select:hover {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 1px var(--teal);
+}
+.choice svg {
+  width: 21px;
+  color: var(--teal);
+}
+.choice svg:last-child {
+  width: 18px;
+  color: var(--ink);
+}
+.select-icon {
+  position: relative;
+  min-width: 0;
+}
+.select-icon select {
+  appearance: none;
+  padding: 0 40px 0 46px;
+  text-overflow: ellipsis;
+}
+.select-icon svg {
+  position: absolute;
+  top: 16px;
+  left: 15px;
+  pointer-events: none;
+}
+.select-icon svg:last-child {
+  right: 14px;
+  left: auto;
+}
+.small {
+  font-size: 0.9rem;
+}
