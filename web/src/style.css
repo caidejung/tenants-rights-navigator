@@ -662,3 +662,13 @@ nav {
 .examples button:hover {
   text-decoration: underline;
 }
+.guide-languages [aria-pressed="true"] {
+  background: var(--teal);
+  color: white;
+  text-decoration: underline;
+}
+@media print {
+  .guide-languages {
+    display: none;
+  }
+}

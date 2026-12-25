@@ -1,10 +1,10 @@
-import { useState } from "react"
+import { useText, languages, type Language } from "./language"
 import { Printer } from "lucide-react"
 
 const steps = [
   [
     "Choose the rental location",
-    "Use the home involved in the dispute, even if you’ve moved. Select a state or district. Select a city and county only if you know them. If your place isn’t listed, keep the state and skip the rest. Choose Apply location. You can change it later.",
+    "Use the home involved in the dispute, even if you’ve moved. Enter a 5-digit ZIP code and confirm the correct area, or select a state or district manually. Select a city and county only if you know them. If your place isn’t listed, keep the state and skip the rest. Choose Apply location. You can change it later.",
   ],
   [
     "Describe the problem",
@@ -34,50 +34,119 @@ const steps = [
 const spanish = [
   [
     "Elige la ubicación de la vivienda",
-    "Usa la vivienda donde ocurrió el problema, aunque ya te hayas mudado. En Rental location elige el estado o distrito. Si no sabes la ciudad o el condado, deja esos campos en blanco. Pulsa Apply location.",
+    "Usa la vivienda donde ocurrió el problema, aunque ya te hayas mudado. En Ubicación de la vivienda escribe los 5 dígitos del código postal y confirma la zona correcta, o elige el estado manualmente. Si no sabes la ciudad o el condado, deja esos campos en blanco. Si usas las listas, pulsa Confirmar ubicación.",
   ],
   [
     "Busca el problema",
-    "En Issue library escribe una frase en inglés, como “no heat” (sin calefacción) o “deposit refund” (devolución del depósito). Abre el tema y pulsa Explore this issue. En Navigator puedes añadir otro tema con Add another issue.",
+    "En Temas busca “sin calefacción” o “devolución de fianza”. Abre un resultado y pulsa Ver este problema. En Orientación usa Añadir otro problema si es necesario.",
   ],
   [
     "Prepara tus preguntas",
-    "Revisa las preguntas para una consulta. Si te descontaron dinero del depósito, compara los cargos con las notas de cuando te mudaste. Puedes pedir ayuda aunque no tengas esos documentos. Pulsa Print this summary para imprimir.",
+    "Revisa las preguntas para una consulta. Si te descontaron dinero del depósito, compara los cargos con las notas de cuando te mudaste. Puedes pedir ayuda aunque no tengas esos documentos. Pulsa Imprimir este resumen para imprimir.",
   ],
   [
     "Consulta la fuente original",
-    "En Sources busca un tema o el número de una sección. El símbolo § significa sección. Consulta el texto completo, las fechas, las definiciones y las excepciones. Una comprobación automática no determina qué normas se aplican a tu caso.",
+    "En Fuentes busca un tema o el número de una sección. El símbolo § significa sección. Consulta el texto completo, las fechas, las definiciones y las excepciones. Una comprobación automática no determina qué normas se aplican a tu caso.",
   ],
   [
     "Consulta las novedades",
-    "En Sources abre Recent HUD publications from the Federal Register. Elige el tipo de documento o escribe parte del título en inglés. Consulta las fechas en el PDF oficial. Una propuesta podría no entrar en vigor. La fecha de publicación por sí sola no indica cuándo se aplica una norma. Pide asesoría legal sobre cambios posteriores al inicio del problema.",
+    "En Fuentes abre Publicaciones recientes de HUD en el Registro Federal. Elige el tipo de documento o escribe parte del título en inglés. Consulta las fechas en el PDF oficial. Una propuesta podría no entrar en vigor. La fecha de publicación por sí sola no indica cuándo se aplica una norma. Pide asesoría legal sobre cambios posteriores al inicio del problema.",
   ],
   [
     "Busca ayuda",
-    "En Resources encontrarás enlaces nacionales y programas revisados por separado. Si no hay resultados, prueba con menos filtros. Pregunta por los requisitos, los costos y la atención en español. Solo el proveedor puede confirmar si te puede ayudar.",
+    "En Recursos encontrarás enlaces nacionales y programas revisados por separado. Si no hay resultados, prueba con menos filtros. Pregunta por los requisitos, los costos y la atención en español. Solo el proveedor puede confirmar si te puede ayudar.",
   ],
   [
     "Protege tu privacidad",
-    "No incluyas nombres, direcciones ni documentos. Clear my choices borra tus selecciones, pero no el historial del navegador ni las copias impresas. Un enlace compartido identifica el programa y la versión. Report a problem envía la referencia y el motivo elegido.",
+    "No incluyas nombres, direcciones ni documentos. Borrar mis selecciones elimina tus selecciones, pero no el historial del navegador ni las copias impresas. Un enlace compartido identifica el programa y la versión. Report a problem envía la referencia y el motivo elegido.",
   ],
 ]
-export function Guide() {
-  const [es, set] = useState(false)
+const french = [
+  [
+    "Choisir le logement",
+    "Indiquez le lieu du logement concerné, même après un déménagement. Entrez les 5 chiffres du code postal et confirmez la zone ou choisissez un État. En cas de doute, laissez la ville et le comté vides.",
+  ],
+  [
+    "Décrire le problème",
+    "Dans Sujets, cherchez « sans chauffage » ou « caution ». Ouvrez un résultat et choisissez Explorer ce sujet. Dans Parcours, vous pouvez ajouter un autre sujet.",
+  ],
+  [
+    "Préparer votre appel",
+    "Relisez les questions et rassemblez les documents disponibles. Par exemple, comparez les retenues sur votre dépôt avec vos notes d’entrée. Vous pouvez demander de l’aide sans ces documents. Choisissez Imprimer ce résumé pour garder une copie.",
+  ],
+  [
+    "Vérifier les références",
+    "Dans Sources, cherchez un sujet ou un numéro de section. Le signe § indique une section. Lisez le texte complet, les définitions et les exceptions. Une vérification automatique ne détermine pas la loi applicable.",
+  ],
+  [
+    "Suivre les changements",
+    "Ouvrez les publications récentes du HUD dans Sources. Les titres sont en anglais. Consultez les dates du PDF officiel. Un projet peut ne jamais entrer en vigueur.",
+  ],
+  [
+    "Contacter un service",
+    "Dans Aide, consultez les liens nationaux si les résultats locaux sont vides. Vérifiez les critères, les frais, les disponibilités et les possibilités d’interprétation avec le service.",
+  ],
+  [
+    "Protéger vos données",
+    "N’indiquez ni nom ni adresse. Effacer mes choix ne supprime ni votre historique de navigation ni vos copies imprimées. Un lien partagé indique le service et sa version.",
+  ],
+]
+const chinese = [
+  [
+    "选择出租屋所在地",
+    "即使已经搬走，也请填写发生问题的出租屋所在地区。输入 5 位邮编并确认正确地区，或手动选择州或特区。不确定城市或县时可以跳过。",
+  ],
+  [
+    "描述遇到的问题",
+    "在“常见问题”中搜索“暖气”或“退还押金”。展开结果，选择“查看此问题”。如果有多个问题，可在“租房指引”中选择“添加其他问题”。",
+  ],
+  [
+    "准备咨询",
+    "查看建议的问题，整理手头的材料。例如，可对照入住记录了解押金扣款。即使资料不全，也可以求助。选择“打印此摘要”保留纸质副本。",
+  ],
+  [
+    "查阅原始资料",
+    "在“官方资料”中搜索主题或条文编号。§ 表示法律条文的节号。请查看完整条文、定义、例外和日期。自动检查不能确定哪些法律适用。",
+  ],
+  [
+    "查看更新",
+    "在“官方资料”中展开近期 HUD 文件，按类型筛选或输入部分英文标题。请查看官方 PDF 中的日期。拟议规则可能不会生效，发布日期也不一定是生效日期。",
+  ],
+  [
+    "寻找援助",
+    "打开“援助资源”。没有当地结果时，可以查看全国求助渠道或所在州的住房资源。直接向机构确认申请条件、费用、语言支持和名额。",
+  ],
+  [
+    "保护隐私",
+    "不要填写姓名、地址或账号。“清除我的选择”不会删除浏览记录、打印件或提交给其他网站的信息。分享的服务链接会标明项目及其版本。",
+  ],
+]
+const instructions = { en: steps, es: spanish, fr: french, "zh-Hans": chinese }
+
+export function Guide({ changeLanguage }: { changeLanguage: (lang: Language) => void }) {
+  const { lang, t } = useText()
   return (
-    <div className="wrap page guide" lang={es ? "es" : "en"}>
-      <div className="row">
-        <h1>{es ? "Cómo usar el sitio" : "How to use this site"}</h1>
-        <button className="text-link" lang={es ? "en" : "es"} onClick={() => set(!es)}>
-          {es ? "English" : "Español"}
-        </button>
+    <div className="wrap page guide" lang={lang}>
+      <h1>{t("How to use this site")}</h1>
+      <div className="examples guide-languages">
+        {Object.entries(languages).map(([code, name]) => (
+          <button
+            key={code}
+            lang={code}
+            aria-pressed={lang === code}
+            onClick={() => changeLanguage(code as Language)}
+          >
+            {name}
+          </button>
+        ))}
       </div>
       <p className="controls">
-        {es
-          ? "¿Necesitas alojamiento urgente o recibiste documentos judiciales? Abre Urgent help. Busca asesoría legal cuanto antes. Este sitio no calcula plazos personales. La interfaz y muchas fuentes están en inglés."
-          : "If you need shelter or received court papers, open Urgent help. Seek individual legal help promptly. This site cannot calculate your deadline or give personal legal advice."}
+        {t(
+          "If you need shelter or received court papers, open Urgent help. Seek individual legal help promptly. This site cannot calculate your deadline or give personal legal advice.",
+        )}
       </p>
       <ol>
-        {(es ? spanish : steps).map(([title, body]) => (
+        {instructions[lang].map(([title, body]) => (
           <li key={title}>
             <h2>{title}</h2>
             <p>{body}</p>
@@ -86,11 +155,11 @@ export function Guide() {
       </ol>
       <div className="row">
         <a className="primary" href="#navigator">
-          {es ? "Abrir el navegador de temas" : "Open the navigator"} →
+          {t("Open the navigator")} →
         </a>
         <button className="text-link" onClick={() => window.print()}>
           <Printer aria-hidden="true" />
-          {es ? "Imprimir la guía" : "Print this guide"}
+          {t("Print this guide")}
         </button>
       </div>
     </div>

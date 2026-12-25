@@ -175,7 +175,7 @@ function TenantSession({
       </header>
       <main id="main" tabIndex={-1}>
         {page === "guide" ? (
-          <Guide />
+          <Guide changeLanguage={changeLanguage} />
         ) : page === "sources" ? (
           <div className="wrap page">
             <Sources choices={choices} full />

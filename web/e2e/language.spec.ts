@@ -68,3 +68,13 @@ test("interface language does not change a chosen service language", async ({ pa
   await expect(page.getByRole("combobox", { name: "Langue", exact: true })).toHaveValue("Spanish")
   await expect(page.getByRole("article")).toHaveCount(1)
 })
+test("the printable guide follows the site language", async ({ page }) => {
+  await page.goto("/#guide")
+  await page.emulateMedia({ media: "print" })
+  for (const lang of ["en", "es", "fr", "zh-Hans"]) {
+    await page.locator(".language select").selectOption(lang, { force: true })
+    await expect(page.locator(".guide")).toHaveAttribute("lang", lang)
+    await expect(page.locator(".guide li")).toHaveCount(7)
+    await expect(page.locator(".guide-languages")).toBeHidden()
+  }
+})

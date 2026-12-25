@@ -573,5 +573,13 @@
   "Proposed Rule": ["Propuesta de norma", "Projet de règle", "拟议规则"],
   "Notice": ["Aviso", "Avis", "通知"],
   "documents found": ["documentos encontrados", "documents trouvés", "份文件"],
-  "Published": ["Publicado", "Publié le", "发布日期"]
+  "Published": ["Publicado", "Publié le", "发布日期"],
+  "How to use this site": ["Cómo usar el sitio", "Comment utiliser ce site", "如何使用本站"],
+  "Open the navigator": ["Abrir orientación", "Ouvrir le parcours", "打开租房指引"],
+  "Print this guide": ["Imprimir la guía", "Imprimer le guide", "打印指南"],
+  "If you need shelter or received court papers, open Urgent help. Seek individual legal help promptly. This site cannot calculate your deadline or give personal legal advice.": [
+    "¿Necesitas alojamiento urgente o recibiste documentos judiciales? Abre Ayuda urgente. Busca asesoría legal cuanto antes. Este sitio no calcula plazos ni da asesoría personal.",
+    "Besoin d’un hébergement ou d’aide après réception de documents judiciaires ? Ouvrez Aide urgente. Consultez rapidement un juriste. Ce site ne calcule pas vos délais et ne donne pas de conseil personnalisé.",
+    "急需住所或收到法院文件？请打开“紧急求助”，尽快寻求法律帮助。本网站无法计算你的期限或提供个人法律建议。"
+  ]
 }
