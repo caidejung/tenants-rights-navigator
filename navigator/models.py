@@ -8,10 +8,11 @@ from sqlalchemy import (
     ForeignKey,
     ForeignKeyConstraint,
     Index,
+    String,
     func,
     text,
 )
-from sqlalchemy.dialects.postgresql import JSONB
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -257,6 +258,7 @@ class SourceCheck(Base):
     observed: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
     digest: Mapped[str | None]
     currency: Mapped[str | None]
+    credits: Mapped[list[str] | None] = mapped_column(ARRAY(String))
     outcome: Mapped[str]
     __table_args__ = (
         CheckConstraint("outcome IN ('initial','unchanged','changed','unavailable')"),
