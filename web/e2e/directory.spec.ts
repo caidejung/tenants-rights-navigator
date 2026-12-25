@@ -91,3 +91,9 @@ test("J23 submits only a closed reason and public identity", async ({ page }) =>
   await expect(page.getByText("Report received.")).toBeVisible()
   expect(sent).toEqual({ kind: "program", key: "test", version: 1, reason: "contact" })
 })
+test("mismatched geographic editions prevent false matches", async ({ page }) => {
+  await page.route("**/api/resources", (r) => r.fulfill({ json: [{ ...item, edition: "other" }] }))
+  await page.goto("/#resources")
+  await expect(page.getByRole("alert")).toContainText("Location data changed")
+  await expect(page.getByRole("article")).toHaveCount(0)
+})

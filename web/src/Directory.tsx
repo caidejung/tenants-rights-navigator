@@ -83,6 +83,10 @@ export function Directory({ choices }: { choices: Choices }) {
           )}
           {!records.data ? (
             <Status label="the directory" {...records} />
+          ) : !choices.places.data ? (
+            <Status label="service areas" {...choices.places} />
+          ) : records.data.some((r) => r.edition !== choices.places.data?.edition) ? (
+            <p role="alert">Location data changed. Reload before checking service coverage.</p>
           ) : (
             <>
               <p role="status">
