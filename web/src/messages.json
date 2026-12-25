@@ -762,5 +762,31 @@
     "Para hechos anteriores podrían regir otras normas.",
     "Les faits antérieurs peuvent relever d’autres règles.",
     "之前的情况可能适用其他规定。"
+  ],
+  "Find a city or county by name": [
+    "Buscar ciudad o condado por nombre",
+    "Rechercher une ville ou un comté",
+    "按名称查找城市或县"
+  ],
+  "City or county name": ["Nombre de ciudad o condado", "Ville ou comté", "城市或县名"],
+  "Use at least 2 letters. Add the state to narrow results. Leave out your street address.": [
+    "Usa al menos 2 letras. Añade el estado para reducir los resultados. No incluyas tu dirección.",
+    "Entrez au moins 2 lettres. Ajoutez l’État pour affiner les résultats. N’indiquez pas votre adresse.",
+    "请至少输入 2 个字母。可添加州名缩小范围。请勿填写街道地址。"
+  ],
+  "No matches. Try a shorter name or use the lists below.": [
+    "Sin resultados. Prueba un nombre más corto o usa las listas.",
+    "Aucun résultat. Abrégez le nom ou utilisez les listes.",
+    "未找到结果。请缩短名称或使用下方列表。"
+  ],
+  "matches. Choose a place, then apply your location.": [
+    "resultados. Elige el lugar y confirma la ubicación.",
+    "résultats. Choisissez le lieu et confirmez.",
+    "个结果。请选择并确认地区。"
+  ],
+  "Showing the first 12. Add more letters to narrow results.": [
+    "Se muestran los primeros 12. Escribe más letras para reducir la lista.",
+    "Les 12 premiers sont affichés. Précisez votre recherche.",
+    "显示前 12 个结果。请继续输入以缩小范围。"
   ]
 }

@@ -1,7 +1,7 @@
 import { localTopic } from "./topics"
 import { useText } from "./language"
 import { PostalSearch } from "./PostalSearch"
-import { CountySearch } from "./CountySearch"
+import { AreaSearch } from "./AreaSearch"
 import "./choices.css"
 import { useState } from "react"
 import { ChevronDown, MapPin, ClipboardList } from "lucide-react"
@@ -84,10 +84,11 @@ function AreaFields({
     <>
       <PostalSearch choices={choices} close={close} />
       <h3>{t("Or choose manually")}</h3>
-      <CountySearch
+      <AreaSearch
         areas={areas}
-        choose={(s, c) => {
-          changeCity("")
+        cities={choices.cityList}
+        choose={(s, c, place) => {
+          changeCity(place)
           changeState(s)
           changeCounty(c)
         }}
