@@ -1,0 +1,9 @@
+{
+  "prepare": "Consider a safe way for someone to contact you. Keep names and message contents out of this site.",
+  "missing": "If saving messages feels unsafe, describe the pattern privately to an adviser instead.",
+  "questions": [
+    "Can we arrange a confidential way to discuss unwanted contact?",
+    "What options can I explore without contacting the landlord myself?"
+  ],
+  "followUp": { "if": "Did the pressure start after a complaint?", "issue": "I43" }
+}
