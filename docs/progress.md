@@ -1,5 +1,15 @@
 # Development progress
 
+## Accessible navigation · 2026-12-25
+
+The [tenant guide](tenant-guide.md) covers the new controls. The prior overall estimate remains about 60%. The updates deepen existing navigation, geography, and accessibility requirements. No new legal or provider coverage is claimed.
+
+- **Location** — The postal loader returned 33,642 distinct Census ZIP areas with suggestions on both initial import and replay. The [geographic notes](geographic-data.md) explain why postal suggestions require confirmation. A city or county name and state abbreviation can narrow manual choices.
+- **Language** — English, Spanish, French, and Simplified Chinese cover navigation, the 56 topic titles, search examples, urgent contacts, preparation tools, and printable instructions. The additional languages use category-level preparation prompts. Some detailed topic descriptions and publisher or provider text remain in English. No independent translation review has occurred.
+- **Accessibility** — A compact menu, focusable plan sections, reading options, a temporary checklist, and a phone script support use on small or shared devices. The [test map](traceability.md) links these changes to tenant journeys.
+- **Validation** — Application revision e6ca16d passed 83 pytest, 71 Vitest, and 75 Chromium checks. Ruff, mypy, Alembic drift detection, ESLint, Prettier, TypeScript, and the build passed. The existing Starlette deprecation warning remains. Additional compiled-site checks covered 6 routes in 4 languages at 320 CSS pixels with all reading options enabled. No horizontal overflow or browser errors were observed. Chromium generated a Letter PDF of each guide.
+- **Next** — Prioritize independent language review, keyboard and screen reader checks on physical devices, and broader testing of ambiguous postal areas. Retain the earlier publication, deployment, and provider verification priorities.
+
 ## Public source and place milestone · 2026-12-25
 
 Estimated delivery is **about 60%** of the full product. This planning judgment uses the original weights and gives partial credit for tested local workflows. The [requirements register](product-requirements.md) has 22 Local and 21 Partial entries. A local result carries no certification of legal accuracy, usability, or production readiness.

@@ -168,3 +168,11 @@ Each journey has a browser check for at least part of its path. Later journeys o
 | J14, R23–R24 | [T24 distance order](../web/e2e/directory.spec.ts) and [ranking](../web/src/filter.test.ts) exercise ties, unknown distances, and a nearby excluded office. | Controlled offices only. The reference point is independent of the tenant's location within the place. |
 | J03, J04, J15, R04, R10, R25–R29 | [Source search](../web/e2e/sources.spec.ts), [source checks](../tests/test_references.py), [HUD documents](../tests/test_register.py), and [editorial dependencies](../tests/test_editorial.py) cover issue routing, pinpoint links, failed scans, changed sources, and suppressed versions. | A source match or a publication date cannot decide eligibility, timing, or legal applicability. |
 | J12, J17, J19, R31–R36 | [Guide and source journeys](../web/e2e/sources.spec.ts) and [access checks](../web/e2e/access.spec.ts) exercise language changes, print styles, and narrow views. | Manual accessibility testing and independent translation review remain open. |
+
+### Accessible tenant navigation
+
+| Tasks | Evidence | Remaining validation |
+| --- | --- | --- |
+| J03, J04, J13, J25, R03, R07–R12, R38, R43 | [Postal relationships](../tests/test_postal.py) and [location journeys](../web/e2e/location.spec.ts) check leading zeros, cross-state results, explicit selection, state-only fallback, name search, private input, and manual recovery. | Verify future geographic editions and investigate unresolved locations. ZIP suggestions cannot establish legal coverage. |
+| J01, J05, J18, J19, R02, R18, R22, R31–R35 | [Topic checks](../web/src/topics.test.ts), [language journeys](../web/e2e/language.spec.ts), and [mobile checks](../web/e2e/access.spec.ts) cover catalog translations, local search, independent filters, focus, narrow views, and urgent access after network failure. | Review translations with speakers of each language and exercise complete tasks with assistive technology. |
+| J09, J12, J16, J17, R04–R06, R36–R39 | [Plan and checklist checks](../web/e2e/language.spec.ts) exercise jump targets, temporary selections, printing, and clearing across routes. | Check physical printouts and shared-device workflows with tenants. |
