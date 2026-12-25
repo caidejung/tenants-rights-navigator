@@ -189,3 +189,35 @@ class Permission(Base):
             "scope ~ '^(US|[0-9]{2}|[0-9]{5}|[*])$' AND (role <> 'legal' OR scope <> '*')"
         ),
     )
+
+
+class Signal(Base):
+    __tablename__ = "correction_signal"
+    id: Mapped[int] = mapped_column(primary_key=True)
+    kind: Mapped[str]
+    key: Mapped[str]
+    version: Mapped[int]
+    reason: Mapped[str]
+    received: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )
+    resolved: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    editor: Mapped[str | None]
+    disposition: Mapped[str | None]
+    __table_args__ = (
+        Index(
+            "one_open_signal",
+            "kind",
+            "key",
+            "version",
+            "reason",
+            unique=True,
+            postgresql_where=text("resolved IS NULL"),
+        ),
+        ForeignKeyConstraint(
+            ["kind", "key", "version"],
+            ["editorial_edition.kind", "editorial_edition.key", "editorial_edition.version"],
+        ),
+        CheckConstraint("reason IN ('contact','scope','outdated','access')"),
+        CheckConstraint("num_nonnulls(resolved,editor,disposition) IN (0,3)"),
+    )
