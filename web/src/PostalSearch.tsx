@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { useId, useState } from "react"
 import { Search, ArrowRight } from "lucide-react"
 import type { Choices } from "./Choices"
@@ -5,6 +6,7 @@ import { usePublicData } from "./data"
 import { Status } from "./ui"
 
 export function PostalSearch({ choices, close }: { choices: Choices; close: () => void }) {
+  const { t } = useText()
   const [value, type] = useState("")
   const postal = usePublicData("postal", value.length > 0)
   const id = useId()
@@ -41,14 +43,14 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
   return (
     <div className="postal">
       <label>
-        ZIP code
+        {t("ZIP code")}
         <span className="input">
           <Search size={20} aria-hidden="true" />
           <input
             type="text"
             inputMode="numeric"
             autoComplete="off"
-            placeholder="5 digits"
+            placeholder={t("5 digits")}
             value={value}
             aria-invalid={invalid}
             aria-describedby={id}
@@ -58,14 +60,14 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
       </label>
       <p className="small" role="status" id={id}>
         {invalid
-          ? "Enter 5 digits, including any leading zeros."
+          ? t("Enter 5 digits, including any leading zeros.")
           : !complete
-            ? "Your ZIP stays in this browser. No street address needed."
+            ? t("Your ZIP stays in this browser. No street address needed.")
             : !postal.data
               ? ""
               : options.length
-                ? "Choose the area that matches your rental. ZIP areas can cross boundaries."
-                : "No matching area. Choose a location below or skip this step."}
+                ? t("Choose the area that matches your rental. ZIP areas can cross boundaries.")
+                : t("No matching area. Choose a location below or skip this step.")}
       </p>
       {complete && !postal.data && <Status {...postal} label="ZIP suggestions" />}
       {!!options.length && (

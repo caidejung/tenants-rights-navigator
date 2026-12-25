@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { PostalSearch } from "./PostalSearch"
 import { CountySearch } from "./CountySearch"
 import "./choices.css"
@@ -67,6 +68,7 @@ function AreaFields({
   choices: Choices
   close: () => void
 }) {
+  const { t } = useText()
   const [state, changeState] = useState(choices.state)
   const [city, changeCity] = useState(choices.city)
   const options = choices.cityList.filter((a) => a.code.startsWith(state))
@@ -75,7 +77,7 @@ function AreaFields({
   return (
     <>
       <PostalSearch choices={choices} close={close} />
-      <h3>Or choose manually</h3>
+      <h3>{t("Or choose manually")}</h3>
       <CountySearch
         areas={areas}
         choose={(s, c) => {
@@ -85,7 +87,7 @@ function AreaFields({
         }}
       />
       <label>
-        State or district
+        {t("State or district")}
         <select
           autoComplete="off"
           value={state}
@@ -96,7 +98,7 @@ function AreaFields({
             changeCounty("")
           }}
         >
-          <option value="">All states</option>
+          <option value="">{t("All states")}</option>
           {areas
             .filter((a) => !a.state)
             .map((a) => (
@@ -111,7 +113,7 @@ function AreaFields({
           <Status label="optional city choices" {...choices.cities} />
         ) : (
           <label>
-            City or place (optional)
+            {t("City or place (optional)")}
             <select
               value={city}
               autoComplete="off"
@@ -122,7 +124,7 @@ function AreaFields({
                 if (candidate && !candidate.counties.includes(county)) changeCounty("")
               }}
             >
-              <option value="">Skip or place not listed</option>
+              <option value="">{t("Skip or place not listed")}</option>
               {options.map((a) => (
                 <option key={a.code} value={a.code}>
                   {a.name}
@@ -133,19 +135,21 @@ function AreaFields({
         ))}
       {selected && (
         <p role="status">
-          {selected.counties.length > 1 ? "This place spans multiple counties. " : ""}Choose a
-          county only if you know it. A place name alone does not confirm local rules.
+          {selected.counties.length > 1 ? t("This place spans multiple counties.") + " " : ""}
+          {t(
+            "Choose a county only if you know it. A place name alone does not confirm local rules.",
+          )}
         </p>
       )}
       <label>
-        County or equivalent
+        {t("County or equivalent")}
         <select
           autoComplete="off"
           disabled={!state}
           value={county}
           onChange={(e) => changeCounty(e.target.value)}
         >
-          <option value="">I’m not sure or prefer to skip</option>
+          <option value="">{t("I’m not sure or prefer to skip")}</option>
           {areas
             .filter((a) => a.state === state && (!selected || selected.counties.includes(a.code)))
             .map((a) => (
@@ -156,7 +160,7 @@ function AreaFields({
         </select>
       </label>
       <p className="small">
-        Locations use the {choices.places.data?.edition} U.S. Census Gazetteer. Recognizing a
+        {t("Locations use the")} {choices.places.data?.edition} U.S. Census Gazetteer. Recognizing a
         location doesn’t mean we have reviewed its laws or services.
       </p>
       <div className="row">
@@ -167,7 +171,7 @@ function AreaFields({
             close()
           }}
         >
-          Clear location
+          {t("Clear location")}
         </button>
         <button
           className="primary"
@@ -176,7 +180,7 @@ function AreaFields({
             close()
           }}
         >
-          Apply location
+          {t("Apply location")}
         </button>
       </div>
     </>
@@ -184,26 +188,27 @@ function AreaFields({
 }
 
 export function LocationChoice({ choices }: { choices: Choices }) {
+  const { t } = useText()
   const [open, toggle] = useState(false)
   const close = () => toggle(false)
   const { places, location } = choices
   return (
     <div className="choice">
-      <span>Rental location</span>
+      <span>{t("Rental location")}</span>
       <button
         aria-haspopup="dialog"
-        aria-label={"Rental location: " + (location ?? "ZIP code, city, or county")}
+        aria-label={t("Rental location") + ": " + (location ?? t("ZIP code, city, or county"))}
         onClick={() => {
           choices.startCities(true)
           toggle(true)
         }}
       >
         <MapPin aria-hidden="true" />
-        <span>{location ?? "ZIP code, city, or county"}</span>
+        <span>{location ?? t("ZIP code, city, or county")}</span>
         <ChevronDown aria-hidden="true" />
       </button>
       {open && (
-        <Dialog title="Where is your rental?" close={close}>
+        <Dialog title={t("Where is your rental?")} close={close}>
           {places.data ? (
             <AreaFields areas={places.data.areas} choices={choices} close={close} />
           ) : (
@@ -216,10 +221,11 @@ export function LocationChoice({ choices }: { choices: Choices }) {
 }
 
 export function IssueChoice({ choices }: { choices: Choices }) {
+  const { t } = useText()
   const { topics, issue, setIssue } = choices
   return (
     <div className="choice">
-      <label htmlFor="rental-issue">Rental issue</label>
+      <label htmlFor="rental-issue">{t("Rental issue")}</label>
       {topics.data ? (
         <span className="select-icon">
           <ClipboardList aria-hidden="true" />
@@ -229,7 +235,7 @@ export function IssueChoice({ choices }: { choices: Choices }) {
             autoComplete="off"
             onChange={(e) => setIssue(e.target.value)}
           >
-            <option value="">Choose an issue</option>
+            <option value="">{t("Choose an issue")}</option>
             {Array.from(new Set(topics.data.map((t) => t.group))).map((g) => (
               <optgroup key={g} label={g}>
                 {topics.data
@@ -252,14 +258,15 @@ export function IssueChoice({ choices }: { choices: Choices }) {
 }
 
 export function MoreIssues({ choices }: { choices: Choices }) {
+  const { t } = useText()
   const { topics, selected, remove, add } = choices
   if (!selected.length || !topics.data) return null
   return (
     <div className="more-issues controls">
       <label>
-        Add another issue
+        {t("Add another issue")}
         <select autoComplete="off" value="" onChange={(e) => add(e.target.value)}>
-          <option value="">Choose another topic</option>
+          <option value="">{t("Choose another topic")}</option>
           {topics.data
             .filter((t) => !selected.includes(t.code))
             .map((t) => (
@@ -270,7 +277,7 @@ export function MoreIssues({ choices }: { choices: Choices }) {
         </select>
       </label>
       {selected.length > 1 && (
-        <ul aria-label="Selected topics">
+        <ul aria-label={t("Selected topics")}>
           {selected.map((id) => {
             const title = topics.data?.find((t) => t.code === id)?.title
             return (
@@ -278,10 +285,10 @@ export function MoreIssues({ choices }: { choices: Choices }) {
                 {title}{" "}
                 <button
                   className="text-link"
-                  aria-label={"Remove " + title}
+                  aria-label={t("Remove") + " " + title}
                   onClick={() => remove(id)}
                 >
-                  Remove
+                  {t("Remove")}
                 </button>
               </li>
             )

@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { useState } from "react"
 import { normalize } from "./filter"
 import type { Place } from "./data"
@@ -9,15 +10,16 @@ export function CountySearch({
   areas: Place[]
   choose: (state: string, county: string) => void
 }) {
+  const { t } = useText()
   const [query, setQuery] = useState("")
   const phrase = normalize(query)
   const names = new Map(areas.filter((a) => !a.state).map((a) => [a.code, a.name]))
   const matches = phrase ? areas.filter((a) => a.state && normalize(a.name).includes(phrase)) : []
   return (
     <details className="lookup">
-      <summary>Find a county by name</summary>
+      <summary>{t("Find a county by name")}</summary>
       <label>
-        County name
+        {t("County name")}
         <input
           type="search"
           autoComplete="off"
@@ -28,9 +30,9 @@ export function CountySearch({
       <p role="status">
         {phrase
           ? matches.length === 0
-            ? "No county match. Try a shorter name, or use the lists below."
-            : matches.length + " matches. Select a county, then apply your location."
-          : "Search across all states. Leave out your street address."}
+            ? t("No county match. Try a shorter name, or use the lists below.")
+            : matches.length + " " + t("matches. Select a county, then apply your location.")
+          : t("Search across all states. Leave out your street address.")}
       </p>
       {matches.length > 0 && (
         <ul>

@@ -27,5 +27,106 @@
     "Algunos detalles y documentos oficiales están en inglés.",
     "Certains détails et documents officiels sont en anglais.",
     "部分详情和官方文件为英文。"
+  ],
+  "ZIP code": ["Código postal", "Code postal", "邮政编码"],
+  "5 digits": ["5 dígitos", "5 chiffres", "5 位数字"],
+  "Enter 5 digits, including any leading zeros.": [
+    "Escribe 5 dígitos, incluidos los ceros iniciales.",
+    "Entrez 5 chiffres, y compris les zéros au début.",
+    "请输入 5 位数字，包括开头的零。"
+  ],
+  "Your ZIP stays in this browser. No street address needed.": [
+    "El código se queda en este navegador. No hace falta tu dirección.",
+    "Le code reste dans ce navigateur. Aucune adresse nécessaire.",
+    "邮编仅在浏览器中使用，无需填写街道地址。"
+  ],
+  "Choose the area that matches your rental. ZIP areas can cross boundaries.": [
+    "Elige la zona de tu vivienda. Un código puede abarcar varias zonas.",
+    "Choisissez la zone du logement. Un code peut couvrir plusieurs territoires.",
+    "请选择出租屋所在地区。同一邮编可能跨越多个地区。"
+  ],
+  "No matching area. Choose a location below or skip this step.": [
+    "No hay coincidencias. Elige una zona abajo u omite este paso.",
+    "Aucun résultat. Choisissez un lieu ci-dessous ou passez cette étape.",
+    "没有匹配的地区。请在下方选择或跳过。"
+  ],
+  "Or choose manually": ["O elige la zona", "Ou choisissez un lieu", "或手动选择"],
+  "State or district": ["Estado o distrito", "État ou district", "州或特区"],
+  "All states": ["Todos los estados", "Tous les États", "所有州"],
+  "City or place (optional)": [
+    "Ciudad o localidad (opcional)",
+    "Ville ou localité (facultatif)",
+    "城市或地区（选填）"
+  ],
+  "Skip or place not listed": [
+    "Omitir o localidad no incluida",
+    "Passer ou localité absente",
+    "跳过或找不到所在地区"
+  ],
+  "County or equivalent": ["Condado o equivalente", "Comté ou équivalent", "县或同级地区"],
+  "I’m not sure or prefer to skip": [
+    "No sé o prefiero omitirlo",
+    "Je ne sais pas ou je préfère passer",
+    "不确定或跳过"
+  ],
+  "Clear location": ["Borrar ubicación", "Effacer le lieu", "清除地区"],
+  "Apply location": ["Confirmar ubicación", "Confirmer le lieu", "确认地区"],
+  "Rental location": ["Ubicación de la vivienda", "Lieu du logement", "出租屋所在地"],
+  "ZIP code, city, or county": [
+    "Código postal, ciudad o condado",
+    "Code postal, ville ou comté",
+    "邮编、城市或县"
+  ],
+  "Where is your rental?": [
+    "¿Dónde está la vivienda?",
+    "Où se trouve le logement ?",
+    "出租屋在哪里？"
+  ],
+  "Rental issue": ["Problema de alquiler", "Problème de location", "租房问题"],
+  "Choose an issue": ["Elige un problema", "Choisir un sujet", "选择问题"],
+  "Add another issue": ["Añadir otro problema", "Ajouter un autre sujet", "添加其他问题"],
+  "Choose another topic": ["Elige otro tema", "Choisir un autre sujet", "选择其他问题"],
+  "Selected topics": ["Temas elegidos", "Sujets choisis", "已选问题"],
+  "Remove": ["Quitar", "Retirer", "移除"],
+  "Find a county by name": [
+    "Buscar condado por nombre",
+    "Rechercher un comté par nom",
+    "按名称查找县"
+  ],
+  "County name": ["Nombre del condado", "Nom du comté", "县名"],
+  "Search across all states. Leave out your street address.": [
+    "Busca en todos los estados. No escribas tu dirección.",
+    "Recherche dans tous les États. N’indiquez pas votre adresse.",
+    "搜索所有州。请勿输入街道地址。"
+  ],
+  "No county match. Try a shorter name, or use the lists below.": [
+    "Sin resultados. Prueba un nombre más corto o usa las listas.",
+    "Aucun résultat. Abrégez le nom ou utilisez les listes.",
+    "没有找到该县，请缩短名称或使用下方列表。"
+  ],
+  "matches. Select a county, then apply your location.": [
+    "resultados. Elige el condado y confirma la ubicación.",
+    "résultats. Sélectionnez le comté et confirmez le lieu.",
+    "个结果。请选择县并确认地区。"
+  ],
+  "This place spans multiple counties.": [
+    "Esta localidad abarca varios condados.",
+    "Cette localité couvre plusieurs comtés.",
+    "此地跨越多个县。"
+  ],
+  "Choose a county only if you know it. A place name alone does not confirm local rules.": [
+    "Elige el condado solo si lo sabes. El nombre del lugar no determina qué normas se aplican.",
+    "Choisissez le comté si vous le connaissez. Le nom seul ne suffit pas à déterminer les règles locales.",
+    "如不确定，可跳过县名。仅凭地名无法确定适用的法规。"
+  ],
+  "Locations use the": [
+    "Datos del censo de EE. UU.",
+    "Données du recensement américain",
+    "美国人口普查数据"
+  ],
+  "U.S. Census Gazetteer. Recognizing a location doesn’t mean we have reviewed its laws or services.": [
+    "La lista no indica que hayamos verificado las leyes ni los servicios locales.",
+    "Un lieu répertorié ne garantit pas la vérification des règles ou des services locaux.",
+    "列出地区不代表已核实当地法规或服务。"
   ]
 }
