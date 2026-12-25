@@ -1,0 +1,27 @@
+import { it, expect } from "vitest"
+import type { Resource, Topic } from "./data"
+import { findTopics, findResources } from "./filter"
+
+it("matches rental phrases regardless of accents, order, and punctuation", () => {
+  const topics: Topic[] = [
+    {
+      code: "I17",
+      title: "I haven’t received my deposit",
+      group: "Security deposits",
+      example: "deposit missing",
+      terms: ["deposit refund"],
+      description: "",
+      related: [],
+    },
+  ]
+  expect(findTopics(topics, "REFUND déposit")).toEqual(topics)
+  expect(findTopics(topics, "haven't")).toEqual(topics)
+  expect(findTopics(topics, "lease")).toEqual([])
+})
+it("does not infer county reach from a state-only selection", () => {
+  const items = [{ areas: ["34013"], issues: ["I17"], service: "" }] as Resource[]
+  const filters = { query: "", issue: "I17", state: "34", county: "", service: "" }
+  expect(findResources(items, filters)).toEqual([])
+  expect(findResources(items, { ...filters, county: "34013" })).toEqual(items)
+  expect(findResources(items, { ...filters, county: "34013", issue: "I01" })).toEqual([])
+})

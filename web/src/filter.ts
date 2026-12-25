@@ -1,0 +1,34 @@
+import type { Topic, Resource } from "./data"
+function normalize(text: string) {
+  return text
+    .toLowerCase()
+    .replace(/[’']/g, "")
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\d]+/gu, " ")
+    .trim()
+}
+function matches(query: string, fields: string[]) {
+  const haystack = normalize(fields.join(" "))
+  return normalize(query)
+    .split(" ")
+    .every((word) => haystack.includes(word))
+}
+export function findTopics(topics: Topic[], query: string) {
+  return topics.filter((t) =>
+    matches(query, [t.title, t.example, t.group, t.description, ...t.terms]),
+  )
+}
+export function findResources(
+  records: Resource[],
+  filters: { query: string; issue: string; state: string; county: string; service: string },
+) {
+  const { query, issue, state, county, service } = filters
+  return records.filter(
+    (r) =>
+      (!issue || r.issues.includes(issue)) &&
+      (!service || service === r.service) &&
+      (r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
+      matches(query, [r.title, r.organization, r.service, r.description]),
+  )
+}
