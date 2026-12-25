@@ -118,3 +118,24 @@ test("J09 Clear a lockout journey on a borrowed phone after urgent help", async 
   await expect(page.locator(".topic-plan")).toHaveCount(0)
   await expect(page.getByLabel("Rental issue")).toHaveValue("")
 })
+
+test("J10 Relax a service filter without dropping the rental county or utility topic", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [item, { ...item, key: "other", service: "ALT", issues: ["I07"] }] }),
+  )
+  await page.goto("/#resources")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByLabel("County or equivalent").selectOption("34013")
+  await page.getByText("Apply location").click()
+  await page.getByLabel("Rental issue").selectOption("I07")
+  const service = page.getByRole("combobox", { name: "Service" })
+  await service.selectOption("TEST SERVICE")
+  await expect(page.getByText(/No verified listings match/)).toBeVisible()
+  await service.selectOption("")
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I07")
+  await expect(page.getByRole("heading", { name: /Essex County/ })).toBeVisible()
+})
