@@ -1,7 +1,7 @@
 """Validation shared by private intake and public reads."""
 
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 from typing import Literal, Self
 
 from pydantic import (
@@ -96,3 +96,18 @@ class Offering(StrictText):
         ):
             raise ValueError("Missing direct evidence for the offering")
         return self
+
+
+Content = Guidance | Offering
+
+
+def validate_window(item: Content, checked: datetime, due: datetime) -> None:
+    days = {"ordinary": 30 if isinstance(item, Offering) else 90, "changing": 7, "emergency": 1}
+    if not checked < due <= checked + timedelta(days=days[item.risk]):
+        raise ValueError("Review interval exceeds risk limit")
+    if any(not s.current(checked) or s.recheck < due for s in item.sources):
+        raise ValueError("Evidence does not cover review interval")
+    if isinstance(item, Guidance) and (
+        checked < item.effective or item.sunset and due > item.sunset
+    ):
+        raise ValueError("Outside effective period")

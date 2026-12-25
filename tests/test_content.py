@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from navigator.content import Citation, Guidance, Offering
+from navigator.content import Citation, Guidance, Offering, validate_window
 
 now = datetime.now(UTC)
 source = dict(
@@ -119,3 +119,25 @@ def test_unknown_access():
     row = Offering.model_validate(offering)
     assert not row.languages and not row.access
     assert row.entry.eligibility is None
+
+
+@pytest.mark.parametrize("risk,days", [("ordinary", 90), ("emergency", 1), ("changing", 7)])
+def test_review_intervals(risk, days):
+    row = Guidance.model_validate(
+        guide | dict(risk=risk, sources=[source | dict(recheck=now + timedelta(days=100))])
+    )
+    cutoff = now + timedelta(days=days)
+    validate_window(row, now, cutoff)
+    with pytest.raises(ValueError):
+        validate_window(row, now, cutoff + timedelta(seconds=1))
+
+
+def test_dependency_expires_before_check():
+    with pytest.raises(ValueError, match="Evidence"):
+        validate_window(Offering.model_validate(offering), now, now + timedelta(days=2))
+    with pytest.raises(ValueError, match="effective"):
+        validate_window(
+            Guidance.model_validate(guide | dict(sunset=now + timedelta(hours=1))),
+            now,
+            now + timedelta(hours=2),
+        )
