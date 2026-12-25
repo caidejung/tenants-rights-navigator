@@ -7,11 +7,24 @@ The local prototype implements the following subset. The broader model remains a
 | Boundary | Current behavior | Remaining limitation |
 | --- | --- | --- |
 | [React shell](../web/src/App.tsx) | Hash navigation, temporary selections, local filtering, and a shared urgent dialog | English only, no offline operation or complete accessibility audit |
-| [FastAPI](../navigator/api.py) | GET /api/health checks PostgreSQL. GET /api/issues returns the catalog. GET /api/locations returns the active release. GET /api/resources returns eligible public records. | Full lists are fetched to keep searches local. Evaluate response size and freshness before scaling the directory. |
-| [SQLAlchemy](../navigator/models.py) | Issue metadata, dated state and county identities, program submissions, geographic and topic joins, and a provisional review table | No legal claim storage, staff access model, or production approval process |
+| [FastAPI](../navigator/api.py) | GET /api/health checks PostgreSQL. GET /api/issues returns the catalog. GET /api/locations returns the active release. GET /api/resources and GET /api/guidance return current public versions. POST /api/reports accepts structured corrections. | Full lists are fetched to keep searches local. Evaluate response size and freshness before scaling the directory. |
+| [SQLAlchemy](../navigator/models.py) | Issue metadata, dated state and county identities, program submissions, geographic and topic joins, immutable editorial versions, decisions, permission grants, and correction reports | No production identity service, automatic source monitoring, or shared evidence archive |
 | [Alembic](../migrations/versions) | Versioned schema changes, database comparison, and isolated upgrade and downgrade testing | No production deployment, recovery rehearsal, or operational monitoring |
 
-The service has no public write endpoints. Local CLI operations require database access. The directory read requires a current approval on the latest review, safe HTTPS destinations, active area coverage, and a submission without a withdrawal. These preliminary filters cannot establish source quality. Do not promote records manually. Before public use, bind every decision to an immutable version, enforce reviewer roles, and invalidate dependent views after changes.
+### Local publication path
+
+The [review desk](review-desk.md) binds decisions to an editorial_edition primary key comprising kind, key, and version. A JSONB snapshot captures all submitted wording and citations. A program snapshot references an existing private program by key and operator. This preserves the exact reviewed content across corrections. References inside the snapshot rely on application validation. The normalized [relational design](database/model.md) remains the target for reusable evidence and cross-record dependencies.
+
+| Relation | Integrity boundary |
+| --- | --- |
+| editorial_edition | Positive integer version per program or guidance key. Author, submission time, reason, and validated payload are required. A newer draft hides previous versions. |
+| decision | Foreign key to an edition plus unique action per version. Actor, decision time, and reason are mandatory. Only verification has a required future cutoff. PostgreSQL triggers block edits and deletions on both history tables. |
+| editorial_permission | Login, role, and territory identify a grant. The expiration is mandatory. Legal reviewers require exact territory assignments. |
+| correction_signal | Generated ID and edition reference with predefined reason and receipt time. A partial unique index limits duplicate open reports. Resolution requires editor, disposition, and time together. |
+
+The [visibility query](../navigator/publication.py) checks current verification, independent approval, publication, dependency dates, active geographic edition, and topic references. Legacy program_review rows cannot grant visibility. No tenant choices are stored in these relations. Staff actions use transaction-scoped advisory locks. The [staff checks](../navigator/staff.py) assume trusted database access. They cannot protect against direct database writers.
+
+Public reads fetch whole lists and recheck scope per item. Measure query counts and transfer costs before scaling. Clients refresh at review cutoffs, on return, and about every minute while active. An open tab may lag a withdrawal. App printing rechecks the feed. Browser print commands and existing paper copies remain outside that protection.
 
 The [national links](../web/src/ui.tsx) reference [USA.gov emergency housing](https://www.usa.gov/emergency-housing), [rent assistance](https://www.usa.gov/emergency-pay-rent), [landlord complaints](https://www.usa.gov/tenant-rights), and [Legal Services Corporation](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help). They are navigation aids outside the verified directory. Recheck their destinations and assign an editorial owner before public release.
 

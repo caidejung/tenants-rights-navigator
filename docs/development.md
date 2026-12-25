@@ -33,7 +33,7 @@ Stop each server with Ctrl+C. If using Compose, `docker compose stop` preserves 
 
 ## Local directory intake
 
-Use `.venv/bin/python -m navigator.intake --list` to inspect submissions. The CLI accepts `--submit .local/submission.json` or `--withdraw PROGRAM_KEY`. Submission files must contain public provider information only. Keep them out of Git. For exact input constraints see [Submission](../navigator/intake.py).
+Global readers use `.venv/bin/python -m navigator.intake --list` to inspect submissions. The CLI accepts `--submit .local/submission.json` or `--withdraw PROGRAM_KEY`. Submission requires author access across the declared territory. Submission files must contain public provider information only. Keep them out of Git. For exact input constraints see [Submission](../navigator/intake.py).
 
 | JSON fields | Meaning |
 | --- | --- |
