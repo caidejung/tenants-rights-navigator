@@ -139,5 +139,36 @@
     "Estos ajustes duran hasta que recargues la página o borres tus selecciones.",
     "Ces réglages restent actifs jusqu’à l’actualisation de la page ou l’effacement des choix.",
     "刷新页面或清除选择后，设置将恢复默认。"
+  ],
+  "Rent and financial disputes": ["Alquiler y pagos", "Loyer et paiements", "租金与费用"],
+  "Leases and occupancy": ["Contratos y ocupantes", "Bail et occupants", "租约和居住安排"],
+  "Security deposits": ["Depósitos de garantía", "Dépôts de garantie", "押金"],
+  "Housing conditions": ["Condiciones de la vivienda", "État du logement", "住房条件"],
+  "Maintenance and repairs": [
+    "Mantenimiento y reparaciones",
+    "Entretien et réparations",
+    "维修和保养"
+  ],
+  "Landlord conduct": ["Conducta del propietario", "Comportement du propriétaire", "房东行为"],
+  "Housing discrimination": [
+    "Discriminación en la vivienda",
+    "Discrimination au logement",
+    "住房歧视"
+  ],
+  "Disability accommodations": [
+    "Ajustes por discapacidad",
+    "Aménagements liés au handicap",
+    "残障便利措施"
+  ],
+  "Tenant protections": ["Protecciones para inquilinos", "Protections des locataires", "租户权益"],
+  "Eviction and housing displacement": [
+    "Desalojo y pérdida de vivienda",
+    "Expulsion et perte de logement",
+    "驱逐与搬迁"
+  ],
+  "Housing court procedures": [
+    "Procesos judiciales de vivienda",
+    "Procédures judiciaires",
+    "住房诉讼程序"
   ]
 }

@@ -1,3 +1,4 @@
+import { localTopic } from "./topics"
 import { useText } from "./language"
 import { PostalSearch } from "./PostalSearch"
 import { CountySearch } from "./CountySearch"
@@ -9,7 +10,9 @@ import { Dialog, Status } from "./ui"
 
 export function useChoices() {
   const places = usePublicData("locations")
-  const topics = usePublicData("issues")
+  const { lang } = useText()
+  const issues = usePublicData("issues")
+  const topics = { ...issues, data: issues.data?.map((topic) => localTopic(topic, lang)) }
   const sources = usePublicData("sources")
   const [loadCities, startCities] = useState(false)
   const cities = usePublicData("municipalities", loadCities)
@@ -160,8 +163,10 @@ function AreaFields({
         </select>
       </label>
       <p className="small">
-        {t("Locations use the")} {choices.places.data?.edition} U.S. Census Gazetteer. Recognizing a
-        location doesn’t mean we have reviewed its laws or services.
+        {t("Locations use the")} {choices.places.data?.edition}{" "}
+        {t(
+          "U.S. Census Gazetteer. Recognizing a location doesn’t mean we have reviewed its laws or services.",
+        )}
       </p>
       <div className="row">
         <button
