@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { Sources } from "./Sources"
 import { Print } from "./Print"
 import { Preparation } from "./Preparation"
@@ -8,12 +9,13 @@ import { IssueChoice, MoreIssues, LocationChoice, type Choices } from "./Choices
 import { NationalLinks } from "./ui"
 
 export function Navigator({ choices }: { choices: Choices }) {
+  const { t, lang } = useText()
   const { topic, topics, location, selected } = choices
   const feed = usePublication("guidance")
   return (
     <div className="wrap page">
-      <h1>Tenant navigator</h1>
-      <p>Choose an issue and where the rental is or was. Change either choice as you go.</p>
+      <h1>{t("Tenant navigator")}</h1>
+      <p>{t("Choose an issue and where the rental is or was. Change either choice as you go.")}</p>
       <div className="fields controls">
         <LocationChoice choices={choices} />
         <IssueChoice choices={choices} />
@@ -23,7 +25,7 @@ export function Navigator({ choices }: { choices: Choices }) {
         <section aria-live="polite" aria-atomic="true" className="result">
           <p className="context">
             <MapPin size={18} aria-hidden="true" />{" "}
-            {location ?? "United States · No location selected"}
+            {location ?? t("United States · No location selected")}
           </p>
 
           {topic ? (
@@ -34,14 +36,14 @@ export function Navigator({ choices }: { choices: Choices }) {
                   current && (
                     <section className="result topic-plan" key={id}>
                       <h2>{current.title}</h2>
-                      <p>{current.description}</p>
+                      {lang === "en" && <p>{current.description}</p>}
                       <Guidance choices={choices} feed={feed} issue={id} />
                       <Preparation topic={current} choices={choices} />
                     </section>
                   )
                 )
               })}
-              <h3 className="related">Related issues</h3>
+              <h3 className="related">{t("Related issues")}</h3>
               <div className="related">
                 {topic.related
                   .filter((id) => !selected.includes(id))
@@ -54,13 +56,12 @@ export function Navigator({ choices }: { choices: Choices }) {
             </>
           ) : (
             <p>
-              Not sure which issue fits? Search the <a href="#issues">issue library</a> using words
-              you’d use to describe the problem. You can also visit a national starting point
-              directly.
+              {t("Not sure which issue fits?")}{" "}
+              <a href="#issues">{t("Search the issue library")}</a>
             </p>
           )}
           <a href="#resources" className="primary">
-            Check the resource directory →
+            {t("Check the resource directory")} →
           </a>
         </section>
         <div className="result">

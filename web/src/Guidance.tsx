@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { Report } from "./Report"
 import type { Choices } from "./Choices"
 import { applicable } from "./coverage"
@@ -14,11 +15,14 @@ export function Guidance({
   issue: string
   feed: ReturnType<typeof usePublication<"guidance">>
 }) {
+  const { t } = useText()
   const { places, state, county, location } = choices
   if (!feed.data) return <Status label="guidance" {...feed} />
   if (!places.data) return <Status label="locations" {...places} />
   if (feed.data.some((r) => r.edition !== places.data?.edition))
-    return <p role="alert">Location data changed. Reload the page before checking guidance.</p>
+    return (
+      <p role="alert">{t("Location data changed. Reload the page before checking guidance.")}</p>
+    )
   const rows = applicable(
     feed.data,
     issue,
@@ -41,7 +45,7 @@ export function Guidance({
                 : "County or equivalent"
         const area = places.data?.areas.find((a) => a.code === r.area)
         return (
-          <article className="explanation" key={r.key + "/" + r.version}>
+          <article className="explanation" lang="en" key={r.key + "/" + r.version}>
             <h3>
               {label} ·{" "}
               {area?.name ??
@@ -69,8 +73,10 @@ export function Guidance({
       })}
       {!rows.some((r) => r.area === (choices.city || county || state || "US")) && (
         <p>
-          We haven’t verified {location ? "local" : "national"} legal guidance for this issue. This
-          gap doesn’t tell you what protections apply.
+          {location
+            ? t("We haven’t verified local legal guidance for this issue.")
+            : t("We haven’t verified national legal guidance for this issue.")}{" "}
+          {t("This gap doesn’t tell you what protections apply.")}
         </p>
       )}
       {rows.length > 0 && (

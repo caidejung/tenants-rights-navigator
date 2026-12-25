@@ -1,0 +1,57 @@
+{
+  "Rent and financial disputes": [
+    "Anota las cantidades, las fechas de pago y cualquier cambio en las facturas. Busca los recibos que tengas.",
+    "Notez les montants, les dates de paiement et les changements de facturation. Rassemblez les reçus disponibles.",
+    "记下金额、付款日期和账单变化，整理手头的收据。"
+  ],
+  "Leases and occupancy": [
+    "Busca el contrato y marca la cláusula que te preocupa. Anota quién vive en la vivienda y las fechas importantes.",
+    "Repérez la clause qui vous préoccupe dans le bail. Notez qui habite le logement et les dates importantes.",
+    "找出租约中让你担心的条款，记下居住人员和重要日期。"
+  ],
+  "Security deposits": [
+    "Compara el depósito pagado con la cantidad devuelta. Busca fotos, recibos y la lista de descuentos.",
+    "Comparez le dépôt versé avec le montant restitué. Cherchez les photos, les reçus et le détail des retenues.",
+    "比较押金支付和退还金额，整理照片、收据及扣款明细。"
+  ],
+  "Housing conditions": [
+    "Anota cuándo empezó el problema, las habitaciones afectadas y a quién se lo comunicaste. Evita exponerte al peligro.",
+    "Notez le début du problème, les pièces touchées et les personnes prévenues. Ne vous mettez pas en danger.",
+    "记下问题开始的时间、受影响的房间和通知过的人。不要冒险。"
+  ],
+  "Maintenance and repairs": [
+    "Anota cuándo pediste la reparación y qué respuesta recibiste. Busca mensajes, fotos y presupuestos.",
+    "Notez les dates des demandes de réparation et les réponses reçues. Rassemblez messages, photos et devis.",
+    "记下报修日期和收到的回复，整理消息、照片和报价单。"
+  ],
+  "Landlord conduct": [
+    "Si es seguro, anota qué pasó y cuándo. Piensa en una forma segura de hablar con alguien que pueda ayudarte.",
+    "Si possible sans danger, notez les faits et les dates. Cherchez un moyen sûr de contacter une personne de confiance.",
+    "在安全的情况下记录事件和日期。考虑如何安全联系可信赖的人。"
+  ],
+  "Housing discrimination": [
+    "Anota lo que te dijeron, cuándo ocurrió y qué trato recibiste. Guarda los anuncios y mensajes que tengas.",
+    "Notez les propos, les dates et la façon dont on vous a traité. Gardez les annonces et les messages disponibles.",
+    "记下对方说了什么、时间和你受到的待遇，保留广告和消息。"
+  ],
+  "Disability accommodations": [
+    "Describe el cambio que necesitas y qué respuesta recibiste. No escribas datos médicos aquí.",
+    "Décrivez le changement souhaité et la réponse reçue. Ne saisissez aucune donnée médicale ici.",
+    "说明需要的调整和已收到的回复。请勿在这里输入医疗信息。"
+  ],
+  "Tenant protections": [
+    "Prepara una cronología de los cambios y busca las comunicaciones del propietario o del programa de vivienda.",
+    "Rassemblez les messages du propriétaire ou du programme de logement et classez les événements par date.",
+    "按时间整理变化和房东或住房计划发来的通知。"
+  ],
+  "Eviction and housing displacement": [
+    "Si tienes un aviso, busca las fechas y pide ayuda legal cuanto antes. Para encontrar alojamiento, abre Ayuda urgente.",
+    "Repérez les dates sur tout avis reçu et cherchez rapidement une aide juridique. Pour un hébergement, ouvrez Aide urgente.",
+    "如收到通知，请查看日期并尽快寻求法律帮助。如需住宿，请打开紧急求助。"
+  ],
+  "Housing court procedures": [
+    "Busca el nombre del tribunal, las fechas y las instrucciones para comparecer. Pide ayuda legal cuanto antes.",
+    "Repérez le tribunal, les dates et les modalités de comparution. Cherchez rapidement une aide juridique.",
+    "查看法院名称、日期和出庭说明，尽快寻求法律帮助。"
+  ]
+}

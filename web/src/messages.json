@@ -385,5 +385,85 @@
     "El recorrido real puede variar.",
     "Les trajets réels peuvent varier.",
     "实际路程可能不同。"
+  ],
+  "Tenant navigator": ["Orientación para inquilinos", "Parcours du locataire", "租房指引"],
+  "Choose an issue and where the rental is or was. Change either choice as you go.": [
+    "Elige un problema y el lugar donde alquilas o alquilabas. Puedes cambiar ambos.",
+    "Choisissez un problème et le lieu du logement concerné. Vous pouvez modifier vos choix.",
+    "选择租房问题和当前或之前租住的地区。可随时修改。"
+  ],
+  "United States · No location selected": [
+    "Estados Unidos · Sin ubicación",
+    "États-Unis · Aucun lieu sélectionné",
+    "美国 · 未选择地区"
+  ],
+  "Related issues": ["Temas relacionados", "Sujets associés", "相关问题"],
+  "Check the resource directory": [
+    "Consultar el directorio",
+    "Consulter l’annuaire",
+    "查看援助目录"
+  ],
+  "Print this summary": ["Imprimir este resumen", "Imprimer ce résumé", "打印此摘要"],
+  "Before you ask for help": [
+    "Antes de pedir ayuda",
+    "Avant de demander de l’aide",
+    "求助前的准备"
+  ],
+  "Questions to ask a legal adviser": [
+    "Preguntas para un profesional del derecho",
+    "Questions à poser à un juriste",
+    "可向法律顾问咨询的问题"
+  ],
+  "Location data changed. Reload the page before checking guidance.": [
+    "Cambiaron los datos de ubicación. Actualiza la página antes de continuar.",
+    "Les lieux ont changé. Actualisez la page avant de continuer.",
+    "地区数据已更改，请刷新页面后再查看指引。"
+  ],
+  "Not sure which issue fits?": [
+    "¿No sabes qué tema elegir?",
+    "Vous hésitez sur le sujet ?",
+    "不确定选哪项？"
+  ],
+  "Search the issue library": ["Buscar en los temas", "Rechercher un sujet", "搜索常见问题"],
+  "We haven’t verified local legal guidance for this issue.": [
+    "Aún no hemos verificado información legal local sobre este problema.",
+    "Nous n’avons pas encore vérifié les informations juridiques locales sur ce sujet.",
+    "我们尚未核实此问题的当地法律信息。"
+  ],
+  "We haven’t verified national legal guidance for this issue.": [
+    "Aún no hemos verificado información legal nacional sobre este problema.",
+    "Nous n’avons pas encore vérifié les informations juridiques nationales sur ce sujet.",
+    "我们尚未核实此问题的全国性法律信息。"
+  ],
+  "This gap doesn’t tell you what protections apply.": [
+    "Esto no indica qué protecciones te corresponden.",
+    "Cette lacune ne permet pas de déterminer vos protections.",
+    "不能据此判断你能获得哪些保护。"
+  ],
+  "You can still ask for help if you don’t have records.": [
+    "Puedes pedir ayuda aunque no tengas documentos.",
+    "Même sans documents, vous pouvez demander de l’aide.",
+    "即使没有相关记录，也可以寻求帮助。"
+  ],
+  "Which rules apply to my rental?": [
+    "¿Qué normas se aplican a mi vivienda?",
+    "Quelles règles s’appliquent à mon logement ?",
+    "哪些规定适用于我的出租屋？"
+  ],
+  "What steps can I take, and how much time do I have?": [
+    "¿Qué puedo hacer y cuánto tiempo tengo?",
+    "Quelles démarches puis-je faire et de combien de temps est-ce que je dispose ?",
+    "可以采取哪些步骤？我还有多少时间？"
+  ],
+  "Checking for changes…": ["Buscando cambios…", "Vérification en cours…", "正在检查更新…"],
+  "The information changed. Check the updated page before printing.": [
+    "La información cambió. Revisa la página antes de imprimir.",
+    "Les informations ont changé. Vérifiez la page avant de l’imprimer.",
+    "信息已更改，请在打印前查看更新的页面。"
+  ],
+  "Couldn’t check for changes. Try again when connected.": [
+    "No se pudieron comprobar los cambios. Inténtalo cuando tengas conexión.",
+    "Vérification impossible. Réessayez une fois en ligne.",
+    "无法检查更新。请联网后再试。"
   ]
 }

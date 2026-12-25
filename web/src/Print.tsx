@@ -1,3 +1,4 @@
+import { useText, type Message } from "./language"
 import { useState, useRef, useEffect } from "react"
 import { Printer } from "lucide-react"
 import { read, type Publication } from "./data"
@@ -10,7 +11,8 @@ export function Print({
   rows: Publication[] | undefined
   retry: () => void
 }) {
-  const [message, set] = useState("")
+  const { t } = useText()
+  const [message, set] = useState<Message | "">("")
   const pending = useRef<AbortController | null>(null)
   useEffect(() => () => pending.current?.abort(), [])
   async function print() {
@@ -42,9 +44,9 @@ export function Print({
         disabled={!rows || message === "Checking for changes…"}
         onClick={print}
       >
-        <Printer aria-hidden="true" /> Print this summary
+        <Printer aria-hidden="true" /> {t("Print this summary")}
       </button>
-      {message && <p role="status">{message}</p>}
+      {message && <p role="status">{t(message)}</p>}
     </div>
   )
 }
