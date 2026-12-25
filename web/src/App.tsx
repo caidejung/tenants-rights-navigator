@@ -1,3 +1,4 @@
+import { Reading } from "./Reading"
 import { LanguageContext, languages, useText, type Language, type Message } from "./language"
 import { Globe2, Menu, X } from "lucide-react"
 import "./navigation.css"
@@ -120,6 +121,7 @@ function TenantSession({
                 {t("Some details and official documents are in English.")}
               </span>
             )}
+            <Reading />
             <label className="language">
               <Globe2 aria-hidden="true" size={18} />
               <select

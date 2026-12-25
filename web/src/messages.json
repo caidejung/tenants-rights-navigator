@@ -128,5 +128,16 @@
     "La lista no indica que hayamos verificado las leyes ni los servicios locales.",
     "Un lieu répertorié ne garantit pas la vérification des règles ou des services locaux.",
     "列出地区不代表已核实当地法规或服务。"
+  ],
+  "Reading options": ["Lectura", "Lecture", "阅读设置"],
+  "Larger text": ["Texto más grande", "Agrandir le texte", "放大文字"],
+  "Higher contrast": ["Más contraste", "Contraste renforcé", "增强对比度"],
+  "More line spacing": ["Más espacio entre líneas", "Espacer les lignes", "增加行距"],
+  "Done": ["Listo", "Terminé", "完成"],
+  "Reset display": ["Restablecer pantalla", "Réinitialiser", "恢复默认"],
+  "These settings apply until you reload or clear your choices.": [
+    "Estos ajustes duran hasta que recargues la página o borres tus selecciones.",
+    "Ces réglages restent actifs jusqu’à l’actualisation de la page ou l’effacement des choix.",
+    "刷新页面或清除选择后，设置将恢复默认。"
   ]
 }

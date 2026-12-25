@@ -81,3 +81,69 @@
     padding-top: 6px;
   }
 }
+.reading,
+.reading-check {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+}
+.utility .wrap {
+  flex-wrap: wrap;
+  column-gap: 18px;
+}
+.reading {
+  font-size: 0.9rem;
+  color: var(--teal);
+}
+.reading-check input {
+  height: 24px;
+  width: 24px;
+  accent-color: var(--teal);
+  flex: none;
+}
+@media screen {
+  :root.large {
+    font-size: 145%;
+  }
+  :root.space :is(p, li, label, summary) {
+    line-height: 1.95;
+    word-spacing: 0.07em;
+  }
+  :root.contrast {
+    --teal: #00423a;
+    --muted: #101010;
+    --ink: #000;
+    --paper: #fff;
+    --rule: #333;
+    --mint: #fff;
+  }
+  .contrast :is(select, input, button, .primary, .choice > button, .input) {
+    border: 2px solid currentColor;
+  }
+  .contrast .text-link {
+    padding-inline: 6px;
+  }
+  .contrast .input input {
+    border: none;
+  }
+  .contrast a {
+    text-decoration: underline;
+  }
+  .contrast :focus-visible {
+    outline: 4px solid #0031ab;
+  }
+}
+@media (max-width: 760px) {
+  .utility .wrap {
+    justify-content: space-between;
+    column-gap: 6px;
+  }
+  .language select {
+    max-width: 100%;
+  }
+  .large .bar .brand {
+    font-size: 0.9rem;
+  }
+}
