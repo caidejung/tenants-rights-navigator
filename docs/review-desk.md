@@ -20,3 +20,11 @@ Use `.venv/bin/python -m navigator.desk ACTION KIND KEY VERSION`. KIND is guidan
 Use the [content definitions](../navigator/content.py) for input fields. Program drafts include a complete intake snapshot in entry. The key and operator must match private intake. Compare all other fields to primary evidence, including changes from intake. Guidance covers 1 issue and 1 scope per statement. Only use current general material. Omit individual deadlines, historical interpretation, unresolved conflicts, partial service territories, and services whose access varies by route.
 
 Use `.venv/bin/python -m navigator.queue` with global reader permission daily. Check unresolved drafts, upcoming deadlines within 7 days, blocked scopes, and overdue items. Follow the [editorial lifecycle](editorial-lifecycle.md) for escalation. The register cannot discover source changes independently. If a source changes, inspect all dependent versions and withdraw unsafe content immediately. No automatic alerts or qualification checks exist.
+
+## Triage a correction report
+
+Use `.venv/bin/python -m navigator.reports` with global reader access. The report list shows the receipt time, record type, key, version, and selected reason. Open reports with the same reference and reason collapse into a single item. No name, search, screening answer, or narrative belongs in a report.
+
+An unconfirmed report does not change publication state. Inspect the referenced version and any replacement. Use the duty role to dispute or withdraw unsafe material immediately. Confirm any corrections independently and repeat the release process. Only then use `.venv/bin/python -m navigator.reports --resolve ID --reason SUMMARY` with duty access to record the investigation outcome. Resolution alone cannot restore a version.
+
+The public endpoint requires a custom request header and a current public reference. Before public use, provide abuse controls, a staffed escalation route, and a tested retention policy. The development server does not provide these safeguards.
