@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the proposed rent, start date, and included services with your last rent statement.",
+  "missing": "If the increase was discussed in person, note when you heard about it and what was said.",
+  "questions": [
+    "Does the timing of this change fit my rental agreement?",
+    "Which parts of the new amount count as rent where I live?"
+  ],
+  "followUp": { "if": "Are you also trying to check local rent limits?", "issue": "I44" }
+}
