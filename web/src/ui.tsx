@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react"
 import { ArrowUpRight, X, RotateCcw } from "lucide-react"
 
@@ -10,6 +11,7 @@ export function Dialog({
   children: ReactNode
   close: () => void
 }) {
+  const { t } = useText()
   const panel = useRef<HTMLDialogElement>(null)
   const heading = useId()
   useLayoutEffect(() => {
@@ -33,7 +35,7 @@ export function Dialog({
       <div className="dialog-inner">
         <div className="row">
           <h2 id={heading}>{title}</h2>
-          <button type="button" className="icon-button" aria-label="Close" onClick={close}>
+          <button type="button" className="icon-button" aria-label={t("Close")} onClick={close}>
             <X />
           </button>
         </div>

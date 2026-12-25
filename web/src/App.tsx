@@ -1,3 +1,6 @@
+import { LanguageContext, languages, useText, type Language, type Message } from "./language"
+import { Globe2, Menu, X } from "lucide-react"
+import "./navigation.css"
 import { Guide } from "./Guide"
 import { Sources } from "./Sources"
 import { Shared } from "./Shared"
@@ -12,7 +15,7 @@ import { Urgent } from "./ui"
 
 function Brand() {
   return (
-    <a className="brand" href="#home">
+    <a className="brand" lang="en" href="#home">
       <svg
         aria-hidden="true"
         width="42"
@@ -36,7 +39,7 @@ const pages = {
   resources: "Resources",
   sources: "Sources",
   guide: "Guide",
-}
+} as const
 type Page = keyof typeof pages
 function current(): Page | `referral/${string}` {
   const hash = location.hash.slice(1)
@@ -45,22 +48,40 @@ function current(): Page | `referral/${string}` {
 }
 export function App() {
   const [session, reset] = useState(0)
+  const [lang, setLang] = useState<Language>("en")
+  useEffect(() => {
+    document.documentElement.lang = lang
+  }, [lang])
   return (
-    <TenantSession
-      key={session}
-      clear={() => {
-        window.history.replaceState(null, "", "#home")
-        reset((n) => n + 1)
-        window.scrollTo(0, 0)
-      }}
-    />
+    <LanguageContext.Provider value={lang}>
+      <TenantSession
+        changeLanguage={setLang}
+        key={session}
+        clear={() => {
+          window.history.replaceState(null, "", "#home")
+          reset((n) => n + 1)
+          window.scrollTo(0, 0)
+        }}
+      />
+    </LanguageContext.Provider>
   )
 }
-function TenantSession({ clear }: { clear: () => void }) {
+function TenantSession({
+  clear,
+  changeLanguage,
+}: {
+  clear: () => void
+  changeLanguage: (lang: Language) => void
+}) {
+  const { t, lang } = useText()
+  const [menu, openMenu] = useState(false)
+
   const choices = useChoices()
   const [page, setPage] = useState(current)
+  const title = t(Object.hasOwn(pages, page) ? pages[page as Page] : "Shared referral")
   useEffect(() => {
     function navigate() {
+      openMenu(false)
       setPage(current())
       document.getElementById("main")?.focus()
       window.scrollTo(0, 0)
@@ -69,10 +90,8 @@ function TenantSession({ clear }: { clear: () => void }) {
     return () => window.removeEventListener("hashchange", navigate)
   }, [])
   useEffect(() => {
-    document.title =
-      (Object.hasOwn(pages, page) ? pages[page as Page] : "Shared referral") +
-      " | Tenant Rights Navigator"
-  }, [page])
+    document.title = title + " | Tenant Rights Navigator"
+  }, [title])
   const [urgent, setUrgent] = useState(false)
   return (
     <>
@@ -84,21 +103,71 @@ function TenantSession({ clear }: { clear: () => void }) {
           document.getElementById("main")?.focus()
         }}
       >
-        Skip to content
+        {t("Skip to content")}
       </a>
-      <header>
+      <header
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && menu) {
+            openMenu(false)
+            document.getElementById("menu-toggle")?.focus()
+          }
+        }}
+      >
+        <div className="utility">
+          <div className="wrap">
+            {lang !== "en" && (
+              <span className="translation-note">
+                {t("Some details and official documents are in English.")}
+              </span>
+            )}
+            <label className="language">
+              <Globe2 aria-hidden="true" size={18} />
+              <select
+                aria-label={t("Language")}
+                value={lang}
+                onChange={(e) => changeLanguage(e.target.value as Language)}
+              >
+                {Object.entries(languages).map(([id, name]) => (
+                  <option lang={id} key={id} value={id}>
+                    {name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+        </div>
         <div className="wrap bar">
           <Brand />
-          <nav aria-label="Main">
+          <button
+            id="menu-toggle"
+            aria-expanded={menu}
+            aria-controls="main-navigation"
+            onClick={() => openMenu(!menu)}
+          >
+            {menu ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {t("Menu")}
+          </button>
+          <nav id="main-navigation" className={menu ? "open" : ""} aria-label={t("Main")}>
             {Object.entries(pages).map(([key, label]) => (
-              <a key={key} href={"#" + key} aria-current={page === key ? "page" : undefined}>
-                {label}
+              <a
+                key={key}
+                href={"#" + key}
+                onClick={() => {
+                  openMenu(false)
+                  if (key === page) {
+                    document.getElementById("main")?.focus()
+                    window.scrollTo(0, 0)
+                  }
+                }}
+                aria-current={page === key ? "page" : undefined}
+              >
+                {t(label as Message)}
               </a>
             ))}
           </nav>
           <button className="urgent" onClick={() => setUrgent(true)}>
-            <LifeBuoy />
-            Urgent help
+            <LifeBuoy aria-hidden="true" />
+            {t("Urgent help")}
           </button>
         </div>
       </header>
@@ -124,14 +193,15 @@ function TenantSession({ clear }: { clear: () => void }) {
       <footer>
         <div className="wrap row">
           <p>
-            General information only. For advice about your situation, speak with a qualified legal
-            professional.
+            {t(
+              "General information only. For advice about your situation, speak with a qualified legal professional.",
+            )}
           </p>
           <div className="clear">
             <button className="text-link" onClick={clear}>
-              <Eraser aria-hidden="true" /> Clear my choices
+              <Eraser aria-hidden="true" /> {t("Clear my choices")}
             </button>
-            <p>This won’t erase your browser history.</p>
+            <p>{t("This won’t erase your browser history.")}</p>
           </div>
         </div>
       </footer>

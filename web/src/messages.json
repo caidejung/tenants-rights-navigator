@@ -1,0 +1,31 @@
+{
+  "Home": ["Inicio", "Accueil", "首页"],
+  "Navigator": ["Orientación", "Parcours", "租房指引"],
+  "Issue library": ["Temas", "Sujets", "常见问题"],
+  "Resources": ["Recursos", "Aide", "援助资源"],
+  "Sources": ["Fuentes", "Sources", "官方资料"],
+  "Guide": ["Guía", "Mode d’emploi", "使用指南"],
+  "Skip to content": ["Ir al contenido", "Aller au contenu", "跳至正文"],
+  "Main": ["Principal", "Principale", "主导航"],
+  "Menu": ["Menú", "Menu", "菜单"],
+  "Urgent help": ["Ayuda urgente", "Aide urgente", "紧急求助"],
+  "Language": ["Idioma", "Langue", "语言"],
+  "Shared referral": ["Recurso compartido", "Service partagé", "分享的服务"],
+  "Clear my choices": ["Borrar mis selecciones", "Effacer mes choix", "清除我的选择"],
+  "This won’t erase your browser history.": [
+    "Esto no borra tu historial de navegación.",
+    "Votre historique de navigation sera conservé.",
+    "此操作不会清除浏览历史记录。"
+  ],
+  "General information only. For advice about your situation, speak with a qualified legal professional.": [
+    "Información general. Para obtener asesoría sobre tu caso, consulta con un profesional del derecho.",
+    "Informations générales. Pour obtenir des conseils adaptés à votre situation, consultez un professionnel du droit.",
+    "本网站仅提供一般信息。如需针对个人情况的法律建议，请咨询合格的法律专业人士。"
+  ],
+  "Close": ["Cerrar", "Fermer", "关闭"],
+  "Some details and official documents are in English.": [
+    "Algunos detalles y documentos oficiales están en inglés.",
+    "Certains détails et documents officiels sont en anglais.",
+    "部分详情和官方文件为英文。"
+  ]
+}

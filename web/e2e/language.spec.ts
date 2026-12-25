@@ -1,0 +1,20 @@
+import { test, expect } from "@playwright/test"
+
+test("language changes preserve choices and mobile navigation restores focus", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 })
+  await page.goto("/")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.getByLabel("Language", { exact: true }).selectOption("es")
+  await expect(page.locator("html")).toHaveAttribute("lang", "es")
+  const menu = page.getByRole("button", { name: "Menú" })
+  await menu.click()
+  await page.keyboard.press("Escape")
+  await expect(menu).toBeFocused()
+  await menu.click()
+  await page.getByText("Orientación", { exact: true }).click()
+  await expect(page.locator("#rental-issue")).toHaveValue("I19")
+  await expect(menu).toHaveAttribute("aria-expanded", "false")
+  await expect(page.locator("main")).toBeFocused()
+  await page.reload()
+  await expect(page.locator("html")).toHaveAttribute("lang", "en")
+})
