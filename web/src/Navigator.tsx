@@ -1,3 +1,4 @@
+import { Preparation } from "./Preparation"
 import { Guidance } from "./Guidance"
 import { usePublication } from "./data"
 import { MapPin, Printer } from "lucide-react"
@@ -33,11 +34,7 @@ export function Navigator({ choices }: { choices: Choices }) {
                       <h2>{current.title}</h2>
                       <p>{current.description}</p>
                       <Guidance choices={choices} feed={feed} issue={id} />
-                      <h3>Questions to ask a legal adviser</h3>
-                      <ul>
-                        <li>Which rules about {current.group.toLowerCase()} apply where I rent?</li>
-                        <li>What information should I bring, and is there a time limit?</li>
-                      </ul>
+                      <Preparation topic={current} choices={choices} />
                     </section>
                   )
                 )
