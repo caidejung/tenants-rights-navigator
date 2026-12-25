@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the date you hope to move with the end of your lease. Look for language about giving notice.",
+  "missing": "If your moving date is uncertain, bring a range of possible dates to the conversation.",
+  "questions": [
+    "What options could reduce the cost of leaving early?",
+    "What should a written agreement about ending the lease cover?"
+  ],
+  "followUp": { "if": "Could someone else take your place?", "issue": "I12" }
+}
