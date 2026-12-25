@@ -3,12 +3,14 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from sqlalchemy import text
+from pydantic import BaseModel
+from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
 from .db import session
+from .models import Issue, IssueGroup, IssueLink, IssueTerm
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 DB = Annotated[Session, Depends(session)]
@@ -41,3 +43,35 @@ async def unavailable(request: Request, error: SQLAlchemyError) -> JSONResponse:
 def health(db: DB) -> dict[str, str]:
     db.execute(text("SELECT 1"))
     return {"status": "ok"}
+
+
+class Topic(BaseModel):
+    code: str
+    group: str
+    title: str
+    description: str
+    example: str
+    terms: list[str]
+    related: list[str]
+
+
+@app.get("/api/issues")
+def issues(db: DB) -> list[Topic]:
+    query = select(Issue, IssueGroup.title).join(IssueGroup).order_by(Issue.code)
+    topics = {
+        issue.code: Topic(
+            code=issue.code,
+            group=label,
+            title=issue.title,
+            description=issue.description,
+            example=issue.example,
+            terms=[],
+            related=[],
+        )
+        for issue, label in db.execute(query)
+    }
+    for term in db.scalars(select(IssueTerm).order_by(IssueTerm.term)):
+        topics[term.issue].terms.append(term.term)
+    for link in db.scalars(select(IssueLink).order_by(IssueLink.target)):
+        topics[link.origin].related.append(link.target)
+    return list(topics.values())
