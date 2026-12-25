@@ -242,3 +242,24 @@ test("J17 Recover from an unmatched county name by keyboard during accommodation
   await expect(trigger).toBeFocused()
   await expect(page.getByText(/No medical details/)).toBeVisible()
 })
+
+test("J18 Distinguish confirmed language support from unknown support for complaint referrals", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: [
+        item,
+        { ...item, key: "second", issues: ["I38"], languages: ["Spanish"] },
+        { ...item, key: "third", issues: ["I38"] },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByLabel("Rental issue").selectOption("I38")
+  await page.getByLabel("Language").selectOption("Spanish")
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(page.getByText(/Only confirmed options/)).toBeVisible()
+  await page.getByLabel("Language").selectOption("")
+  await expect(page.getByText(/Languages — Check/)).toBeVisible()
+})
