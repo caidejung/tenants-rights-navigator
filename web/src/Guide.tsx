@@ -19,6 +19,10 @@ const steps = [
     "Open Sources. Search for a citation or topic. For example, search all locations and issues for 3604 to find federal fair housing text. The § symbol means section. Open the publisher’s page and check the full section, definitions, exceptions, dates, and amendments. A link or automatic check doesn’t tell you which laws apply.",
   ],
   [
+    "Look for updates",
+    "Under Sources, open Recent HUD publications from the Federal Register. Select a document type or enter part of a title. Open the official PDF and check the dates. A proposal may never take effect. The publication date alone doesn’t tell you when a rule applies. Ask a legal adviser about changes since the problem started.",
+  ],
+  [
     "Find someone to contact",
     "Resources shows national links separately from reviewed programs. An empty list means we don’t have a confirmed match. Try clearing a filter. Open a state housing page or the legal aid finder. Ask the provider about eligibility, costs, language support, and availability. Optional comparisons never decide eligibility.",
   ],
@@ -43,6 +47,10 @@ const spanish = [
   [
     "Consulta la fuente original",
     "En Sources busca un tema o el número de una sección. El símbolo § significa sección. Consulta el texto completo, las fechas, las definiciones y las excepciones. Una comprobación automática no determina qué normas se aplican a tu caso.",
+  ],
+  [
+    "Consulta las novedades",
+    "En Sources abre Recent HUD publications from the Federal Register. Elige el tipo de documento o escribe parte del título en inglés. Consulta las fechas en el PDF oficial. Una propuesta podría no entrar en vigor. La fecha de publicación por sí sola no indica cuándo se aplica una norma. Pide asesoría legal sobre cambios posteriores al inicio del problema.",
   ],
   [
     "Busca ayuda",
