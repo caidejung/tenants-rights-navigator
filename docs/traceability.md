@@ -2,7 +2,7 @@
 
 Use the [journeys](tenant-journeys.md) to choose a task, then look up each linked [requirement](product-requirements.md) below. The requirement supplies the pass criteria, priority, and phase. Journey references show who would be affected, including when the check itself requires editorial access.
 
-Each row pairs related acceptance checks. Append A or B to the test ID to identify the column, so T03B checks a location correction against R03. No check has been run against an application. Use controlled examples without real tenant data. Record the build, inputs, expected and observed results, environment, and supporting evidence for each future run.
+Each row pairs related acceptance checks. Append A or B to the test ID to identify the column, so T03B checks a location correction against R03. The evidence map below identifies the subset exercised locally. Use controlled examples without real tenant data. Record the build, inputs, expected and observed results, environment, and supporting evidence for each future run.
 
 ## Dependencies and exceptional cases
 
@@ -114,7 +114,7 @@ For each variation, compare the [proposed architecture](architecture.md) with th
 
 ## Relational design checks
 
-Use the [dictionary](database/dictionary.md) and [relationship diagrams](database/relationships.md) to trace the following cases. Each row refines existing checks. These are design expectations, with no database execution or verification evidence yet.
+Use the [dictionary](database/dictionary.md) and [relationship diagrams](database/relationships.md) to trace the following cases. Each row refines existing checks. These are design expectations. Only the behaviors in the evidence map have been exercised locally.
 
 | Journey and issue | Requirements | Planned checks | Relationship or invariant to inspect |
 | --- | --- | --- | --- |
@@ -133,3 +133,17 @@ Use the [dictionary](database/dictionary.md) and [relationship diagrams](databas
 | J25, I47 | R42, R43 | T42A, T43B | Add a recognized county role without a mandate or program. Neither verified coverage measure may rise. |
 
 Before accepting a future implementation, exercise duplicate keys, mismatched revision kinds, invalid child versions, cross-release references, stale approvals, and concurrent withdrawals in isolated transactions. Verify that a rejected edit leaves the previous safe state intact. Check the [geographic rollout](coverage-strategy.md) independently of data volume. A nationwide reference must reconcile beyond the proposed research areas before T43A can pass.
+
+## Local evidence map
+
+The checks below exercise portions of the planned scenarios. Only the current paths marked Local in the [requirement catalog](product-requirements.md) count as delivered locally. The [progress record](progress.md) describes the test environment and remaining work.
+
+| Journey or check | Evidence | Scope and open questions |
+| --- | --- | --- |
+| J04, J05, T01–T03, T07 | [Browser journeys](../web/e2e/journeys.spec.ts) and [catalog tests](../tests/test_catalog.py) | Enter each page, browse without disclosing a location, inspect issue examples, and independently change rental area and topic. City matching and reviewed action plans remain open. |
+| J01, T35 | [Directory outage](../web/e2e/journeys.spec.ts) and [fetch tests](../web/src/data.test.ts) | Retain the search through a failed directory load and retry. National help links remain available. No claim of offline support. |
+| J13, J25, T09, T11, T43 | [Release tests](../tests/test_areas.py), [input checks](../tests/test_census.py), and [national API reconciliation](../tests/test_nationwide.py) | Check code preservation, complete dated sets, empty coverage, and parentage. Municipal ambiguity, mixed legal and service coverage, and release review remain open. |
+| J07, J23, J24, T13–T16, T22, T28–T29, T41 | [Private intake](../tests/test_intake.py), [API](../tests/test_api.py), and [filters](../web/src/filter.test.ts) | Check unsafe links, unreviewed and withdrawn submissions, phrase matching, and state versus county reach. No substantive verification, public approval test, or ranked benchmark. |
+| J09, J17, J19, T05, T31–T34 | [Accessibility checks](../web/e2e/access.spec.ts) | Check urgent contact access, skip navigation, keyboard dismissal, focus restoration, automated findings, and horizontal overflow. Manual assistive technology checks remain open. |
+| J16, T37–T39 | [Privacy journey](../web/e2e/privacy.spec.ts) and [anonymous browser use](../web/e2e/journeys.spec.ts) | Use the primary paths without accounts or device access. Inspect browser storage and requests for a synthetic term and clear choices across navigation. Broader infrastructure logs and back-forward caches require further review. |
+| T42 and persistence | [Migration tests](../tests/test_migrations.py) and [catalog reload](../tests/test_catalog.py) | Confirm rollback in a temporary schema, inspect foreign keys, and reject broken relationships. Adding and retiring a complete published path remains future work. |
