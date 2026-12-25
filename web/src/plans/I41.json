@@ -1,0 +1,9 @@
+{
+  "prepare": "Find the animal policy and any message about a fee or refusal. Keep health records off this site.",
+  "missing": "If the rule was explained verbally, note how it was described and what you asked for.",
+  "questions": [
+    "How can I ask for a disability-related review of the animal policy?",
+    "What can I do about a fee or pending notice while the request is considered?"
+  ],
+  "followUp": { "if": "Did you receive a lease violation notice?", "issue": "I09" }
+}
