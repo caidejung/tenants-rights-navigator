@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useRef, useEffect } from "react"
 import { Printer } from "lucide-react"
 import { read, type Publication } from "./data"
 export function Print({
@@ -11,10 +11,15 @@ export function Print({
   retry: () => void
 }) {
   const [message, set] = useState("")
+  const pending = useRef<AbortController | null>(null)
+  useEffect(() => () => pending.current?.abort(), [])
   async function print() {
     set("Checking for changes…")
+    const request = new AbortController()
+    pending.current = request
     try {
-      const latest = await read(feed, AbortSignal.timeout(10000))
+      const latest = await read(feed, AbortSignal.any([request.signal, AbortSignal.timeout(10000)]))
+      if (request.signal.aborted) return
       if (
         !rows ||
         JSON.stringify(latest) !== JSON.stringify(rows) ||

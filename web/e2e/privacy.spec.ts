@@ -18,3 +18,26 @@ test("J16 clearing removes choices across history and reload", async ({ page }) 
   await page.getByRole("link", { name: "Issue library" }).click()
   await expect(page.getByRole("searchbox")).toHaveValue("")
 })
+
+test("clearing during a pending print check cancels printing", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I31")
+  await expect(page.getByText(/haven’t verified/)).toBeVisible()
+  await page.evaluate(() => {
+    window.print = () => (document.title = "Unexpected print")
+  })
+  let release!: () => void
+  const gate = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route("**/api/guidance", async (route) => {
+    await gate
+    await route.fulfill({ json: [] })
+  })
+  const failed = page.waitForEvent("requestfailed", (r) => r.url().endsWith("/api/guidance"))
+  await page.getByText("Print this summary").click()
+  await page.getByText("Clear my choices").click()
+  release()
+  await failed
+  await expect(page).toHaveTitle(/Home/)
+})
