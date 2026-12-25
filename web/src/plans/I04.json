@@ -1,0 +1,9 @@
+{
+  "prepare": "Find the fee label, the date it appeared, and whether it repeats on later bills.",
+  "missing": "If there’s no written bill, describe who requested the fee and what they called it.",
+  "questions": [
+    "Where should I look for the terms behind this charge?",
+    "How can I question the fee while keeping regular rent separate?"
+  ],
+  "followUp": { "if": "Is the wording in your agreement confusing?", "issue": "I08" }
+}
