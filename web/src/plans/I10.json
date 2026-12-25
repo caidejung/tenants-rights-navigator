@@ -1,0 +1,9 @@
+{
+  "prepare": "Set the current end date beside any proposed start date, rent, and changes to the agreement.",
+  "missing": "If there’s no offer, note the last conversation about staying.",
+  "questions": [
+    "How can I find out what happens at the end of this term?",
+    "What should I check before accepting new terms?"
+  ],
+  "followUp": { "if": "Is the proposed rent changing?", "issue": "I01" }
+}
