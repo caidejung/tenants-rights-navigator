@@ -100,7 +100,7 @@ function TenantSession({ clear }: { clear: () => void }) {
       </header>
       <main id="main" tabIndex={-1}>
         {page.startsWith("referral/") ? (
-          <Shared choices={choices} reference={page.slice(9)} />
+          <Shared key={page} choices={choices} reference={page.slice(9)} />
         ) : page === "resources" ? (
           <Directory choices={choices} />
         ) : page === "navigator" ? (

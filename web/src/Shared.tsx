@@ -24,7 +24,13 @@ export function Shared({ choices, reference }: { choices: Choices; reference: st
           ) : !choices.places.data ? (
             <Status label="service areas" {...choices.places} />
           ) : row ? (
-            <Referral r={row} selected={[]} areas={areas} catalog={choices.topics.data ?? []} />
+            <Referral
+              r={row}
+              shared
+              selected={[]}
+              areas={areas}
+              catalog={choices.topics.data ?? []}
+            />
           ) : (
             <p role="status">
               This version is unavailable. Check the directory for current alternatives.

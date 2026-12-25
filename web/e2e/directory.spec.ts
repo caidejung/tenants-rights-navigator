@@ -135,3 +135,14 @@ test("J24 never substitutes another version at a saved link", async ({ page }) =
   await page.getByText("Open resource directory").click()
   await expect(page.getByRole("article")).toBeVisible()
 })
+test("shared referral changes discard the previous comparison", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: ["test", "other"].map((key) => ({ ...item, key, eligibility: "TEST" })) }),
+  )
+  await page.goto("/#referral/test/1")
+  await page.getByText(/Compare the criteria/).click()
+  await page.getByLabel(/Do these terms/).selectOption("yes")
+  await page.goto("/#referral/other/1")
+  await expect(page.getByLabel(/Do these terms/)).toHaveValue("")
+  await expect(page.getByLabel(/Do these terms/)).toBeHidden()
+})
