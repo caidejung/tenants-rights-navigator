@@ -225,3 +225,20 @@ test("J15 Keep rent stabilization questions separate from county recognition", a
   await expect(page.getByText(/haven’t verified local/)).toBeVisible()
   await expect(page.locator(".explanation")).toHaveCount(0)
 })
+
+test("J17 Recover from an unmatched county name by keyboard during accommodation intake", async ({
+  page,
+}) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I39")
+  const trigger = page.getByRole("button", { name: /Rental location/ })
+  await trigger.press("Enter")
+  await page.getByText("Find a county by name").press("Enter")
+  await page.keyboard.press("Tab")
+  await page.keyboard.type("ZZZmissing")
+  await expect(page.getByRole("dialog").getByRole("status")).toContainText("No county match")
+  await page.keyboard.press("Tab")
+  await page.keyboard.press("Escape")
+  await expect(trigger).toBeFocused()
+  await expect(page.getByText(/No medical details/)).toBeVisible()
+})
