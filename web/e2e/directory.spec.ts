@@ -140,3 +140,25 @@ test("a stale report invalidates the open referral", async ({ page }) => {
   await expect(page.getByText(/Check the directory for current/)).toBeVisible()
   await expect(page.getByRole("article")).toHaveCount(0)
 })
+
+test("T05, T13, and T20 allow independent lookup and urgent access without screening", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, eligibility: "TEST" }] }),
+  )
+  await page.goto("/#resources")
+  const query = page.getByRole("searchbox")
+  for (const value of [item.organization, item.service]) {
+    await query.fill(value)
+    await expect(page.getByRole("article")).toHaveCount(1)
+    await expect(page.getByLabel(/Do these terms/)).toBeHidden()
+    await expect(page.getByText("Contact the program online")).toBeVisible()
+  }
+  await query.fill("missing-xyz")
+  await expect(page.getByText(/No verified listings match/)).toBeVisible()
+  await page.getByRole("button", { name: "Urgent help" }).click()
+  await expect(page.getByRole("dialog").getByRole("link", { name: /call 211/ })).toBeVisible()
+  await page.keyboard.press("Escape")
+  await expect(query).toHaveValue("missing-xyz")
+})
