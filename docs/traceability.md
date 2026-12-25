@@ -59,3 +59,39 @@ Each row pairs related acceptance checks. Append A or B to the test ID to identi
 | R40 | J24 | T40 | Publish and withdraw as an editor and inspect actor, time, and version | Repeat both operations anonymously and as a reader and compare unchanged records |
 | R41 | J24 | T41 | Preview and publish plain text containing markup and verify inert display in every view | Submit an executable link scheme and verify rejection before publication |
 | R42 | J25 | T42 | Add linked example records and check browsing and matching without code edits | Remove the examples and verify no dangling public referrals |
+
+## Issue and location examples for the existing checks
+
+Use the [issue catalog](rental-issues.md) and [location rules](jurisdiction-model.md) to vary the checks above. The [coverage inventory](coverage-strategy.md) supplies proposed locations for planning only. Use controlled data for all tests. A K reference identifies a geographic context to exercise, never a claim that a service or rule exists there. Each T number refers to the corresponding R number and its existing checks.
+
+These examples include all journeys. Some journeys describe a general task that can be tried with a specific topic, such as checking a saved referral. The catalog marks indirect parallels with a tilde. Before treating those issues as directly covered, add a dedicated scenario or document why the existing journey covers the distinct task.
+
+| Journey | Issue | Geographic decision or failure to exercise | Checks |
+| --- | --- | --- | --- |
+| J01 | I02 | Retain the confirmed service area when a request fails | T14, T35 |
+| J02 | I02 | Keep a geographically matched provider visible when income is unknown | T19, T21 |
+| J03 | I01 | In phase A, keep K02 and withhold unconfirmed municipal results | T08, T09 |
+| J04 | I17 | Switch from K05 to the former rental in K04 without losing the topic | T03, T07 |
+| J05 | I04 | Browse unclear charges without selecting a place | T01, T02 |
+| J06 | I19 | Preserve urgent access despite a municipal coverage gap | T05, T11 |
+| J07 | I21, I26 | Exclude a nearby out-of-area provider when searching for repairs in K04 | T22, T23 |
+| J08 | I22, I43 | Keep separate scope labels for a joint search in the same city | T06, T26 |
+| J09 | I49 | Allow urgent access before location selection and clear the session | T05, T39 |
+| J10 | I07 | Preserve the rural rental area after removing a service filter | T14, T16 |
+| J11 | I12 | Check the issuing authority independently in K02 and K20 | T25, T26 |
+| J12 | I11 | Print the former rental area and clear the library session | T36, T39 |
+| J13 | I10 | Use a controlled split-city example outside the inventory and withhold uncertain county matches | T08, T12 |
+| J14 | I13 | Order covered mediation offices only after confirming the service area | T14, T24 |
+| J15 | I44 | Keep the gap visible when statewide information exists without a municipal review | T10, T11 |
+| J16 | I31 | Check referral traffic and browser history after a location search | T38, T39 |
+| J17 | I39 | Announce a rejected place and allow state-only results | T09, T32 |
+| J18 | I38 | Confirm language support for the selected area and service | T15, T18 |
+| J19 | I30 | Keep the jurisdiction and help route readable under magnification | T25, T33 |
+| J20 | I25 | Check for written intake within confirmed coverage | T17, T18 |
+| J21 | I48 | Withhold timing claims when local and broader sources conflict | T05, T27 |
+| J22 | I54 | Verify the selected court separately from K03 and retire stale instructions | T10, T29 |
+| J23 | I23 | Report an invalid contact without losing area restrictions | T29, T30 |
+| J24 | I27 | Open a withdrawn municipal referral and check that no stale contact appears | T28, T29 |
+| J25 | I47 | Add a proposed area with no local listing and retain broader matches | T11, T42 |
+
+For the phase A pilot, repeat J03, J04, and J07 with K04 confirmed and each of K01–K04 independently missing from the reviewed materials. Check scope labels and gaps with T10 and T11. For phase B, vary K04–K07 to separate city changes from county changes. For phase C, use K08–K19 in stages, including the shared Camden name. For phase D, compare K20–K24 with K02 and check that no New Jersey content appears solely because an issue ID matches. Apply T26, T28, and T29 across phases.

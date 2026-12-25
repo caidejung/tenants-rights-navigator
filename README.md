@@ -10,6 +10,9 @@ This branch contains product planning documents. It has no application, verified
 
 - [Product requirements](docs/product-requirements.md) — what tenants need at launch and how the platform could expand
 - [Tenant journeys](docs/tenant-journeys.md) — hypothetical scenarios covering rental problems, barriers to access, and alternative ways to find help
+- [Rental issues](docs/rental-issues.md) — how tenants describe rental problems and find related topics
+- [Jurisdiction model](docs/jurisdiction-model.md) — how rental locations, legal authority, and service areas affect results
+- [Coverage strategy](docs/coverage-strategy.md) — where to begin researching tenant protections and how to expand from Newark
 - [Traceability and acceptance planning](docs/traceability.md) — how to check whether the proposed experience meets tenant needs
 
-To follow a tenant's experience, start with J04 in the journeys. A former tenant looking for deposit help selects the wrong city. R03 describes how to correct the location without losing the topic, and T03B describes how to check that the previous city's results disappear.
+To follow a tenant's experience, start with J04 in the journeys. A former tenant looking for deposit help selects the wrong city. R03 describes how to correct the location without losing the topic, the catalog identifies the issue as I17, and T03B describes how to check that the previous city's results disappear.
