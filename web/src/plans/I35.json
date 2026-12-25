@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the advertised criteria with the response you received. Note when the terms changed, if they did.",
+  "missing": "Without a written response, recall the application stage and the reason you were given.",
+  "questions": [
+    "Who can review how my application was handled?",
+    "What time limits should I check if I want to raise a concern?"
+  ],
+  "followUp": { "if": "Would you like to explore a complaint route?", "issue": "I38" }
+}
