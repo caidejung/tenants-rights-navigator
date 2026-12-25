@@ -1,3 +1,4 @@
+import { Evidence } from "./Evidence"
 import { useState } from "react"
 import { Search } from "lucide-react"
 import { usePublication } from "./data"
@@ -91,10 +92,9 @@ export function Directory({ choices }: { choices: Choices }) {
                     {r.areas.map((code) => areas.get(code) ?? "Check with provider").join(" · ")}
                   </p>
                   <p>Eligibility — {r.eligibility ?? "Unknown"}. Confirm with the provider.</p>
-                  <p>Verified on {r.checked_at.slice(0, 10)}</p>
                   <External href={r.intake}>Contact the program</External>
                   <External href={r.website}>Organization website</External>
-                  <External href={r.source}>Review source</External>
+                  <Evidence record={r} />
                 </article>
               ))}
             </>
