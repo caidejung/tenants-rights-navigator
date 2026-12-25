@@ -1,9 +1,18 @@
 """Validation shared by private intake and public reads."""
 
+import re
 from datetime import datetime
-from typing import Literal
+from typing import Literal, Self
 
-from pydantic import AwareDatetime, BaseModel, ConfigDict, HttpUrl, field_validator
+from pydantic import (
+    AwareDatetime,
+    BaseModel,
+    ConfigDict,
+    Field,
+    HttpUrl,
+    field_validator,
+    model_validator,
+)
 
 from .intake import Submission
 
@@ -34,3 +43,32 @@ class Citation(StrictText):
 
     def current(self, now: datetime) -> bool:
         return self.retrieved <= now < self.recheck
+
+
+class Guidance(StrictText):
+    kind: Literal["guidance"]
+    issue: str
+    edition: str
+    area: str
+    statement: str
+    claim: Literal["binding", "explanation", "procedure"]
+    conditions: str
+    exceptions: str
+    next_step: str
+    effective: AwareDatetime
+    sunset: AwareDatetime | None
+    sources: list[Citation] = Field(min_length=1, max_length=20)
+    risk: Literal["ordinary", "changing", "emergency"]
+
+    @model_validator(mode="after")
+    def supported(self) -> Self:
+        if self.sunset and self.effective >= self.sunset:
+            raise ValueError("Invalid effective interval")
+        if self.area != "US" and not re.fullmatch(r"[0-9]{2}([0-9]{3})?", self.area):
+            raise ValueError("Unsupported area")
+        authorities = {c.authority for c in self.sources}
+        if "provider" in authorities or (self.claim == "binding" and "primary" not in authorities):
+            raise ValueError("Unsupported legal authority")
+        if self.claim == "procedure" and not authorities.intersection({"court", "primary"}):
+            raise ValueError("Missing court authority")
+        return self

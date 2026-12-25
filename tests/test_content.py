@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from navigator.content import Citation
+from navigator.content import Citation, Guidance
 
 now = datetime.now(UTC)
 source = dict(
@@ -35,3 +35,41 @@ def test_source_window():
     assert citation.current(now)
     assert not citation.current(citation.recheck)
     assert not citation.current(now - timedelta(seconds=1))
+
+
+guide = dict(
+    kind="guidance",
+    issue="I17",
+    edition="2024",
+    area="US",
+    statement="TEST",
+    claim="explanation",
+    conditions="TEST",
+    exceptions="TEST",
+    next_step="TEST",
+    effective=now,
+    sunset=None,
+    sources=[source],
+    risk="ordinary",
+)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        dict(claim="binding"),
+        dict(claim="procedure"),
+        dict(sources=[]),
+        dict(area="340"),
+        dict(sunset=now),
+    ],
+)
+def test_unsupported_guidance(change):
+    with pytest.raises(ValueError):
+        Guidance.model_validate(guide | change)
+
+
+def test_multiple_authorities():
+    Guidance.model_validate(
+        guide | dict(claim="binding", sources=[source, source | dict(authority="primary")])
+    )
