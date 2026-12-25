@@ -31,3 +31,36 @@ Each issue belongs to a single browse group. Use the tenant's immediate question
 - **Review** — Before adding a topic, compare its scope with nearby descriptions, check the slug against current and retired names, and review its links in both directions. For a split, retain the old entry as a choice between the new topics. For a merger, point old names to the surviving issue. Recheck affected translations, journeys, and source mappings before publication.
 
 Every topic should support plain labels and examples (R02), keyboard and screen reader access (R31–R34), and anonymous use (R37–R39). Do not expose catalog tables as the tenant interface. Offer short lists with descriptive links and keep urgent help available independently of classification (R05).
+
+## G01 Rent and financial disputes
+
+| ID | Slug | Title | Scope | Example search | Synonyms | Related | Requirement | Journey | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I01 | rent-increase | My rent is going up | A proposed change to the regular rent | can they raise my rent | rent hike, rent increase | I10, I04 | R08 | J03 | First |
+| I02 | rent-assistance | I need help paying rent | Finding assistance and checking intake criteria | short on rent this month | rental aid, rent relief | I03, I07 | R14 | J01 | First |
+| I03 | back-rent | I owe rent | Unpaid balances and possible payment arrangements | can I pay in installments | rent arrears, past-due rent | I02, I05 | R13 | ~J01 | Next |
+| I04 | extra-fees | I was charged an extra fee | Nonrecurring or recurring charges outside base rent | what is this late charge | late fees, add-on charges | I01, I08 | R02 | J05 | First |
+| I05 | payment-records | My payment is missing | Disputes over recorded payments or receipts | I paid but it says unpaid | missing credit, rent ledger error | I03, I04 | R04 | ~J05 | Next |
+| I06 | utility-billing | My utility bill looks wrong | Allocation of utility charges between households or parties | why am I paying for next door | shared meter, billing dispute | I07, I13 | R14 | ~J14 | Next |
+| I07 | utility-assistance | I need help keeping utilities on | Affordability or a supplier's shutoff warning | help with electric bill | energy aid, utility relief | I02, I06 | R16 | J10 | First |
+
+## G02 Leases and occupancy
+
+| ID | Slug | Title | Scope | Example search | Synonyms | Related | Requirement | Journey | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I08 | lease-terms | I need help reading my lease | Understanding a clause or an unclear rental agreement | what does this clause mean | rental terms, lease wording | I09, I12 | R25 | J11 | First |
+| I09 | lease-violation | I was told I broke a lease rule | An allegation about conduct or occupancy | landlord says I broke the rules | lease breach, rule violation | I08, I14 | R04 | ~J11 | Next |
+| I10 | lease-renewal | My lease is ending | Renewal offers, changed terms, or nonrenewal | can I stay another year | lease extension, renewal refusal | I01, I11 | R09 | J13 | First |
+| I11 | ending-early | I need to move out early | Leaving before the expected end of the agreement | break my lease to move | early termination, lease break | I10, I12 | R36 | J12 | Next |
+| I12 | subletting | Someone else may take my place | Temporary sublets or a transfer to another renter | can a friend take over my lease | sublease, lease takeover | I08, I11 | R26 | J11 | Next |
+| I13 | roommate-disputes | My roommate and I disagree | Shared expenses or responsibilities between occupants | roommate won't pay their share | housemate conflict, roommate mediation | I06, I14 | R14 | J14 | Next |
+| I14 | guests-and-occupants | Someone is staying with me | Visitors or adding someone to the household | can my partner move in | guest rules, additional occupants | I09, I13 | R25 | ~J11 | Next |
+
+## G03 Security deposits
+
+| ID | Slug | Title | Scope | Example search | Synonyms | Related | Requirement | Journey | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I15 | deposit-collection | I was asked for a deposit | Identifying a deposit and its requested amount | how much security up front | move-in deposit, security payment | I04, I16 | R02 | ~J05 | Next |
+| I16 | deposit-custody | Who holds my deposit | Tracking funds during the tenancy or a change of owner | new owner can't find my deposit | deposit transfer, deposit account | I15, I17 | R07 | ~J04 | Later |
+| I17 | deposit-return | I haven't received my deposit | Missing funds after leaving the home | moved out and got nothing back | deposit refund, withheld deposit | I16, I18 | R03 | J04 | First |
+| I18 | deposit-deductions | My landlord kept part of my deposit | Specific deductions for damage, cleaning, or other costs | charged for carpet after moving | damage deduction, cleaning deduction | I17, I04 | R04 | ~J04 | Next |
