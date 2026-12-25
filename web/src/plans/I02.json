@@ -1,0 +1,9 @@
+{
+  "prepare": "Estimate what you can pay and which month you need help covering. Keep amounts private here.",
+  "missing": "If your pay varies, list the periods when your hours changed instead of guessing a monthly total.",
+  "questions": [
+    "What can I ask an assistance program about irregular earnings?",
+    "How should I handle an upcoming payment while an application is pending?"
+  ],
+  "followUp": { "if": "Is part of the rent already overdue?", "issue": "I03" }
+}
