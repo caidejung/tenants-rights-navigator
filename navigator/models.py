@@ -247,3 +247,18 @@ class CountyPart(Base):
         ForeignKeyConstraint(["edition", "county"], ["area.edition", "area.code"]),
         CheckConstraint("length(county)=5 AND left(place,2)=left(county,2)"),
     )
+
+
+class SourceCheck(Base):
+    """Observations of an official publisher, independent of human approval."""
+
+    __tablename__ = "source_check"
+    url: Mapped[str] = mapped_column(primary_key=True)
+    observed: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    digest: Mapped[str | None]
+    currency: Mapped[str | None]
+    outcome: Mapped[str]
+    __table_args__ = (
+        CheckConstraint("outcome IN ('initial','unchanged','changed','unavailable')"),
+        CheckConstraint("(digest IS NULL) = (outcome='unavailable')"),
+    )
