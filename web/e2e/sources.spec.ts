@@ -58,3 +58,36 @@ test("section history is searchable without leaving the site", async ({ page }) 
     "https://uscode.house.gov/us/usc/t42/s3604/#sourcecredit",
   )
 })
+
+test("publication filters distinguish proposals and notices", async ({ page }) => {
+  await page.route("**/api/publications", (r) =>
+    r.fulfill({
+      json: {
+        observed: "2024-01-01",
+        documents: ["Proposed Rule", "Notice"].map((type, i) => ({
+          title: "TEST " + type,
+          document_number: "TEST-" + i,
+          type,
+          pdf_url: "https://example.invalid/",
+          publication_date: "2024-01-01",
+        })),
+      },
+    }),
+  )
+  await page.goto("/#sources")
+  await page.getByText("Recent HUD publications from the Federal Register").click()
+  await page.getByLabel("Document type").selectOption("Proposed Rule")
+  await expect(page.locator(".bulletins li")).toHaveCount(1)
+  await expect(page.locator(".bulletins li")).toContainText("Proposed Rule")
+  await page.getByLabel("Title or document number").fill("TEST-1")
+  await expect(page.locator(".bulletins li")).toHaveCount(0)
+})
+test("a failed publication check keeps the agency index available", async ({ page }) => {
+  await page.route("**/api/publications", (r) =>
+    r.fulfill({ json: { observed: null, documents: null } }),
+  )
+  await page.goto("/#sources")
+  await page.getByText("Recent HUD publications from the Federal Register").click()
+  await expect(page.getByText(/Recent publications are unavailable/)).toBeVisible()
+  await expect(page.getByText("Check the full Federal Register index")).toBeVisible()
+})

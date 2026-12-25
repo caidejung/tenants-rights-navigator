@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import type { Choices } from "./Choices"
-import type { SourcePage } from "./data"
+import { usePublicData, type SourcePage } from "./data"
 import { External, Status } from "./ui"
 import { normalize } from "./filter"
 import "./sources.css"
@@ -59,17 +59,7 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
   const [q, search] = useState("")
   const [all, browse] = useState(false)
   const { refresh } = sources
-  useEffect(() => {
-    const timer = window.setInterval(refresh, 15 * 60 * 1000)
-    const resume = () => {
-      if (document.visibilityState === "visible") refresh()
-    }
-    document.addEventListener("visibilitychange", resume)
-    return () => {
-      clearInterval(timer)
-      document.removeEventListener("visibilitychange", resume)
-    }
-  }, [refresh])
+  useSourceRefresh(refresh)
   const specificity = (entry: SourcePage) =>
     entry.reference.area === "US" ? 0 : entry.reference.area.length
   const direct = (entry: SourcePage) =>
@@ -111,6 +101,7 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
       </p>
       {full && (
         <>
+          <Publications />
           <label>
             Search by topic, publisher, or citation
             <input
@@ -157,4 +148,82 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
       )}
     </section>
   )
+}
+
+function Publications() {
+  const feed = usePublicData("publications")
+  const [type, filter] = useState("")
+  const [query, search] = useState("")
+  const { refresh } = feed
+  useSourceRefresh(refresh)
+  const rows = feed.data?.documents?.filter(
+    (d) =>
+      (!type || d.type === type) &&
+      normalize(d.title + " " + d.document_number).includes(normalize(query)),
+  )
+  return (
+    <details className="bulletins">
+      <summary>Recent HUD publications from the Federal Register</summary>
+      <p>
+        These federal documents cover many housing topics. They are separate from your issue and
+        location choices. A proposed rule may change or never take effect. Look inside the document
+        for dates, scope, and later corrections.
+      </p>
+      <External href="https://www.federalregister.gov/agencies/housing-and-urban-development-department">
+        Check the full Federal Register index
+      </External>
+      {!feed.data ? (
+        <Status {...feed} label="recent publications" />
+      ) : !rows ? (
+        <p role="status">Recent publications are unavailable. Check the full index above.</p>
+      ) : (
+        <>
+          <p className="small">
+            Latest {feed.data.documents?.length} documents retrieved{" "}
+            {feed.data.observed?.slice(0, 10)} (UTC)
+          </p>
+          <label>
+            Document type
+            <select value={type} onChange={(e) => filter(e.target.value)}>
+              <option value="">All types</option>
+              {["Rule", "Proposed Rule", "Notice"].map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Title or document number
+            <input autoComplete="off" value={query} onChange={(e) => search(e.target.value)} />
+          </label>
+          <p role="status">
+            {rows.length} {rows.length === 1 ? "document" : "documents"} found
+          </p>
+          <ul>
+            {rows.map((d) => (
+              <li key={d.document_number}>
+                <p className="source-label">
+                  {d.type} · Published {d.publication_date} · {d.document_number}
+                </p>
+                <External href={d.pdf_url}>{d.title} (PDF)</External>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </details>
+  )
+}
+
+function useSourceRefresh(refresh: () => void) {
+  useEffect(() => {
+    const timer = window.setInterval(refresh, 15 * 60 * 1000)
+    const resume = () => {
+      if (document.visibilityState === "visible") refresh()
+    }
+    document.addEventListener("visibilitychange", resume)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener("visibilitychange", resume)
+    }
+  }, [refresh])
 }

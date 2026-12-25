@@ -90,6 +90,18 @@ export interface City {
   longitude: number
 }
 interface Endpoints {
+  publications: {
+    observed: string | null
+    documents:
+      | {
+          title: string
+          type: string
+          publication_date: string
+          document_number: string
+          pdf_url: string
+        }[]
+      | null
+  }
   municipalities: { edition: string; places: City[] }
   sources: SourcePage[]
   guidance: Explanation[]

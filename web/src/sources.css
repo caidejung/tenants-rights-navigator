@@ -52,3 +52,23 @@
     display: block;
   }
 }
+.bulletins[open] {
+  padding-bottom: 16px;
+}
+.bulletins label {
+  display: grid;
+  margin-block: 12px;
+  gap: 6px;
+}
+.bulletins :is(input, select) {
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 12px;
+}
+.source-list summary {
+  display: list-item;
+  cursor: pointer;
+  padding-block: 10px;
+}
