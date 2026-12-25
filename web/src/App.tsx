@@ -3,7 +3,7 @@ import { useChoices } from "./Choices"
 import { Navigator } from "./Navigator"
 import { Library } from "./Library"
 import { useEffect, useState } from "react"
-import { LifeBuoy } from "lucide-react"
+import { LifeBuoy, Eraser } from "lucide-react"
 import { Home } from "./Home"
 import { Urgent } from "./ui"
 
@@ -38,6 +38,19 @@ function current(): Page {
   return Object.hasOwn(pages, hash) ? (hash as Page) : "home"
 }
 export function App() {
+  const [session, reset] = useState(0)
+  return (
+    <TenantSession
+      key={session}
+      clear={() => {
+        window.history.replaceState(null, "", "#home")
+        reset((n) => n + 1)
+        window.scrollTo(0, 0)
+      }}
+    />
+  )
+}
+function TenantSession({ clear }: { clear: () => void }) {
   const choices = useChoices()
   const [page, setPage] = useState(current)
   useEffect(() => {
@@ -98,6 +111,12 @@ export function App() {
             General information only. For advice about your situation, speak with a qualified legal
             professional.
           </p>
+          <div className="clear">
+            <button className="text-link" onClick={clear}>
+              <Eraser aria-hidden="true" /> Clear my choices
+            </button>
+            <p>This won’t erase your browser history.</p>
+          </div>
         </div>
       </footer>
       {urgent && <Urgent close={() => setUrgent(false)} />}

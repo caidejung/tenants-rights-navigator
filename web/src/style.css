@@ -430,3 +430,16 @@ details p {
     padding: 0;
   }
 }
+
+footer .row {
+  flex-wrap: wrap;
+}
+.clear p {
+  font-size: 0.85rem;
+}
+@media print {
+  .clear,
+  .result .primary {
+    display: none;
+  }
+}
