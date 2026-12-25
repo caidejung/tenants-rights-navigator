@@ -78,3 +78,19 @@ test("the printable guide follows the site language", async ({ page }) => {
     await expect(page.locator(".guide-languages")).toBeHidden()
   }
 })
+test("plan shortcuts move focus without changing the route or selections", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  for (const [target, name] of [
+    ["contacts", "Contacts"],
+    ["citations", "Citations"],
+    ["questions", "My questions"],
+  ]) {
+    await page.getByRole("button", { name, exact: true }).click()
+    await expect(page.locator("#" + target)).toBeFocused()
+    await expect(page).toHaveURL(/#navigator$/)
+  }
+  await page.getByText("Back to top").click()
+  await expect(page.locator("main")).toBeFocused()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
+})

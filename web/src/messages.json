@@ -73,7 +73,7 @@
   "Apply location": ["Confirmar ubicación", "Confirmer le lieu", "确认地区"],
   "Rental location": ["Ubicación de la vivienda", "Lieu du logement", "出租屋所在地"],
   "ZIP code, city, or county": [
-    "Código postal, ciudad o condado",
+    "Código postal o lugar",
     "Code postal, ville ou comté",
     "邮编、城市或县"
   ],
@@ -581,5 +581,10 @@
     "¿Necesitas alojamiento urgente o recibiste documentos judiciales? Abre Ayuda urgente. Busca asesoría legal cuanto antes. Este sitio no calcula plazos ni da asesoría personal.",
     "Besoin d’un hébergement ou d’aide après réception de documents judiciaires ? Ouvrez Aide urgente. Consultez rapidement un juriste. Ce site ne calcule pas vos délais et ne donne pas de conseil personnalisé.",
     "急需住所或收到法院文件？请打开“紧急求助”，尽快寻求法律帮助。本网站无法计算你的期限或提供个人法律建议。"
-  ]
+  ],
+  "On this page": ["En esta página", "Sur cette page", "本页内容"],
+  "My questions": ["Mis preguntas", "Mes questions", "咨询问题"],
+  "Contacts": ["Contactos", "Contacts", "联系方式"],
+  "Citations": ["Referencias", "Références", "引用资料"],
+  "Back to top": ["Volver arriba", "Haut de page", "回到顶部"]
 }

@@ -22,9 +22,8 @@
   gap: 10px;
 }
 .choice > button span {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  overflow-wrap: anywhere;
+  padding-block: 6px;
   flex: 1;
 }
 .choice > button:hover,

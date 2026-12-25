@@ -1,3 +1,4 @@
+import { PlanLinks, BackToTop } from "./PlanLinks"
 import { useText } from "./language"
 import { Sources } from "./Sources"
 import { Print } from "./Print"
@@ -16,14 +17,19 @@ export function Navigator({ choices }: { choices: Choices }) {
     <div className="wrap page">
       <h1>{t("Tenant navigator")}</h1>
       <p>{t("Choose an issue and where the rental is or was. Change either choice as you go.")}</p>
+      {topic && (
+        <PlanLinks>
+          <Print feed="guidance" rows={feed.data} retry={feed.retry} />
+        </PlanLinks>
+      )}
       <div className="fields controls">
         <LocationChoice choices={choices} />
         <IssueChoice choices={choices} />
       </div>
       <MoreIssues choices={choices} />
       <div className="columns">
-        <section aria-live="polite" aria-atomic="true" className="result">
-          <p className="context">
+        <section id="questions" tabIndex={-1} aria-label={t("My questions")} className="result">
+          <p className="context" aria-live="polite">
             <MapPin size={18} aria-hidden="true" />{" "}
             {location ?? t("United States · No location selected")}
           </p>
@@ -65,11 +71,27 @@ export function Navigator({ choices }: { choices: Choices }) {
           </a>
         </section>
         <div className="result">
-          <Sources choices={choices} />
-          <NationalLinks selected={choices.selected} />
+          <div
+            className="plan-target"
+            id="citations"
+            tabIndex={-1}
+            role="region"
+            aria-label={t("Citations")}
+          >
+            <Sources choices={choices} />
+          </div>
+          <div
+            className="plan-target"
+            id="contacts"
+            tabIndex={-1}
+            role="region"
+            aria-label={t("Contacts")}
+          >
+            <NationalLinks selected={choices.selected} />
+          </div>
         </div>
       </div>
-      <Print feed="guidance" rows={feed.data} retry={feed.retry} />
+      <BackToTop />
     </div>
   )
 }
