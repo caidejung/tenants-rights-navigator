@@ -27,3 +27,19 @@ def test_public_topics(client, db):
     assert "I18" in deposit["related"]
     assert "deposit refund" in deposit["terms"]
     assert client.delete("/api/issues").status_code == 405
+
+
+def test_only_active_locations(client, db):
+    from navigator.census import Location
+    from navigator.locations import install
+
+    rows = [
+        Location("11", "District of Columbia", "DC"),
+        Location("11001", "District of Columbia", "DC", "11"),
+    ]
+    install(db, rows, False)
+    assert client.get("/api/locations").status_code == 503
+    install(db, rows, True)
+    locations = client.get("/api/locations").json()
+    assert [a["code"] for a in locations["areas"]] == ["11", "11001"]
+    assert "legal" not in locations

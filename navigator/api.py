@@ -1,6 +1,6 @@
 from typing import Annotated
 
-from fastapi import Depends, FastAPI, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
@@ -10,7 +10,7 @@ from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
 from .db import session
-from .models import Issue, IssueGroup, IssueLink, IssueTerm
+from .models import Area, Issue, IssueGroup, IssueLink, IssueTerm, Release
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 DB = Annotated[Session, Depends(session)]
@@ -75,3 +75,33 @@ def issues(db: DB) -> list[Topic]:
     for link in db.scalars(select(IssueLink).order_by(IssueLink.target)):
         topics[link.origin].related.append(link.target)
     return list(topics.values())
+
+
+class Place(BaseModel):
+    code: str
+    name: str
+    abbreviation: str
+    state: str | None
+
+
+class Locations(BaseModel):
+    edition: str
+    source: str
+    areas: list[Place]
+
+
+@app.get("/api/locations")
+def locations(db: DB) -> Locations:
+    # Send public choices together so selecting a location needs no tracking URL.
+    statement = (
+        select(Area, Release).join(Release).where(Release.active).order_by(Area.name, Area.code)
+    )
+    rows = db.execute(statement).all()
+    if not rows:
+        raise HTTPException(status_code=503, detail="Location choices are unavailable.")
+    release = rows[0][1]
+    return Locations(
+        edition=release.edition,
+        source=release.source_url,
+        areas=[Place.model_validate(a, from_attributes=True) for a, _ in rows],
+    )
