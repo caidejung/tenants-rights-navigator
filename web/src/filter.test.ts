@@ -84,3 +84,21 @@ it("orders exact names before general descriptions and breaks ties by key", () =
   expect(search(items)).toEqual(["c", "a", "b"])
   expect(search(items.reverse())).toEqual(["c", "a", "b"])
 })
+
+it("keeps unknown distances last and excludes closer out-of-area offices", () => {
+  const rows = [null, 2, 1, 0].map((longitude, index) => ({
+    key: String(index),
+    issues: ["I17"],
+    areas: [index === 3 ? "11" : "34"],
+    office: longitude === null ? null : { latitude: 0, longitude },
+  })) as Resource[]
+  const ordered = findResources(rows, {
+    state: "34",
+    county: "",
+    issue: "I17",
+    service: "",
+    query: "",
+    origin: { latitude: 0, longitude: 0 },
+  })
+  expect(ordered.map((r) => r.key)).toEqual(["2", "1", "0"])
+})

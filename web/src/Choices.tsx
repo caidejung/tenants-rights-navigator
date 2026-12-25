@@ -73,9 +73,7 @@ function AreaFields({
   const [county, changeCounty] = useState(choices.county)
   return (
     <>
-      <p>
-        Choose where you rent or rented. You can skip either field. No street address is needed.
-      </p>
+      <p>Choose where you rent or rented. All fields are optional. No street address is needed.</p>
       <CountySearch
         areas={areas}
         choose={(s, c) => {

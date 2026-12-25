@@ -5,11 +5,12 @@ import { useState } from "react"
 import { Search } from "lucide-react"
 import { usePublication } from "./data"
 import { type Choices, IssueChoice, MoreIssues, LocationChoice } from "./Choices"
-import { findResources } from "./filter"
+import { findResources, miles } from "./filter"
 import { NationalLinks, Status } from "./ui"
 
 export function Directory({ choices }: { choices: Choices }) {
   const records = usePublication("resources")
+  const [near, sortNear] = useState("")
   const [query, setQuery] = useState("")
   const [service, setService] = useState("")
   const [language, setLanguage] = useState("")
@@ -20,6 +21,7 @@ export function Directory({ choices }: { choices: Choices }) {
   const results = findResources(available, {
     ...choices,
     catalog: choices.topics.data,
+    origin: near === choices.city ? choices.locality : undefined,
     query,
     service,
     language,
@@ -77,6 +79,17 @@ export function Directory({ choices }: { choices: Choices }) {
         )}
       </div>
       <MoreIssues choices={choices} />
+      {choices.locality && available.some((r) => r.office) && (
+        <label className="browse-all controls">
+          <input
+            type="checkbox"
+            checked={near === choices.city}
+            onChange={(e) => sortNear(e.target.checked ? choices.city : "")}
+          />{" "}
+          Sort equally relevant results by straight-line distance from the Census reference point
+          for {choices.locality.name}. Travel distances vary.
+        </label>
+      )}
       <div className="columns">
         <section className="result">
           <h2>{choices.location ?? "All service areas"}</h2>
@@ -120,6 +133,9 @@ export function Directory({ choices }: { choices: Choices }) {
                 <Referral
                   key={r.key + "/" + r.version}
                   r={r}
+                  distance={
+                    near && near === choices.city ? miles(choices.locality, r.office) : undefined
+                  }
                   areas={areas}
                   catalog={choices.topics.data ?? []}
                   selected={choices.selected}

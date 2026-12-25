@@ -28,6 +28,7 @@ export function findResources(
     issue: string
     state: string
     city?: string
+    origin?: Point
     county: string
     service: string
     language?: string
@@ -71,7 +72,20 @@ export function findResources(
     .sort(
       (a, b) =>
         score(b) - score(a) ||
+        miles(filters.origin, a.office) - miles(filters.origin, b.office) ||
         (a.title ?? "").localeCompare(b.title ?? "", "en") ||
         (a.key ?? "").localeCompare(b.key ?? "", "en"),
     )
+}
+
+type Point = { latitude: number; longitude: number }
+export function miles(from?: Point, to?: Point | null) {
+  if (!from || !to) return Infinity
+  const rad = Math.PI / 180
+  const a =
+    Math.sin(((to.latitude - from.latitude) * rad) / 2) ** 2 +
+    Math.cos(from.latitude * rad) *
+      Math.cos(to.latitude * rad) *
+      Math.sin(((to.longitude - from.longitude) * rad) / 2) ** 2
+  return 2 * 3958.8 * Math.asin(Math.sqrt(Math.min(1, a)))
 }

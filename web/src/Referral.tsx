@@ -8,12 +8,14 @@ export function Referral({
   areas,
   catalog,
   selected,
+  distance,
   shared = false,
 }: {
   r: Resource
   areas: Map<string, string>
   catalog: Topic[]
   selected: string[]
+  distance?: number
   shared?: boolean
 }) {
   const Title = shared ? "h2" : "h3"
@@ -25,6 +27,15 @@ export function Referral({
         {r.organization} · {r.service}
       </p>
       <p>{r.description}</p>
+      {distance !== undefined && (
+        <p>
+          {Number.isFinite(distance)
+            ? "Estimated distance from the selected place reference point — " +
+              distance.toFixed(1) +
+              " mi"
+            : "Distance unavailable"}
+        </p>
+      )}
       <p>
         {selected.length ? "Matching issues" : "Rental issues"} —{" "}
         {catalog
@@ -35,7 +46,10 @@ export function Referral({
           .join(" · ") || "Check with the provider"}
       </p>
       <p>
-        Service area — {r.areas.map((code) => areas.get(code) ?? "Check with provider").join(" · ")}
+        Service area —{" "}
+        {r.areas
+          .map((code) => r.area_names?.[code] ?? areas.get(code) ?? "Check with provider")
+          .join(" · ")}
       </p>
       <Eligibility record={r} />
       <p>Cost — {r.cost}</p>

@@ -47,6 +47,8 @@ export interface Explanation extends Publication {
   claim: string
 }
 export interface Resource extends Publication {
+  office?: { latitude: number; longitude: number } | null
+  area_names?: Record<string, string>
   instructions: string
   phone: string | null
   visit: string | null
