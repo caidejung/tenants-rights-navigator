@@ -2,6 +2,10 @@
 
 Core browsing, guided help, location selection, search, printing, and referral access must work without an account. These are proposed design constraints for R19–R21 and R37–R40. Use the [NIST Privacy Framework](https://www.nist.gov/privacy-framework) to structure risk review and [OWASP logging guidance](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html) when reviewing diagnostic data. No compliance audit has occurred.
 
+## Current browser behavior
+
+The location dialog uses a national index. The typed ZIP, city, and county search terms stay in component memory and disappear when the dialog closes. The server can observe that public choices were requested. It receives no ZIP lookup parameter. The browser keeps the selected area, issues, checklist, and reading settings in memory until cleared or reloaded. Language persists through clearing for continued access and resets on reload. The site does not call an external translation or geocoding service. Applying a provider language filter is separate from choosing the interface language.
+
 ## Decisions before collection
 
 For every proposed field, document the task, less sensitive alternative, purpose, recipient, storage location, access roles, retention limit, deletion method, and owner. Default to omission. Require privacy review before a new field, external processor, or analytics event is enabled. If purpose or deletion cannot be demonstrated, leave the collection disabled.

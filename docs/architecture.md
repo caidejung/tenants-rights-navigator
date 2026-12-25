@@ -6,8 +6,8 @@ The local prototype implements the following subset. The broader model remains a
 
 | Boundary | Current behavior | Remaining limitation |
 | --- | --- | --- |
-| [React shell](../web/src/App.tsx) | Hash navigation, temporary selections, local filtering, and a shared urgent dialog | The guide includes Spanish. Full translation, offline operation, and a complete accessibility audit remain open. |
-| [FastAPI](../navigator/api.py) | GET /api/health checks PostgreSQL. GET /api/issues returns the catalog. GET /api/locations and GET /api/municipalities return the active geographic choices. GET /api/sources and GET /api/publications separate indexed citations from recent federal documents. GET /api/resources and GET /api/guidance return current public versions. POST /api/reports accepts structured corrections. | Full lists are fetched to keep searches local. Evaluate response size and freshness before scaling the directory. |
+| [React shell](../web/src/App.tsx) | Hash navigation, temporary selections, local filtering, and a shared urgent dialog | English, Spanish, French, and Simplified Chinese controls and guides. Independent language review, offline support, and manual accessibility testing remain open. |
+| [FastAPI](../navigator/api.py) | GET /api/health checks PostgreSQL. GET /api/issues returns the catalog. GET /api/locations and GET /api/municipalities return the active geographic choices. GET /api/postal delivers the national ZIP hint index without search parameters. GET /api/sources and GET /api/publications separate indexed citations from recent federal documents. GET /api/resources and GET /api/guidance return current public versions. POST /api/reports accepts structured corrections. | Full lists are fetched to keep searches local. Evaluate response size and freshness before scaling the directory. |
 | [SQLAlchemy](../navigator/models.py) | Issue metadata, dated state, county, and place identities, program submissions, geographic and topic joins, immutable editorial versions, decisions, permission grants, and correction reports | No production identity service or shared evidence archive |
 | [Alembic](../migrations/versions) | Versioned schema changes, database comparison, and isolated upgrade and downgrade testing | No production deployment, recovery rehearsal, or operational monitoring |
 
@@ -19,6 +19,7 @@ The [review desk](review-desk.md) binds decisions to an editorial_edition primar
 
 | Relation | Integrity boundary |
 | --- | --- |
+| postal_hint | Edition, Census ZIP area, and candidate area form a composite key. A foreign key ties the area to the same edition. No tenant searches enter this table. |
 | locality and county_part | Dated place code and geographic reference point with links to counties in the same state and edition. The links restrict choices without inferring the rental county. |
 | source_check | A URL and observation time identify a check. A missing digest indicates failure. A successful check may include the publisher's currency statement and public law numbers. |
 | register_snapshot | UTC observation time identifies a batch. JSONB holds validated public document metadata. A null batch records an unavailable feed. No batch can publish an editorial version. |

@@ -17,6 +17,14 @@ The state and county load precedes the separate place transaction in `make load`
 
 The implementation lacks polygons, successor review, production rollback controls, and independent sign-off. A development activation grants no publication authority.
 
+## ZIP suggestions
+
+The [postal loader](../navigator/postal.py) reads the Census Bureau’s [2020 relationship files](https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.2020.html) for [counties](https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_county20_natl.txt) and [places](https://www2.census.gov/geo/docs/maps-data/data/rel2020/zcta520/tab20_zcta520_place20_natl.txt). It verifies pinned digests, preserves leading zeros, and restricts suggestions to land intersections with in-scope state prefixes. Matching area codes and names must exist in the 2024 edition. A missing or renamed county can suggest only its state. An unmatched place is omitted. The loader rejects a conflicting stored set.
+
+[ZIP Code Tabulation Areas](https://www.census.gov/programs-surveys/geography/guidance/geo-areas/zctas.html) approximate postal geography. These files cannot resolve an address, establish jurisdiction, or cover every delivery ZIP. Even unchanged names and codes can conceal boundary changes. Keep the 2020 comparison separate from the date of the active location list. Review both vintages before changing pins.
+
+The browser offers candidate places, counties, and states. A combined suggestion names a county only when the selected place has a single county and that county is among the postal candidates. A split place can be selected without supplying any county. No candidate is applied until selected. Users can fall back to manual entry or skip the location entirely.
+
 ## Identity across releases
 
 Maintain an enduring internal place identity and dated representations for each source. Keep source agency, geographic level, identifier scheme, original code, release, boundary date, effective interval, official name, aliases, type, and legal or statistical role. Retain the [K identifiers](coverage-strategy.md) as stable planning references to authorities. Link geographic identities to authorities explicitly with evidence. A statistical area need not have a K entry.

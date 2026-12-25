@@ -1,16 +1,23 @@
 # How to use Tenant Rights Navigator
 
-Open the [local site](http://127.0.0.1:8080) after a maintainer follows the [setup guide](development.md). Choose **Guide** for printable steps in English or Spanish. The rest of the interface and many linked documents are in English. No account, address, or upload is needed.
+Open the [local site](http://127.0.0.1:8080) after a maintainer follows the [setup guide](development.md). Use the language selector at the top of any page to choose English, Español, Français, or 简体中文. Choose **Guide** to print the steps. Some descriptions, official documents, and service details remain in English. No account, address, or upload is needed.
 
 If you need shelter or have received court papers, select **Urgent help** from any page. You can also open [emergency housing information](https://www.usa.gov/emergency-housing) or [find legal aid](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help) directly. Seek individual legal help promptly. The site cannot tell you your deadline, determine your rights, submit an application, or contact a court for you.
+
+## Make the site easier to read
+
+Select **Reading options** for larger text, stronger contrast, or extra space between lines. Combine settings as needed. Select **Done** to return or **Reset display** to start over. On a phone, open **Menu** to move between pages. Urgent help stays outside the menu.
+
+Use Tab to reach controls, Enter to follow links, and Escape to dismiss a dialog. The first keyboard link skips to the main content. Changing the language keeps your selections. Reloading resets the session, including language and reading settings.
 
 ## Start with the rental problem
 
 1. Open **Issue library** and search in your own words. Try “no heat” or “deposit refund.” Open a topic, read its description, and choose **Explore this issue**. You can also choose a topic in **Navigator**.
-2. Select **Rental location** for the home involved in the dispute. If you moved out, use the former rental. Choose the state or district. The city and county are optional. If you search for a county by name, check the state before applying it.
-3. If a place crosses county lines, choose a county only if you know which part you rented in. Leave the county blank to keep citywide information without guessing. If the place is missing, keep the broader location. Choose **Apply location**. You can change it without starting over.
+2. Select **Rental location** for the home involved in the dispute. If you moved out, use the former rental. Enter the 5-digit ZIP code, including any leading zeros. Select the matching area to confirm it. The ZIP stays in your browser. If you only know your state, use **Use state only**. If your ZIP has no match, search for a city or county by name, add a state abbreviation to narrow the results, or select the state manually.
+3. If a place crosses county lines, choose a county only if you know which part you rented in. Leave the county blank to keep citywide information without guessing. If the place is missing, keep the broader location. For manual choices, select **Apply location**. You can change it without starting over.
 4. Choose **Add another issue** for a separate concern, such as a problem after reporting a repair. Review the questions under each topic. Keep the ones that describe what you need to ask. You can seek help even if you do not have every document.
-5. Choose **Print this summary** while connected. If the site reports a change, read the refreshed version before printing. Printed copies cannot receive updates.
+5. Use **My questions**, **Contacts**, **Citations**, or **Checklist** to jump directly to that part of the plan. **Before I call** lets you check off preparation steps. Open **What can I say when I call?** for a sample conversation. You can contact a service even if the checklist is empty.
+6. Choose **Print this summary** while connected. If the site reports a change, read the refreshed version before printing. Printed copies cannot receive updates.
 
 ## Read the evidence
 
@@ -31,4 +38,4 @@ When reviewed listings are available, use the service, language, and access filt
 
 A shared referral link identifies a particular listing and version. If the version is unavailable, check the directory again. Use **Report a problem** on a reviewed item to send its reference and a reason. This form cannot request help. It has no field for private details.
 
-On a shared device, select **Clear my choices** when finished. Close any documents you opened, and collect printouts. Clearing choices cannot remove downloads, browser history, saved copies, or details you submitted to another website.
+On a shared device, select **Clear my choices** when finished. This clears your selections, checklist, and reading settings. Your interface language stays selected until you reload. Close any documents you opened, and collect printouts. Clearing choices cannot remove downloads, browser history, saved copies, or details you submitted to another website.
