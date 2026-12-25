@@ -1,6 +1,6 @@
 # Development roadmap
 
-The repository contains planning documents. All operational stages remain proposed. The stages below describe dependencies rather than delivery dates.
+A [local prototype](progress.md) now supports topic discovery and county recognition. The team still needs to review legal content and assistance providers before a public pilot. The stages below describe dependencies rather than delivery dates.
 
 1. **Define evidence and scope.** Agree on tenant tasks, editorial responsibilities, geographic releases, review capacity, and privacy limits. Record acceptance criteria before implementation.
 2. **Investigate a pilot.** Use the [Newark proposal](coverage-strategy.md) to assess rent increases, deposit returns, and repairs. Require current sources, accessible referrals, recovery paths, and independent approval for each public path.
