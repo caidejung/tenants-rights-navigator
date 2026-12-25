@@ -1,0 +1,9 @@
+{
+  "prepare": "Note when you moved out, returned the keys, and last heard about the deposit. Use the former rental location here.",
+  "missing": "If you don’t have a move-out receipt, look for messages about handing over the keys.",
+  "questions": [
+    "How do I check the local rules for returning a deposit?",
+    "What can I do if I cannot reach the former manager?"
+  ],
+  "followUp": { "if": "Did you receive only part of the deposit?", "issue": "I18" }
+}
