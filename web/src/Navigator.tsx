@@ -1,9 +1,12 @@
+import { Guidance } from "./Guidance"
+import { usePublication } from "./data"
 import { MapPin, Printer } from "lucide-react"
 import { IssueChoice, LocationChoice, type Choices } from "./Choices"
 import { NationalLinks } from "./ui"
 
 export function Navigator({ choices }: { choices: Choices }) {
   const { topic, topics, location } = choices
+  const feed = usePublication("guidance")
   return (
     <div className="wrap page">
       <h1>Tenant navigator</h1>
@@ -22,10 +25,7 @@ export function Navigator({ choices }: { choices: Choices }) {
           {topic ? (
             <>
               <p>{topic.description}</p>
-              <p>
-                We haven’t verified {location ? "local" : "national"} legal guidance for this issue.
-                This gap doesn’t tell you what protections apply.
-              </p>
+              <Guidance choices={choices} feed={feed} issue={topic.code} />
               <h3>Questions to ask a legal adviser</h3>
               <ul>
                 <li>Which rules about {topic.group.toLowerCase()} apply where I rent?</li>

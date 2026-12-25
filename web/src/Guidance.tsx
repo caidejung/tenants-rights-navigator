@@ -1,0 +1,69 @@
+import type { Choices } from "./Choices"
+import { applicable } from "./coverage"
+import { Evidence } from "./Evidence"
+import { Status } from "./ui"
+import { usePublication } from "./data"
+
+export function Guidance({
+  choices,
+  issue,
+  feed,
+}: {
+  choices: Choices
+  issue: string
+  feed: ReturnType<typeof usePublication<"guidance">>
+}) {
+  const { places, state, county, location } = choices
+  if (!feed.data) return <Status label="guidance" {...feed} />
+  if (!places.data) return <Status label="locations" {...places} />
+  if (feed.data.some((r) => r.edition !== places.data?.edition))
+    return <p role="alert">Location data changed. Reload the page before checking guidance.</p>
+  const rows = applicable(feed.data, issue, places.data.edition, state, county)
+  return (
+    <>
+      {rows.map((r) => {
+        const label =
+          r.area === "US"
+            ? "Federal"
+            : r.area === state
+              ? "State or district"
+              : "County or equivalent"
+        const area = places.data?.areas.find((a) => a.code === r.area)
+        return (
+          <article className="explanation" key={r.key}>
+            <h3>
+              {label} · {area?.name ?? "United States"}
+            </h3>
+            <p>{r.statement}</p>
+            <p>
+              <strong>When this applies</strong> — {r.conditions}
+            </p>
+            <p>
+              <strong>Exceptions</strong> — {r.exceptions}
+            </p>
+            <p>
+              <strong>Possible next step</strong> — {r.next_step}
+            </p>
+            <p>
+              Effective from {r.effective.slice(0, 10)} (UTC). Earlier events may follow different
+              rules.
+            </p>
+            <Evidence record={r} />
+          </article>
+        )
+      })}
+      {!rows.some((r) => r.area === (county || state || "US")) && (
+        <p>
+          We haven’t verified {location ? "local" : "national"} legal guidance for this issue. This
+          gap doesn’t tell you what protections apply.
+        </p>
+      )}
+      {rows.length > 0 && (
+        <p>
+          General information only. A legal adviser can help you check which rules apply, including
+          local rules we haven’t reviewed.
+        </p>
+      )}
+    </>
+  )
+}

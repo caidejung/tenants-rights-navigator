@@ -492,3 +492,13 @@ label {
   min-height: 44px;
   overflow-wrap: anywhere;
 }
+
+.explanation,
+.result article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: 12px;
+  padding-block: 16px;
+  border-top: 1px solid var(--rule);
+}
