@@ -1,0 +1,9 @@
+{
+  "prepare": "Put the events in order and think about what you want from a complaint. Keep identifying details private here.",
+  "missing": "If the dates are uncertain, use approximate dates and flag what you need to confirm.",
+  "questions": [
+    "Which office can review this concern, and what filing periods should I check?",
+    "What language support and confidentiality options can I ask about?"
+  ],
+  "followUp": { "if": "Did the concern arise while applying for a rental?", "issue": "I35" }
+}
