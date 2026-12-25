@@ -502,3 +502,13 @@ label {
   padding-block: 16px;
   border-top: 1px solid var(--rule);
 }
+.result h4 {
+  font-size: 1rem;
+  margin: 0.5rem 0 0;
+}
+.result article > .external {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}

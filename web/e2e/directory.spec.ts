@@ -1,0 +1,40 @@
+import { test, expect } from "@playwright/test"
+const url = "https://example.invalid"
+const item = {
+  key: "test",
+  version: 1,
+  title: "TEST TITLE",
+  organization: "TEST ORGANIZATION",
+  description: "TEST DESCRIPTION",
+  service: "TEST SERVICE",
+  intake: url,
+  website: url,
+  source: url,
+  areas: ["34"],
+  edition: "2024",
+  issues: ["I17", "I18"],
+  languages: [],
+  access: [],
+  instructions: "TEST STEP",
+  cost: "TEST COST",
+  exclusions: "TEST LIMIT",
+  checked_at: "2020-01-01",
+  expires_at: "2099-01-01",
+  sources: [{ url, issuer: "TEST", title: "TEST SOURCE", pinpoint: "TEST PIN" }],
+}
+test("T15 shows contact routes, unknowns, and evidence", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, phone: "+10000000000", visit: "TEST LOCATION" }] }),
+  )
+  await page.goto("/#resources")
+  const record = page.getByRole("article")
+  await expect(record).toContainText("New Jersey")
+  await expect(record).toContainText("Eligibility — Unknown")
+  await expect(record).toContainText("TEST STEP")
+  await expect(record).toContainText("In person — TEST LOCATION")
+  await expect(record.getByRole("link", { name: /Call/ })).toHaveAttribute(
+    "href",
+    "tel:+10000000000",
+  )
+  await expect(record.getByRole("link", { name: /TEST PIN/ })).toHaveAttribute("rel", "noreferrer")
+})
