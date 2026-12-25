@@ -79,7 +79,15 @@ export interface SourcePage {
   currency: string | null
   last_change: string | null
 }
+export interface City {
+  code: string
+  name: string
+  counties: string[]
+  latitude: number
+  longitude: number
+}
 interface Endpoints {
+  municipalities: { edition: string; places: City[] }
   sources: SourcePage[]
   guidance: Explanation[]
   issues: Topic[]
@@ -100,11 +108,12 @@ export async function read<K extends keyof Endpoints>(
   return response.json()
 }
 
-export function usePublicData<K extends keyof Endpoints>(key: K) {
+export function usePublicData<K extends keyof Endpoints>(key: K, enabled = true) {
   const [version, setVersion] = useState(0)
   const [data, setData] = useState<Endpoints[K]>()
   const [failed, setFailed] = useState(false)
   useEffect(() => {
+    if (!enabled) return
     const request = new AbortController()
     const timer = setTimeout(() => request.abort(), 15000)
     let current = true
@@ -124,7 +133,7 @@ export function usePublicData<K extends keyof Endpoints>(key: K) {
       clearTimeout(timer)
       request.abort()
     }
-  }, [key, version])
+  }, [key, version, enabled])
   const retry = useCallback(() => {
     setFailed(false)
     setData(undefined)

@@ -46,7 +46,7 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
   const query = normalize(q)
   const matches = (sources.data ?? [])
     .filter(({ reference: r }) => {
-      const scope = r.area === "US" || r.area === state
+      const scope = r.area === "US" || r.area === choices.city || r.area === state
       return (
         (all ||
           (scope &&

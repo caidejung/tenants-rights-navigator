@@ -27,6 +27,7 @@ export function findResources(
     catalog?: Topic[]
     issue: string
     state: string
+    city?: string
     county: string
     service: string
     language?: string
@@ -60,7 +61,10 @@ export function findResources(
         (!service || service === r.service) &&
         (!filters.language || r.languages.includes(filters.language)) &&
         (!filters.access || r.access.includes(filters.access)) &&
-        (!state || r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
+        (!state ||
+          (!!filters.city && r.areas.includes(filters.city)) ||
+          r.areas.includes(state) ||
+          Boolean(county && r.areas.includes(county))) &&
         (matches(query, [r.title, r.organization, r.service, r.description]) ||
           r.issues.some((id) => topicMatches.has(id))),
     )

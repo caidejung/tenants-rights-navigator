@@ -9,6 +9,11 @@ export function useChoices() {
   const places = usePublicData("locations")
   const topics = usePublicData("issues")
   const sources = usePublicData("sources")
+  const [loadCities, startCities] = useState(false)
+  const cities = usePublicData("municipalities", loadCities)
+  const [city, setCity] = useState("")
+  const cityList = cities.data?.edition === places.data?.edition ? (cities.data?.places ?? []) : []
+  const locality = cityList.find((c) => c.code === city)
   const [state, setState] = useState("")
   const [county, setCounty] = useState("")
   const [selected, select] = useState<string[]>([])
@@ -18,12 +23,21 @@ export function useChoices() {
   const all = places.data?.areas ?? []
   const region = all.find((a) => a.code === state)
   const local = all.find((a) => a.code === county && a.state === state)
-  const location = local ? local.name + ", " + local.abbreviation : region?.name
+  const location = locality
+    ? [locality.name, local?.name, region?.abbreviation].filter(Boolean).join(", ")
+    : local
+      ? local.name + ", " + local.abbreviation
+      : region?.name
   const topic = topics.data?.find((t) => t.code === issue)
   return {
     places,
     topics,
     sources,
+    city,
+    locality,
+    cityList,
+    cities,
+    startCities,
     state,
     county,
     issue,
@@ -34,7 +48,8 @@ export function useChoices() {
     clearIssues: () => select([]),
     add: (id: string) => select((prev) => (!id || prev.includes(id) ? prev : [...prev, id])),
     remove: (id: string) => select((prev) => prev.filter((code) => code !== id)),
-    updateArea: (s: string, c: string) => {
+    updateArea: (s: string, c: string, municipality = "") => {
+      setCity(municipality)
       setState(s)
       setCounty(c)
     },
@@ -52,6 +67,9 @@ function AreaFields({
   close: () => void
 }) {
   const [state, changeState] = useState(choices.state)
+  const [city, changeCity] = useState(choices.city)
+  const options = choices.cityList.filter((a) => a.code.startsWith(state))
+  const selected = options.find((a) => a.code === city)
   const [county, changeCounty] = useState(choices.county)
   return (
     <>
@@ -61,6 +79,7 @@ function AreaFields({
       <CountySearch
         areas={areas}
         choose={(s, c) => {
+          changeCity("")
           changeState(s)
           changeCounty(c)
         }}
@@ -71,6 +90,8 @@ function AreaFields({
           autoComplete="off"
           value={state}
           onChange={(e) => {
+            changeCity("")
+            choices.startCities(true)
             changeState(e.target.value)
             changeCounty("")
           }}
@@ -85,6 +106,37 @@ function AreaFields({
             ))}
         </select>
       </label>
+      {state &&
+        (!choices.cities.data ? (
+          <Status label="optional city choices" {...choices.cities} />
+        ) : (
+          <label>
+            City or place (optional)
+            <select
+              value={city}
+              autoComplete="off"
+              onChange={(e) => {
+                const id = e.target.value
+                changeCity(id)
+                const candidate = options.find((a) => a.code === id)
+                if (candidate && !candidate.counties.includes(county)) changeCounty("")
+              }}
+            >
+              <option value="">Skip or place not listed</option>
+              {options.map((a) => (
+                <option key={a.code} value={a.code}>
+                  {a.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ))}
+      {selected && (
+        <p role="status">
+          {selected.counties.length > 1 ? "This place spans multiple counties. " : ""}Choose a
+          county only if you know it. A place name alone does not confirm local rules.
+        </p>
+      )}
       <label>
         County or equivalent
         <select
@@ -95,7 +147,7 @@ function AreaFields({
         >
           <option value="">I’m not sure or prefer to skip</option>
           {areas
-            .filter((a) => a.state === state)
+            .filter((a) => a.state === state && (!selected || selected.counties.includes(a.code)))
             .map((a) => (
               <option value={a.code} key={a.code}>
                 {a.name}
@@ -120,7 +172,7 @@ function AreaFields({
         <button
           className="primary"
           onClick={() => {
-            choices.updateArea(state, county)
+            choices.updateArea(state, county, city)
             close()
           }}
         >
@@ -141,7 +193,10 @@ export function LocationChoice({ choices }: { choices: Choices }) {
       <button
         aria-haspopup="dialog"
         aria-label={"Rental location: " + (location ?? "Choose a location")}
-        onClick={() => toggle(true)}
+        onClick={() => {
+          choices.startCities(true)
+          toggle(true)
+        }}
       >
         <MapPin aria-hidden="true" />
         <span>{location ?? "Choose a location"}</span>

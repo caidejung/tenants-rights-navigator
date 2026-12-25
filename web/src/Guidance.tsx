@@ -19,7 +19,15 @@ export function Guidance({
   if (!places.data) return <Status label="locations" {...places} />
   if (feed.data.some((r) => r.edition !== places.data?.edition))
     return <p role="alert">Location data changed. Reload the page before checking guidance.</p>
-  const rows = applicable(feed.data, issue, places.data.edition, state, county)
+  const rows = applicable(
+    feed.data,
+    issue,
+    places.data.edition,
+    state,
+    county,
+    Date.now(),
+    choices.city,
+  )
   return (
     <>
       {rows.map((r) => {
@@ -28,12 +36,17 @@ export function Guidance({
             ? "Federal"
             : r.area === state
               ? "State or district"
-              : "County or equivalent"
+              : r.area === choices.city
+                ? "City or place"
+                : "County or equivalent"
         const area = places.data?.areas.find((a) => a.code === r.area)
         return (
           <article className="explanation" key={r.key + "/" + r.version}>
             <h3>
-              {label} · {area?.name ?? "United States"}
+              {label} ·{" "}
+              {area?.name ??
+                choices.cityList.find((c) => c.code === r.area)?.name ??
+                "United States"}
             </h3>
             <p>{r.statement}</p>
             <p>
@@ -54,7 +67,7 @@ export function Guidance({
           </article>
         )
       })}
-      {!rows.some((r) => r.area === (county || state || "US")) && (
+      {!rows.some((r) => r.area === (choices.city || county || state || "US")) && (
         <p>
           We haven’t verified {location ? "local" : "national"} legal guidance for this issue. This
           gap doesn’t tell you what protections apply.

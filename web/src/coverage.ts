@@ -7,8 +7,9 @@ export function applicable(
   state: string,
   county: string,
   now = Date.now(),
+  city = "",
 ) {
-  const scopes = ["US", state, county].filter(Boolean)
+  const scopes = ["US", state, county, city].filter(Boolean)
   return rows
     .filter(
       (r) =>
