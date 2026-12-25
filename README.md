@@ -4,13 +4,15 @@ Tenant Rights Navigator is a public-interest software project for residential te
 
 ## Project status
 
-This local prototype connects React and TypeScript to FastAPI and PostgreSQL. Search for a county, choose overlapping rental issues, and print questions to take to an adviser. No account is required. The directory has no verified listings, and the navigator has no jurisdiction-specific legal guidance. An open-source license remains undecided.
+This local prototype connects React and TypeScript to FastAPI and PostgreSQL. Choose a rental location and overlapping issues, read official documents, browse recent HUD publications, and print questions to take to an adviser. No account is required. The directory has no verified listings, and the navigator has no jurisdiction-specific legal guidance. An open-source license remains undecided.
 
 ## Run locally
 
-Follow the [setup and testing guide](docs/development.md) to configure the database. Use `make setup`, start PostgreSQL, and run `make load`. In separate terminals, run `make api` and `make web`. See [development progress](docs/progress.md) for test evidence and remaining work.
+Follow the [setup and testing guide](docs/development.md) to configure the database. Use `make setup`, start PostgreSQL, and run `make load`. Run `make sources` for the latest publication metadata and `make serve` for the [local site](http://127.0.0.1:8080). For daily updates, run `make monitor` in a separate terminal. See [development progress](docs/progress.md) for test evidence and remaining work.
 
 ## Try a tenant journey
+
+Read the [tenant guide](docs/tenant-guide.md), or select **Guide** in the site for printable English and Spanish instructions. The **Sources** page provides official reference links, a citation search, and recent HUD publications. These materials have a separate status from reviewed explanations.
 
 Open the navigator and choose “I see mold or smell dampness.” Use the follow-up prompt to add a concern about treatment after a complaint. The page keeps the questions separate. Open the directory to check both topics together. Clearing choices removes the selections from the current session.
 

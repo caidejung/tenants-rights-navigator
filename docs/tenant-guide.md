@@ -1,0 +1,34 @@
+# How to use Tenant Rights Navigator
+
+Open the [local site](http://127.0.0.1:8080) after a maintainer follows the [setup guide](development.md). Choose **Guide** for printable steps in English or Spanish. The rest of the interface and many linked documents are in English. No account, address, or upload is needed.
+
+If you need shelter or have received court papers, select **Urgent help** from any page. You can also open [emergency housing information](https://www.usa.gov/emergency-housing) or [find legal aid](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help) directly. Seek individual legal help promptly. The site cannot tell you your deadline, determine your rights, submit an application, or contact a court for you.
+
+## Start with the rental problem
+
+1. Open **Issue library** and search in your own words. Try “no heat” or “deposit refund.” Open a topic, read its description, and choose **Explore this issue**. You can also choose a topic in **Navigator**.
+2. Select **Rental location** for the home involved in the dispute. If you moved out, use the former rental. Choose the state or district. The city and county are optional. If you search for a county by name, check the state before applying it.
+3. If a place crosses county lines, choose a county only if you know which part you rented in. Leave the county blank to keep citywide information without guessing. If the place is missing, keep the broader location. Choose **Apply location**. You can change it without starting over.
+4. Choose **Add another issue** for a separate concern, such as a problem after reporting a repair. Review the questions under each topic. Keep the ones that describe what you need to ask. You can seek help even if you do not have every document.
+5. Choose **Print this summary** while connected. If the site reports a change, read the refreshed version before printing. Printed copies cannot receive updates.
+
+## Read the evidence
+
+The navigator shows a short list of **Official sources**. Select **Search all official sources** for the full view. Your location and topics limit the results until you check **Search all locations and issues**. With no state, the initial list covers federal sources. Search terms stay in your browser.
+
+- **A federal section** — Search all locations for `3604`. The § symbol means section. In [42 U.S.C. § 3604(f)(3)(B)](https://uscode.house.gov/us/usc/t42/s3604/#f-3-B), the letters and digits in parentheses identify a passage. Read the complete section, definitions, and exceptions. Expand **Public laws cited for this section** when available to check the publisher's history for the full section.
+- **A state publication** — Choose New Jersey and a rent increase issue. Open [Truth in Renting, printed page 19](https://www.nj.gov/dca/codes/publications/pdf_lti/t_i_r.pdf#page=23). The PDF viewer may count the cover pages. For a deposit dispute, look for the [Security Deposit Bulletin](https://www.nj.gov/dca/codes/publications/pdf_lti/secty_deposit_bulletin.pdf). Check the edition and later updates with the publisher.
+- **A local office** — Choose Newark city in New Jersey and a rent increase issue. Open the [Division of Rent Control](https://www.newarknj.gov/255/Division-of-Rent-Control) to check the office's current information. A city match cannot establish whether a particular rental is covered.
+- **A new publication** — Expand **Recent HUD publications from the Federal Register** on **Sources**. This separate list covers the agency across topics and places. Filter by document type and enter part of a title or document number. Open the official PDF. Check its dates and look for later changes in the [full index](https://www.federalregister.gov/agencies/housing-and-urban-development-department). A proposal may never take effect. Ask an adviser which version matters for your circumstances.
+
+An automatic check describes a website visit. A publisher's currency statement describes what that edition includes. Neither date determines when a rule applies. A change flag means the monitored material differed. If a check is unavailable or overdue, confirm directly with the publisher. Missing guidance means the project has not verified an answer for those choices.
+
+## Find help and protect your privacy
+
+Open **Resources** at any time. Search for a service, such as rent assistance. National starting points and [HUD state pages](https://www.hud.gov/states) are separate from independently reviewed local listings. If there are no matches, clear the search or try a broader area. Confirm the service area, cost, eligibility, language support, and availability with the provider.
+
+When reviewed listings are available, use the service, language, and access filters. Leave uncertain answers blank. A comparison cannot approve or deny assistance. With a selected city, you can sort tied results by straight-line distance from a Census reference point. Confirm the visit address and travel route before going.
+
+A shared referral link identifies a particular listing and version. If the version is unavailable, check the directory again. Use **Report a problem** on a reviewed item to send its reference and a reason. This form cannot request help. It has no field for private details.
+
+On a shared device, select **Clear my choices** when finished. Close any documents you opened, and collect printouts. Clearing choices cannot remove downloads, browser history, saved copies, or details you submitted to another website.
