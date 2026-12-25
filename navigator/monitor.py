@@ -6,11 +6,13 @@ import html
 import re
 import time
 from datetime import UTC, datetime
+from http.client import HTTPException
 from typing import Any
 from urllib.parse import urldefrag
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .db import engine
@@ -102,7 +104,7 @@ def scan() -> None:
     for url in URLS:
         try:
             result = observe(url)
-        except (OSError, ValueError):
+        except (OSError, ValueError, HTTPException):
             result = None
         with Session(engine()) as db, db.begin():
             print(url, record(db, url, result), flush=True)
@@ -114,7 +116,14 @@ if __name__ == "__main__":
     parser.add_argument("--daily", action="store_true")
     args = parser.parse_args()
     while True:
-        scan()
+        try:
+            scan()
+        except SQLAlchemyError:
+            if not args.daily:
+                raise
+            print("Database unavailable. Retrying in 15 minutes.", flush=True)
+            time.sleep(900)
+            continue
         if not args.daily:
             break
         time.sleep(86400)

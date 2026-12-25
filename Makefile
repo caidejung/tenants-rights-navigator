@@ -37,3 +37,15 @@ e2e:
 format:
 	$(PY)/ruff format navigator migrations tests
 	npm run format --prefix web
+
+.PHONY: serve sources monitor
+
+serve:
+	npm run build --prefix web
+	$(PY)/uvicorn navigator.site:create --factory --host 127.0.0.1 --port 8080 --no-access-log
+
+sources:
+	$(PY)/python -m navigator.monitor
+
+monitor:
+	$(PY)/python -m navigator.monitor --daily
