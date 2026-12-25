@@ -1,0 +1,31 @@
+import { test, expect } from "@playwright/test"
+
+test("J04 corrects the rental area without losing the deposit topic", async ({ page }) => {
+  await page.goto("/")
+  await page.getByLabel("Rental issue").selectOption("I17")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByLabel("County or equivalent").selectOption("34013")
+  await page.getByText("Apply location").click()
+  await page.getByText("Explore options").click()
+  await expect(page.getByRole("heading", { name: "Tenant navigator" })).toBeVisible()
+  await expect(page.locator(".context")).toContainText("Essex County")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("42")
+  await expect(page.getByLabel("County or equivalent")).toHaveValue("")
+  await page.getByText("Apply location").click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I17")
+  await expect(page.locator(".context")).toContainText("Pennsylvania")
+  await page.getByText("Check the resource directory").click()
+  await expect(page.getByRole("status")).toContainText("no verified listings")
+  expect(page.url()).toMatch(/\/#resources$/)
+})
+
+test("J05 browses and follows a topic without a location", async ({ page }) => {
+  await page.goto("/#issues")
+  await page.getByRole("searchbox").fill("deposit refund")
+  await page.getByText("I haven't received my deposit").click()
+  await page.getByText("Explore this issue").click()
+  await expect(page.locator(".context")).toContainText("No location selected")
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I17")
+})
