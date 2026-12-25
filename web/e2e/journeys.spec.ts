@@ -44,3 +44,41 @@ test("J01 distinguishes an outage from a coverage gap and keeps the search", asy
   await page.getByText("Clear search and issue").click()
   await expect(page.getByRole("link", { name: /Landlord complaints/ })).toBeVisible()
 })
+
+test("T01 and T02 allow independent entry and an unsure path", async ({ page }) => {
+  await page.goto("/")
+  for (const [link, heading] of [
+    ["Resources", "Resource directory"],
+    ["Issue library", "Issue library"],
+    ["Navigator", "Tenant navigator"],
+  ]) {
+    await page.getByRole("link", { name: link, exact: true }).click()
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText(heading)
+    if (link !== "Navigator") await page.getByRole("link", { name: "Home", exact: true }).click()
+  }
+  await page.locator("main").getByRole("link", { name: "issue library" }).click()
+  const catalog = await (await page.request.get("/api/issues")).json()
+  expect(catalog.length).toBeGreaterThan(0)
+  await expect(page.locator("details")).toHaveCount(catalog.length)
+  for (const topic of catalog) {
+    expect(topic.title.trim()).toBeTruthy()
+    expect(topic.example.trim()).toBeTruthy()
+  }
+})
+
+test("T03 and T11 retain a county and disclose missing guidance on a topic change", async ({
+  page,
+}) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("11")
+  await page.getByLabel("County or equivalent").selectOption("11001")
+  await page.getByText("Apply location").click()
+  await page.getByRole("link", { name: "Security deposits" }).click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I17")
+  await page.locator(".related button").first().click()
+  await expect(page.getByLabel("Rental issue")).not.toHaveValue("I17")
+  await expect(page.locator(".context")).toContainText("District of Columbia, DC")
+  await expect(page.getByText(/haven’t verified local legal guidance/)).toBeVisible()
+  await expect(page.getByRole("link", { name: /Find legal aid/ })).toBeVisible()
+})
