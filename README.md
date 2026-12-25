@@ -18,6 +18,10 @@ Use the [legal research method](docs/legal-research.md) to assess evidence and t
 
 The [editorial lifecycle](docs/editorial-lifecycle.md) defines approval, review, and withdrawal. The [privacy standards](docs/privacy.md) and [proposed architecture](docs/architecture.md) describe how those decisions should carry through to public and administrative tools. These policies establish procedures only. No data has been imported or verified.
 
+## Proposed database design
+
+Start with the [relational model](docs/database/model.md), [entity relationship diagrams](docs/database/relationships.md), and [data dictionary](docs/database/dictionary.md). The [architecture guide](docs/architecture.md) links the domain dictionaries and indexing strategy. These documents describe a proposed PostgreSQL design. No schema has been deployed.
+
 ## Product documentation
 
 - [Product requirements](docs/product-requirements.md) — what tenants need at launch and how the platform could expand

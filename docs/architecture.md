@@ -26,3 +26,27 @@ This document describes future responsibilities. No application, database, impor
 - Before publication, assign qualified reviewers and backups, validate capacity against the proposed review clock, and decide how to invalidate every dependent view during an outage. Agree on audit retention, minimum aggregation sizes, and processor controls before enabling those stores.
 
 See the [governance checks](traceability.md) for acceptance examples. A design choice remains open until its implementation and review evidence are recorded.
+
+## Relational design guide
+
+Read the [conceptual model](database/model.md) and [Mermaid views](database/relationships.md) first. The dictionary is split by ownership so changes to a domain can be reviewed with their dependent joins.
+
+| Design reference | Decisions recorded |
+| --- | --- |
+| [Shared dictionary](database/dictionary.md) | Key notation, revision identity, evidence, review history, and publication checks |
+| [Geography](database/geography.md) | Release manifests, place roles, codes, jurisdiction mandates, and successor relationships |
+| [Taxonomy and legal information](database/legal.md) | Issue labels, claim conditions, change history, citations, and publications |
+| [Directory](database/directory.md) | Program operators, service areas, criteria, contact methods, and pathways |
+| [Access paths](database/access-paths.md) | Candidate indexes, filtering order, search evaluation, and spatial alternatives |
+
+Sources, geographic releases, mandates, claims, publications, organizations, programs, contact routes, and pathways each use the shared revision key. Issue classification remains editorial reference data. It must not contain unsourced legal assertions. Staff decisions reference authenticated principals without introducing tenant identities.
+
+## Decisions before schema implementation
+
+- **Approval and withdrawal.** Choose between deferred database enforcement and a single controlled write service for multi-record publication gates. Keep row constraints in PostgreSQL. Test lock order, concurrent withdrawal, direct reads, and outage behavior before permitting cached results.
+- **Geographic changes.** Rebinding every affected mandate and service area to a new release is explicit but expensive. Evaluate independently reviewed equivalence mappings for unchanged boundaries. Leave partial territories unresolved until maintainers can verify a narrower area without an address.
+- **History and localization.** Decide whether browse metadata needs full revision history beyond preserved slugs and language review. Resolve staff retention limits and the treatment of translated provider descriptions without duplicating program identities.
+- **Matching.** Confirm the supported eligibility dimensions, units, and time periods with reviewers. Leave complex exceptions for provider confirmation. Benchmark search and spatial options only with approved evaluation data.
+- **Operations.** Choose a supported PostgreSQL version, evidence archive, staff identity provider, and recovery procedure before deployment. Confirm that a backup restore cannot undo a subsequent withdrawal.
+
+Update dictionary rows, dependent diagram edges, [traceability checks](traceability.md), and index references together when a relationship changes. Model changes alone cannot establish coverage or provider availability.

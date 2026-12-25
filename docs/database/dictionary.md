@@ -140,3 +140,13 @@ Start unverified and unpublished. Interpret the latest evidence action separatel
 Dispute, expiry, discontinuation, supersession, and withdrawal immediately block public use. A lapse at next_check blocks reads without waiting for an event. A renewed check before lapse may preserve existing approval for unchanged content. After a block, require fresh verification, approval, and explicit restoration or a new approved replacement. Prevent simultaneous public versions for the same item. Never revive an older version implicitly. Keep review history available to authorized staff.
 
 Follow the [editorial intervals](../editorial-lifecycle.md). Derive the review queue from assignments, reports, and verification decisions. On a dependency change, traverse reverse references and recheck each affected output. This model stores no tenant data.
+
+## Domain dictionaries
+
+The shared-key detail relations are source, geo_release, mandate, claim, publication, organization, program, contact_route, and pathway. Only these names are valid item kinds. The geographic release owns its manifest and dated representations. Catalog reference data and staff identities use independent keys.
+
+- [Geography and jurisdiction](geography.md) covers geographic releases and authority
+- [Issues and legal information](legal.md) covers classification, scope, legal changes, and publication
+- [Assistance and referrals](directory.md) covers operators, coverage, eligibility, access, and pathways
+- [Relationship diagrams](relationships.md) show the links across domains
+- [Indexing and query design](access-paths.md) identifies existing keys and candidate access paths

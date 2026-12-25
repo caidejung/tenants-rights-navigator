@@ -111,3 +111,25 @@ These are variations on existing checks. They do not increase the scenario count
 | [Privacy](privacy.md) | J16 (I31) and J09 (I49) | R38 (T38) and R39 (T39) | Inspect storage and referral traffic, then clear the session while a delayed response is pending |
 
 For each variation, compare the [proposed architecture](architecture.md) with the actual point of enforcement when it exists. Check scope and withdrawal on both search and direct access. Repeat geographic cases with a recognized area outside the pilot and no approved local records.
+
+## Relational design checks
+
+Use the [dictionary](database/dictionary.md) and [relationship diagrams](database/relationships.md) to trace the following cases. Each row refines existing checks. These are design expectations, with no database execution or verification evidence yet.
+
+| Journey and issue | Requirements | Planned checks | Relationship or invariant to inspect |
+| --- | --- | --- | --- |
+| J04, I17 | R03, R07 | T03B, T07B | Changing rental area preserves issue identity but discards prior area, scope, and referral matches |
+| J07, I21 and I26 | R22, R23 | T22A, T23B | Reviewed issue_term rows can link a phrase to both questions. A nearby excluded service_area never earns a result. |
+| J08, I22 and I43 | R06, R26 | T06A, T26A | Distinct claim_issue sets preserve their own evidence while program_issue prevents duplicate counts for a shared offering |
+| J13, I10 | R08, R12 | T08B, T12B | An overlap in area_relation cannot supply a confirmed county for a mandate |
+| J15, I44 | R10, R11 | T10B, T11A | A K02 claim cannot establish municipal scope for K04. Show the gap even when K04 is selectable. |
+| J02, I02 | R19, R21 | T19A, T21B | A criterion retains the provider citation. Missing comparison terms preserve contact access without a tenant answer row. |
+| J18, I38 | R15, R18 | T15A, T18A | A language and format must be confirmed on the same contact_route through route_feature |
+| J21, I48 | R25, R27 | T25A, T27B | A conflicting claim_change suppresses a timing conclusion and keeps independent help accessible |
+| J22, I54 | R26, R29 | T26A, T29B | A withdrawn court source invalidates dependent publication parts, including newly generated print views |
+| J23, I23 | R28, R30 | T28B, T30B | A report identifies the exact contact revision seen even after its replacement |
+| J24, I27 | R29, R40 | T29A, T40B | Publication requires the latest valid decisions. A reader cannot restore expired evidence through a direct link. |
+| J16, I31 | R38, R39 | T38A, T39B | Confirm that review history, diagnostics, and exports contain no tenant searches or navigation state |
+| J25, I47 | R42, R43 | T42A, T43B | Add a recognized county role without a mandate or program. Neither verified coverage measure may rise. |
+
+Before accepting a future implementation, exercise duplicate keys, mismatched revision kinds, invalid child versions, cross-release references, stale approvals, and concurrent withdrawals in isolated transactions. Verify that a rejected edit leaves the previous safe state intact. Check the [geographic rollout](coverage-strategy.md) independently of data volume. A nationwide reference must reconcile beyond the proposed research areas before T43A can pass.
