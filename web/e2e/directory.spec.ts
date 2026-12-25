@@ -162,3 +162,50 @@ test("T05, T13, and T20 allow independent lookup and urgent access without scree
   await page.keyboard.press("Escape")
   await expect(query).toHaveValue("missing-xyz")
 })
+
+test("a HUD starting point follows the state even when no program matches", async ({ page }) => {
+  await page.goto("/#resources")
+  const hud = page.getByRole("link", { name: /resources · HUD/ })
+  await expect(hud).toHaveAttribute("href", "https://www.hud.gov/states")
+  for (const [code, slug] of [
+    ["06", "california"],
+    ["11", "district-of-columbia"],
+  ]) {
+    await page.getByRole("button", { name: /Rental location/ }).click()
+    await page.getByLabel("State or district").selectOption(code)
+    await page.getByText("Apply location").click()
+    await expect(hud).toHaveAttribute("href", "https://www.hud.gov/states/" + slug)
+    await expect(page.getByRole("article")).toHaveCount(0)
+  }
+})
+
+test("R24 uses the place point for ties without admitting a closer out-of-area office", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (route) =>
+    route.fulfill({
+      json: [
+        { ...item, key: "unknown", title: "A" },
+        { ...item, key: "far", title: "B", office: { latitude: 39.5, longitude: -74 } },
+        { ...item, key: "near", title: "C", office: { latitude: 40.74, longitude: -74.17 } },
+        {
+          ...item,
+          key: "excluded",
+          title: "D",
+          office: { latitude: 40.74, longitude: -74.17 },
+          areas: ["36"],
+        },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByLabel("City or place").selectOption("3451000")
+  await page.getByText("Apply location").click()
+  const names = page.locator("article h3")
+  await expect(names).toHaveText(["A", "B", "C"])
+  await page.getByLabel(/Sort equally relevant/).check()
+  await expect(names).toHaveText(["C", "B", "A"])
+  await expect(page.getByText("Distance unavailable")).toBeVisible()
+})

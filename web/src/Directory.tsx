@@ -6,7 +6,7 @@ import { Search } from "lucide-react"
 import { usePublication } from "./data"
 import { type Choices, IssueChoice, MoreIssues, LocationChoice } from "./Choices"
 import { findResources, miles } from "./filter"
-import { NationalLinks, Status } from "./ui"
+import { External, NationalLinks, Status } from "./ui"
 
 export function Directory({ choices }: { choices: Choices }) {
   const records = usePublication("resources")
@@ -27,6 +27,10 @@ export function Directory({ choices }: { choices: Choices }) {
     language,
     access,
   })
+  const statePage = choices.sources.data?.find(
+    ({ reference }) =>
+      reference.area === choices.state && reference.url.startsWith("https://www.hud.gov/states/"),
+  )?.reference
   const areas = new Map(
     choices.places.data?.areas.map((a) => [
       a.code,
@@ -95,6 +99,19 @@ export function Directory({ choices }: { choices: Choices }) {
           <h2>{choices.location ?? "All service areas"}</h2>
           {available.length > 0 && !choices.location && (
             <p>You’re browsing all locations. Choose the rental area to check service coverage.</p>
+          )}
+          {!results.length && (
+            <div>
+              <External href={statePage?.url ?? "https://www.hud.gov/states"}>
+                {statePage
+                  ? statePage.title + " · HUD"
+                  : "Find your state’s housing resources · HUD"}
+              </External>
+              <p className="small">
+                This federal directory is a separate starting point. Ask the provider which areas it
+                serves and whether it has openings.
+              </p>
+            </div>
           )}
           {!records.data ? (
             <Status label="the directory" {...records} />
