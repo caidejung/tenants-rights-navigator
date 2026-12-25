@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare any sale announcement with new instructions about rent, repairs, or moving. Keep payment details private.",
+  "missing": "If you heard about a sale indirectly, identify what still needs independent confirmation.",
+  "questions": [
+    "How can I confirm who is authorized to collect rent?",
+    "How might a sale affect the current term of my lease?"
+  ],
+  "followUp": { "if": "Do you need to track a deposit transfer?", "issue": "I16" }
+}
