@@ -1,0 +1,9 @@
+{
+  "prepare": "Note where water appears and whether it follows rain or use of a fixture. Only describe what you can observe safely.",
+  "missing": "If the area has dried, recall any stains or earlier repair visits.",
+  "questions": [
+    "How can I ask for the source of the leak to be checked?",
+    "Who can help with damage to my belongings?"
+  ],
+  "followUp": { "if": "Does dampness remain after the leak?", "issue": "I22" }
+}
