@@ -1,3 +1,4 @@
+import { item } from "./fixture"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
@@ -36,4 +37,26 @@ test("J17 keyboard opens and dismisses location and urgent help", async ({ page 
   await expect(page.getByRole("link", { name: "call 211" })).toHaveAttribute("href", "tel:211")
   await page.keyboard.press("Escape")
   await expect(page.getByRole("button", { name: "Urgent help" })).toBeFocused()
+})
+
+test("populated referral, screening, and report forms reflow", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: [
+        { ...item, eligibility: "TEST", access: ["TEST ACCESS"], languages: ["TEST LANGUAGE"] },
+      ],
+    }),
+  )
+  await page.setViewportSize({ width: 320, height: 800 })
+  await page.goto("/#resources")
+  await page.getByText(/Compare the criteria/).click()
+  await page.getByText("Report a problem").click()
+  const scan = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze()
+  expect(scan.violations.map((v) => [v.id, v.nodes[0].target])).toEqual([])
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.addStyleTag({ content: ":root{font-size:225%!important}" })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
