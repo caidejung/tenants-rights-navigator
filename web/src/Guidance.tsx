@@ -1,3 +1,4 @@
+import { Report } from "./Report"
 import type { Choices } from "./Choices"
 import { applicable } from "./coverage"
 import { Evidence } from "./Evidence"
@@ -30,7 +31,7 @@ export function Guidance({
               : "County or equivalent"
         const area = places.data?.areas.find((a) => a.code === r.area)
         return (
-          <article className="explanation" key={r.key}>
+          <article className="explanation" key={r.key + "/" + r.version}>
             <h3>
               {label} · {area?.name ?? "United States"}
             </h3>
@@ -49,6 +50,7 @@ export function Guidance({
               rules.
             </p>
             <Evidence record={r} />
+            <Report record={r} kind="guidance" />
           </article>
         )
       })}

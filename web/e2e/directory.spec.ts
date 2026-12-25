@@ -71,9 +71,23 @@ test("R21 keeps contact available for every answer and clears on collapse", asyn
     ["unsure", "unclear"],
   ]) {
     await answer.selectOption(key)
-    await expect(page.locator(".screening")).toContainText(text)
+    await expect(page.locator(".screening").filter({ has: toggle })).toContainText(text)
     await expect(page.getByText("Contact the program online")).toBeVisible()
   }
   await toggle.click()
   await expect(answer).toHaveValue("")
+})
+test("J23 submits only a closed reason and public identity", async ({ page }) => {
+  await page.route("**/api/resources", (r) => r.fulfill({ json: [item] }))
+  let sent
+  await page.route("**/api/reports", (r) => {
+    sent = r.request().postDataJSON()
+    return r.fulfill({ status: 204 })
+  })
+  await page.goto("/#resources")
+  await page.getByText("Report a problem").click()
+  await page.getByLabel("What seems wrong?").selectOption("contact")
+  await page.getByText("Send report").click()
+  await expect(page.getByText("Report received.")).toBeVisible()
+  expect(sent).toEqual({ kind: "program", key: "test", version: 1, reason: "contact" })
 })

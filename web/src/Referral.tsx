@@ -1,3 +1,4 @@
+import { Report } from "./Report"
 import { Eligibility } from "./Eligibility"
 import { Evidence } from "./Evidence"
 import { External } from "./ui"
@@ -49,6 +50,7 @@ export function Referral({
       <p>Ask about current availability. A listing doesn’t guarantee help.</p>
       <External href={r.website}>Organization website</External>
       <Evidence record={r} />
+      <Report record={r} kind="program" />
     </article>
   )
 }
