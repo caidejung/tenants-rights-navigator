@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { Library } from "./Library"
+import { useEffect, useState } from "react"
 import { LifeBuoy } from "lucide-react"
 import { NationalLinks, Urgent } from "./ui"
 
@@ -21,16 +22,49 @@ function Brand() {
     </a>
   )
 }
+const pages = { home: "Home", issues: "Issue library" }
+type Page = keyof typeof pages
+function current(): Page {
+  const hash = location.hash.slice(1)
+  return Object.hasOwn(pages, hash) ? (hash as Page) : "home"
+}
 export function App() {
+  const [page, setPage] = useState(current)
+  useEffect(() => {
+    function navigate() {
+      setPage(current())
+      document.getElementById("main")?.focus()
+      window.scrollTo(0, 0)
+    }
+    window.addEventListener("hashchange", navigate)
+    return () => window.removeEventListener("hashchange", navigate)
+  }, [])
+  useEffect(() => {
+    document.title = pages[page] + " | Tenant Rights Navigator"
+  }, [page])
   const [urgent, setUrgent] = useState(false)
   return (
     <>
-      <a className="skip" href="#main">
+      <a
+        className="skip"
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          document.getElementById("main")?.focus()
+        }}
+      >
         Skip to content
       </a>
       <header>
         <div className="wrap bar">
           <Brand />
+          <nav aria-label="Main">
+            {Object.entries(pages).map(([key, label]) => (
+              <a key={key} href={"#" + key} aria-current={page === key ? "page" : undefined}>
+                {label}
+              </a>
+            ))}
+          </nav>
           <button className="urgent" onClick={() => setUrgent(true)}>
             <LifeBuoy />
             Urgent help
@@ -38,10 +72,14 @@ export function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        <div className="wrap page">
-          <h1>Find help with your rental</h1>
-          <NationalLinks />
-        </div>
+        {page === "issues" ? (
+          <Library />
+        ) : (
+          <div className="wrap page">
+            <h1>Find help with your rental</h1>
+            <NationalLinks />
+          </div>
+        )}
       </main>
       <footer>
         <div className="wrap row">
