@@ -27,3 +27,18 @@ def db(connection):
     with Session(connection, join_transaction_mode="create_savepoint") as session:
         yield session
         session.rollback()
+
+
+@pytest.fixture
+def client(db):
+    from fastapi.testclient import TestClient
+
+    from navigator.api import app
+    from navigator.db import session
+
+    app.dependency_overrides[session] = lambda: db
+    try:
+        with TestClient(app) as http:
+            yield http
+    finally:
+        app.dependency_overrides.clear()
