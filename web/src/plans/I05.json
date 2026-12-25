@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the payment date and method with the month credited on your statement. Keep account numbers private.",
+  "missing": "For cash without a receipt, note where you paid and who was present.",
+  "questions": [
+    "How can I ask for a payment history or correction?",
+    "What other records might help show when I paid?"
+  ],
+  "followUp": { "if": "Are you also being asked to pay a past balance?", "issue": "I03" }
+}
