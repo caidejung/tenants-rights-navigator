@@ -1,0 +1,9 @@
+{
+  "prepare": "Identify the charge, rule, or service that changed and how it affected you. Leave other tenants’ names out.",
+  "missing": "If you don’t know how others were treated, describe your own experience and any explanation you received.",
+  "questions": [
+    "How can I ask for a review of the way this policy was applied?",
+    "What details would help an adviser assess possible discrimination?"
+  ],
+  "followUp": { "if": "Is a new charge part of the problem?", "issue": "I04" }
+}
