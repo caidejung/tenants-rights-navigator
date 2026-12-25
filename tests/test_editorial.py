@@ -6,7 +6,7 @@ from test_content import guide
 from navigator.catalog import CATALOG, load
 from navigator.census import Location
 from navigator.content import Guidance
-from navigator.editorial import draft
+from navigator.editorial import decide, draft
 from navigator.locations import install
 from navigator.models import Permission
 
@@ -45,3 +45,40 @@ def test_correction(db, desk):
 def test_unknown_scope(db, desk, change):
     with pytest.raises(ValueError):
         draft(db, "test", 0, Guidance.model_validate(guide | change), "test")
+
+
+def publish(db, desk, kind="guidance"):
+    for role, action in [
+        ("legal" if kind == "guidance" else "provider", "verify"),
+        ("editor", "approve"),
+        ("publisher", "publish"),
+    ]:
+        desk(role)
+        due = datetime.now(UTC) + timedelta(hours=1) if action == "verify" else None
+        decide(db, kind, "test", 1, action, "test", due)
+
+
+def test_gates(db, desk):
+    draft(db, "test", 0, Guidance.model_validate(guide), "test")
+    desk("publisher")
+    with pytest.raises(ValueError, match="verification"):
+        decide(db, "guidance", "test", 1, "publish", "test")
+    publish(db, desk)
+    desk("reader")
+    with pytest.raises(PermissionError):
+        decide(db, "guidance", "test", 1, "withdraw", "test")
+    desk("duty")
+    decide(db, "guidance", "test", 1, "dispute", "test")
+    with pytest.raises(ValueError, match="closed"):
+        decide(db, "guidance", "test", 1, "withdraw", "test")
+
+
+def test_author_recusal(db, desk):
+    draft(db, "test", 0, Guidance.model_validate(guide), "test")
+    db.add(
+        Permission(
+            login="author", role="legal", scope="US", expires=datetime.now(UTC) + timedelta(days=1)
+        )
+    )
+    with pytest.raises(PermissionError, match="Independent"):
+        decide(db, "guidance", "test", 1, "verify", "test", datetime.now(UTC) + timedelta(hours=1))
