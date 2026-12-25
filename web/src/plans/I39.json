@@ -1,0 +1,9 @@
+{
+  "prepare": "Name the rule that gets in the way and the practical change you want. No medical details are needed here.",
+  "missing": "If you’re unsure what to request, describe the task you’re unable to complete.",
+  "questions": [
+    "How can I explain the connection between the barrier and the change?",
+    "What information might be requested, and how can I protect my privacy?"
+  ],
+  "followUp": { "if": "Would a physical change to the home also help?", "issue": "I40" }
+}
