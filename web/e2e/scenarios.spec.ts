@@ -164,3 +164,26 @@ test("J12 Print early termination questions with external links and an advice di
   await expect(page.locator("footer")).toContainText("General information only")
   await expect(page.getByRole("link", { name: /Find legal aid/ })).toBeVisible()
 })
+
+test("J13 Restrict renewal referrals to statewide reach when the county is uncertain", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: ["34", "34013", "34017"].map((code) => ({
+        ...item,
+        key: code,
+        title: code,
+        areas: [code],
+        issues: ["I10"],
+      })),
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByLabel("Rental issue").selectOption("I10")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByText("Apply location").click()
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(page.locator("article h3")).toHaveText("34")
+})
