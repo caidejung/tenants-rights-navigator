@@ -10,12 +10,12 @@ export function Directory({ choices }: { choices: Choices }) {
   const records = usePublication("resources")
   const [query, setQuery] = useState("")
   const [service, setService] = useState("")
-  const results = findResources(
-    (records.data ?? []).filter(
-      (r) => r.edition === choices.places.data?.edition && Date.parse(r.expires_at) > Date.now(),
-    ),
-    { ...choices, query, service },
+  const [language, setLanguage] = useState("")
+  const [access, setAccess] = useState("")
+  const available = (records.data ?? []).filter(
+    (r) => r.edition === choices.places.data?.edition && Date.parse(r.expires_at) > Date.now(),
   )
+  const results = findResources(available, { ...choices, query, service, language, access })
   const areas = new Map(
     choices.places.data?.areas.map((a) => [
       a.code,
@@ -44,17 +44,28 @@ export function Directory({ choices }: { choices: Choices }) {
             />
           </div>
         </label>
-        {records.data?.length ? (
-          <label>
-            Service
-            <select value={service} onChange={(e) => setService(e.target.value)}>
-              <option value="">All services</option>
-              {Array.from(new Set(records.data.map((r) => r.service))).map((type) => (
-                <option key={type}>{type}</option>
-              ))}
-            </select>
-          </label>
-        ) : null}
+        {available.length > 0 && (
+          <>
+            <Facet
+              label="Service"
+              items={available.map((r) => r.service)}
+              value={service}
+              change={setService}
+            />
+            <Facet
+              label="Language"
+              items={available.flatMap((r) => r.languages)}
+              value={language}
+              change={setLanguage}
+            />
+            <Facet
+              label="Access option"
+              items={available.flatMap((r) => r.access)}
+              value={access}
+              change={setAccess}
+            />
+          </>
+        )}
       </div>
       <MoreIssues choices={choices} />
       <div className="columns">
@@ -71,11 +82,19 @@ export function Directory({ choices }: { choices: Choices }) {
                     ? results.length + " listings found"
                     : "No verified listings match these filters. Try removing a filter."}
               </p>
+              {(access || language) && (
+                <p>
+                  Only confirmed options are shown. Other providers may offer support. Clear the
+                  filters to ask them directly.
+                </p>
+              )}
               <button
                 className="text-link"
                 onClick={() => {
                   setQuery("")
                   setService("")
+                  setAccess("")
+                  setLanguage("")
                   choices.clearIssues()
                 }}
               >
@@ -90,5 +109,32 @@ export function Directory({ choices }: { choices: Choices }) {
         <NationalLinks query={query} />
       </div>
     </div>
+  )
+}
+
+function Facet({
+  label,
+  items,
+  value,
+  change,
+}: {
+  label: string
+  items: string[]
+  value: string
+  change: (value: string) => void
+}) {
+  const options = Array.from(new Set(items)).sort()
+  if (!options.length && !value) return null
+  return (
+    <label>
+      {label}
+      <select autoComplete="off" value={value} onChange={(e) => change(e.target.value)}>
+        <option value="">Any</option>
+        {value && !options.includes(value) && <option value={value}>No longer listed</option>}
+        {options.map((item) => (
+          <option key={item}>{item}</option>
+        ))}
+      </select>
+    </label>
   )
 }

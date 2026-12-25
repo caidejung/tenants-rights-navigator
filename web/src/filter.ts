@@ -28,6 +28,8 @@ export function findResources(
     state: string
     county: string
     service: string
+    language?: string
+    access?: string
   },
 ) {
   const { query, issue, state, county, service } = filters
@@ -35,6 +37,8 @@ export function findResources(
     (r) =>
       (!issue || (filters.selected ?? [issue]).some((code) => r.issues.includes(code))) &&
       (!service || service === r.service) &&
+      (!filters.language || r.languages.includes(filters.language)) &&
+      (!filters.access || r.access.includes(filters.access)) &&
       (!state || r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
       matches(query, [r.title, r.organization, r.service, r.description]),
   )

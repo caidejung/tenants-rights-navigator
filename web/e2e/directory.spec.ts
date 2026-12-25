@@ -38,3 +38,21 @@ test("T15 shows contact routes, unknowns, and evidence", async ({ page }) => {
   )
   await expect(record.getByRole("link", { name: /TEST PIN/ })).toHaveAttribute("rel", "noreferrer")
 })
+test("R18 combines confirmed language and access options", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: [
+        item,
+        { ...item, key: "other", languages: ["LANGUAGE"], access: ["ACCESS"], service: "OTHER" },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByLabel("Language").selectOption("LANGUAGE")
+  await page.getByLabel("Access option").selectOption("ACCESS")
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await page.getByRole("combobox", { name: "Service" }).selectOption("TEST SERVICE")
+  await expect(page.getByRole("article")).toHaveCount(0)
+  await page.getByText("Clear search and issue").click()
+  await expect(page.getByRole("article")).toHaveCount(2)
+})
