@@ -15,3 +15,14 @@ for (const [file, plan] of Object.entries(plans)) {
     for (const sentence of [plan.prepare, plan.missing]) expect(sentence).toMatch(/^.{20,200}\.$/)
   })
 }
+
+it("covers every active issue with distinct preparation material", () => {
+  expect(Object.keys(plans).length).toBe(codes.size)
+  const copy = Object.values(plans)
+  for (const field of ["prepare", "missing"] as const) {
+    expect(new Set(copy.map((plan) => plan[field])).size).toBe(codes.size)
+  }
+  expect(new Set(copy.flatMap((p) => p.questions)).size).toBe(
+    copy.reduce((sum, p) => sum + p.questions.length, 0),
+  )
+})
