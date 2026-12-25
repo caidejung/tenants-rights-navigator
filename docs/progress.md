@@ -1,6 +1,33 @@
 # Development progress
 
-## Local prototype · 2026-12-24
+## Review and matching milestone · 2026-12-24
+
+Estimated engineering delivery is **about 49%** under the original weighting. The score reflects tested local workflows. There is no public launch, independently reviewed guidance, or verified provider coverage. See the [requirements](product-requirements.md) for 20 local, 21 partial, and 2 proposed behaviors and the [evidence map](traceability.md) for the boundaries of these assessments.
+
+| Workstream | Weight | Credit within area | Weighted points | Evidence and limits |
+| --- | --- | --- | --- | --- |
+| Platform and operations | 15% | 37.5% | 5.625 | Reversible migrations, rollback isolation, concurrent record locks, and a review queue. Production recovery and monitoring remain open. |
+| Navigation and catalog | 15% | 75% | 11.25 | Distinct preparation guides for 56 topics, multiple selections, urgent exits, printable questions, and coverage gaps. No user study or real sourced pilot. |
+| Location | 15% | 50% | 7.5 | County name disambiguation and edition checks build on the dated national load. Municipal and boundary transitions remain open. |
+| Directory and matching | 20% | 50% | 10 | Versioned referrals, contact options, access filters, self-comparison, ordering, and shared links tested with controlled inputs. No verified corpus or relevance benchmark. |
+| Legal information and review | 20% | 37.5% | 7.5 | Source checks, independent decisions, scope matching, and withdrawal work locally. No legal research credit. Qualifications, historical rules, conflicting authority, and source monitoring remain open. |
+| Access, privacy, and administration | 15% | 50% | 7.5 | Keyboard, reflow, anonymous correction, and staff control checks. Manual accessibility, authenticated deployment, and infrastructure privacy audits remain open. |
+
+### Validation
+
+- Application and test revision 9b23bf4 passed 64 pytest checks, 68 Vitest checks, and 48 Chromium checks. Ruff, mypy, Alembic drift detection, ESLint, Prettier, TypeScript, and the production build passed. The Starlette test client deprecation warning remains.
+- The [browser scenarios](../web/e2e) exercise portions of all 25 journeys. Provider and legal examples use intercepted responses or temporary database transactions. No positive production referral was attempted. Print tests use media emulation. Automated accessibility checks do not establish WCAG conformance.
+- The local database contained 3,195 geographic identities from the 2024 snapshot, 56 issues, and 11 groups. There were 0 programs, editorial versions, decisions, staff grants, or correction reports. No staff account was provisioned. The directory and guidance feeds remain empty.
+- Verification and withdrawal checks use the development trust boundary described in the [review desk](review-desk.md). Active clients can temporarily retain withdrawn material between refreshes. Built-in browser printing bypasses the app’s freshness check.
+
+### Next priorities
+
+1. Separate production database privileges and authenticated editorial identities. Rehearse report escalation, recovery after withdrawal, and source change review. Add abuse controls before accepting public reports.
+2. Confirm qualified reviewer capacity for the proposed Newark pilot. Research a small set of topics and providers independently. Test the complete release flow before any publication.
+3. Resolve municipal and partial service territories, geographic changes, and shared evidence dependencies. Test assistive technology, language access, and actual print layouts.
+4. Evaluate ranking on reviewed examples, profile full-list queries, and measure [product indicators](quality.md) with documented inputs. Distance ordering and production hosting remain open.
+
+## Historical baseline · 2026-12-24
 
 Estimated overall delivery is **about 25%**. This is a planning judgment for the full product. It is independent of commit count and does not indicate readiness for public use.
 
@@ -23,7 +50,7 @@ Estimated overall delivery is **about 25%**. This is a planning judgment for the
 - **Accessibility** — No findings from the selected axe rules on the initial views at 320 CSS pixels. No horizontal page overflow in the tested enlarged-text views. Keyboard checks cover skip navigation and dialog focus. These checks do not establish WCAG conformance, assistive technology compatibility, or usability.
 - **Safety** — No tenant accounts, uploads, legal advice, or individualized eligibility determinations. The national links are separate from the empty local directory. No positive public listing or signed review lifecycle has been tested.
 
-### Recommended next assignment
+### Priorities at the baseline
 
 1. Build the private review workflow around staff permissions, immutable submissions, citation provenance, approval, expiry, and withdrawal. Test concurrent corrections and stale direct links before permitting publication.
 2. Confirm reviewer capacity and the [pilot scope](coverage-strategy.md). Research provider reach and legal questions independently. Publish only after the relevant review gates pass.
@@ -54,7 +81,7 @@ Score each area from 0 to 1. Allow roughly a quarter for a tested foundation, ha
 
 See the [roadmap](roadmap.md) for the longer-term research and expansion sequence.
 
-## Next milestone plan
+## Planning record for the review and matching milestone
 
 Start from f8eef41 and keep the existing weights. Prioritize the following work in dependency order.
 
