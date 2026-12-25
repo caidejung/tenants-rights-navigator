@@ -150,3 +150,26 @@ class Edition(Base):
         CheckConstraint("kind IN ('program','guidance') AND version > 0"),
         CheckConstraint("jsonb_typeof(payload) = 'object'"),
     )
+
+
+class Decision(Base):
+    __tablename__ = "decision"
+    kind: Mapped[str] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(primary_key=True)
+    version: Mapped[int] = mapped_column(primary_key=True)
+    action: Mapped[str] = mapped_column(primary_key=True)
+    actor: Mapped[str]
+    reason: Mapped[str]
+    at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )
+    due: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["kind", "key", "version"],
+            ["editorial_edition.kind", "editorial_edition.key", "editorial_edition.version"],
+        ),
+        CheckConstraint("action IN ('verify','approve','publish','withdraw','dispute')"),
+        CheckConstraint("(action = 'verify') = (due IS NOT NULL) AND (due IS NULL OR due > at)"),
+        Index("decision_due", "due", postgresql_where=text("due IS NOT NULL")),
+    )
