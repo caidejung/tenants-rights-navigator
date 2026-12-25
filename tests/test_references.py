@@ -46,3 +46,10 @@ def test_source_feed(client, db):
     assert result.json()[0]["currency"] == "test cutoff"
     assert result.json()[-1]["outcome"] == "manual"
     assert client.get("/api/guidance").json() == []
+
+
+def test_handbook_pages_share_a_monitor():
+    from navigator.monitor import URLS
+
+    assert len([url for url in URLS if url.endswith("/t_i_r.pdf")]) == 1
+    assert any("I01" in ref.issues and ref.url.endswith("t_i_r.pdf#page=23") for ref in INDEX)
