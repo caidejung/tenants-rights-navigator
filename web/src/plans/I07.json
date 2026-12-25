@@ -1,0 +1,9 @@
+{
+  "prepare": "Look for the service name, the account holder, and any shutoff date on the notice. Keep the account number private.",
+  "missing": "If you only heard about a shutoff, ask how to confirm its status promptly.",
+  "questions": [
+    "Which local offices handle urgent utility assistance?",
+    "What can I do if the account is in someone else’s name?"
+  ],
+  "followUp": { "if": "Do you think the landlord interrupted service?", "issue": "I33" }
+}
