@@ -2,7 +2,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from navigator.content import Citation, Guidance
+from navigator.content import Citation, Guidance, Offering
 
 now = datetime.now(UTC)
 source = dict(
@@ -73,3 +73,49 @@ def test_multiple_authorities():
     Guidance.model_validate(
         guide | dict(claim="binding", sources=[source, source | dict(authority="primary")])
     )
+
+
+entry = dict(
+    key="test",
+    operator="test",
+    name="TEST",
+    title="TEST",
+    service="TEST",
+    description="TEST",
+    edition="2024",
+    areas=["11"],
+    issues=["I17"],
+    website=source["url"],
+    intake_url=source["url"],
+    evidence_url=source["url"],
+)
+offering = dict(
+    kind="program",
+    entry=entry,
+    sources=[source | dict(authority="provider")],
+    risk="ordinary",
+    instructions="TEST",
+    cost="TEST",
+    exclusions="TEST",
+    accepting_inquiries=True,
+)
+
+
+@pytest.mark.parametrize(
+    "change",
+    [
+        dict(sources=[source]),
+        dict(accepting_inquiries=False),
+        dict(phone="call"),
+        dict(languages=[" "]),
+    ],
+)
+def test_incomplete_offering(change):
+    with pytest.raises(ValueError):
+        Offering.model_validate(offering | change)
+
+
+def test_unknown_access():
+    row = Offering.model_validate(offering)
+    assert not row.languages and not row.access
+    assert row.entry.eligibility is None

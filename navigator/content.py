@@ -72,3 +72,27 @@ class Guidance(StrictText):
         if self.claim == "procedure" and not authorities.intersection({"court", "primary"}):
             raise ValueError("Missing court authority")
         return self
+
+
+class Offering(StrictText):
+    kind: Literal["program"]
+    entry: Submission
+    sources: list[Citation] = Field(min_length=1, max_length=20)
+    risk: Literal["ordinary", "changing", "emergency"]
+    instructions: str
+    cost: str
+    exclusions: str
+    accepting_inquiries: Literal[True]
+    phone: str | None = Field(default=None, pattern=r"^\+1[0-9]{10}$")
+    visit: str | None = None
+    languages: list[str] = Field(default_factory=list, max_length=100)
+    access: list[str] = Field(default_factory=list, max_length=30)
+
+    @model_validator(mode="after")
+    def provider(self) -> Self:
+        if not any(
+            s.url == self.entry.evidence_url and s.authority in {"provider", "agency", "court"}
+            for s in self.sources
+        ):
+            raise ValueError("Missing direct evidence for the offering")
+        return self
