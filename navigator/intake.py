@@ -56,6 +56,7 @@ class Submission(BaseModel):
 
 
 def submit(db: Session, entry: Submission) -> None:
+    require(db, "author", entry.areas)
     edition = db.scalar(select(Release.edition).where(Release.active))
     if entry.edition != edition or not entry.areas <= set(
         db.scalars(select(Area.code).where(Area.edition == edition))
@@ -111,6 +112,7 @@ if __name__ == "__main__":
             elif args.withdraw:
                 withdraw(db, args.withdraw)
             else:
+                require(db, "reader", {"*"})
                 for program in db.scalars(select(Program).order_by(Program.key)):
                     print(program.key, program.title, program.withdrawn_at or "on file")
     except (ValidationError, ValueError, IntegrityError, OSError) as exc:

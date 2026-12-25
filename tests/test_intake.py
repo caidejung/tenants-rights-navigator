@@ -44,14 +44,24 @@ def test_unreviewed_input_is_never_a_result(client, db):
         areas={"11"},
         issues={"I17"},
     )
-    submit(db, draft)
-    assert db.get(Program, "test").withdrawn_at is None
-    assert client.get("/api/resources").json() == []
     from datetime import UTC, datetime, timedelta
 
     from navigator.models import Permission
     from navigator.staff import login
 
+    with pytest.raises(PermissionError):
+        submit(db, draft)
+    db.add(
+        Permission(
+            login=login(db),
+            role="author",
+            scope="11",
+            expires=datetime.now(UTC) + timedelta(hours=1),
+        )
+    )
+    submit(db, draft)
+    assert db.get(Program, "test").withdrawn_at is None
+    assert client.get("/api/resources").json() == []
     with pytest.raises(PermissionError):
         withdraw(db, "test")
     db.add(
