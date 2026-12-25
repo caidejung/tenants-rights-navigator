@@ -19,7 +19,41 @@ export interface Locations {
   source: string
   areas: Place[]
 }
-export interface Resource {
+export interface Source {
+  issuer: string
+  title: string
+  pinpoint: string
+  url: string
+  authority: string
+  retrieved: string
+}
+export interface Publication {
+  key: string
+  version: number
+  edition: string
+  expires_at: string
+  checked_at: string
+  sources: Source[]
+}
+export interface Explanation extends Publication {
+  issue: string
+  area: string
+  statement: string
+  conditions: string
+  exceptions: string
+  next_step: string
+  effective: string
+  sunset: string | null
+  claim: string
+}
+export interface Resource extends Publication {
+  instructions: string
+  phone: string | null
+  visit: string | null
+  languages: string[]
+  access: string[]
+  cost: string
+  exclusions: string
   title: string
   organization: string
   service: string
@@ -28,11 +62,11 @@ export interface Resource {
   website: string
   intake: string
   source: string
-  checked_at: string
   issues: string[]
   areas: string[]
 }
 interface Endpoints {
+  guidance: Explanation[]
   issues: Topic[]
   locations: Locations
   resources: Resource[]
