@@ -1,0 +1,9 @@
+{
+  "prepare": "Describe visible spots or odors and where they recur. Note any earlier water problems.",
+  "missing": "If nothing is visible, explain when you notice the odor and whether it returns after repairs.",
+  "questions": [
+    "How can I request an assessment of the cause?",
+    "What options are available if the dampness keeps coming back?"
+  ],
+  "followUp": { "if": "Did your treatment change after you reported it?", "issue": "I43" }
+}
