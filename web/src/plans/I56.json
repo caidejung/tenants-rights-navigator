@@ -1,0 +1,9 @@
+{
+  "prepare": "Locate the written decision and mark every date it mentions. Seek help promptly to understand what happens next.",
+  "missing": "If you only heard the outcome, ask the court how to obtain the written record.",
+  "questions": [
+    "Which parts of this decision call for immediate action?",
+    "What review options and time limits should I discuss with a lawyer?"
+  ],
+  "followUp": { "if": "Do you need somewhere else to stay?", "issue": "I50" }
+}
