@@ -142,3 +142,9 @@ Every topic should support plain labels and examples (R02), keyboard and screen 
 | I54 | hearing-preparation | I have a housing hearing | Finding attendance details and preparation materials | first time in court | court appearance, hearing logistics | I52, I55 | R36 | J22 | First |
 | I55 | court-access | I need help taking part in court | Locating interpretation or accessibility contacts for a proceeding | need an interpreter for court | court language access, hearing accommodations | I54, I42 | R10 | ~J22 | Next |
 | I56 | court-decision | I received a court decision | Understanding a written outcome and finding help reviewing it | what does this judgment mean | court order, judgment review | I54, I50 | R27 | ~J21 | Next |
+
+## Maintaining preparation guides
+
+Each current ID has a [preparation file](../web/src/plans) named after the issue. Pair a practical preparation step with a fallback for missing records or uncertainty. Provide distinct questions for an adviser and a conditional follow-up to an existing issue. A follow-up adds a topic without replacing earlier selections. Related links in the catalog offer alternative starting points.
+
+Keep prompts useful without disclosing personal information, making legal claims, predicting an outcome, or implying that paperwork is necessary to seek help. Use the [review desk](review-desk.md) for substantive guidance. Run the [catalog coverage checks](../web/src/Preparation.test.ts) when editing topics or links.

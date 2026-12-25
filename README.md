@@ -4,11 +4,17 @@ Tenant Rights Navigator is a public-interest software project for residential te
 
 ## Project status
 
-This local prototype connects React and TypeScript to FastAPI and PostgreSQL. Browse rental issues, choose an optional state and county, and explore contacts without an account. The directory has no verified listings, and the navigator has no jurisdiction-specific legal guidance. An open-source license remains undecided.
+This local prototype connects React and TypeScript to FastAPI and PostgreSQL. Search for a county, choose overlapping rental issues, and print questions to take to an adviser. No account is required. The directory has no verified listings, and the navigator has no jurisdiction-specific legal guidance. An open-source license remains undecided.
 
 ## Run locally
 
 Follow the [setup and testing guide](docs/development.md) to configure the database. Use `make setup`, start PostgreSQL, and run `make load`. In separate terminals, run `make api` and `make web`. See [development progress](docs/progress.md) for test evidence and remaining work.
+
+## Try a tenant journey
+
+Open the navigator and choose “I see mold or smell dampness.” Use the follow-up prompt to add a concern about treatment after a complaint. The page keeps the questions separate. Open the directory to check both topics together. Clearing choices removes the selections from the current session.
+
+The [preparation guides](web/src/plans) are editorial prompts. They do not establish legal protections. A recognized location can have no reviewed guidance or listings. The national starting points remain available when there is no local coverage. Browser tests use temporary responses to exercise populated referrals, eligibility comparisons, and reports.
 
 ## Nationwide objective
 
@@ -20,7 +26,7 @@ See the [product vision](docs/product-vision.md), [scope](docs/scope.md), [roadm
 
 Use the [legal research method](docs/legal-research.md) to assess evidence and the [legal information standards](docs/legal-information.md) to decide what a tenant can see. The [resource verification framework](docs/resource-verification.md) explains how to confirm services and avoid duplicate listings. The [geographic data plan](docs/geographic-data.md) governs national recognition.
 
-The [editorial lifecycle](docs/editorial-lifecycle.md) defines approval, review, and withdrawal. The [privacy standards](docs/privacy.md) and [proposed architecture](docs/architecture.md) describe how those decisions should carry through to public and administrative tools. Geographic data and issue descriptions are available locally. Editorial approval and content verification remain future work.
+The [editorial lifecycle](docs/editorial-lifecycle.md) defines approval, review, and withdrawal. The [privacy standards](docs/privacy.md) and [proposed architecture](docs/architecture.md) describe how those decisions should carry through to public and administrative tools. Geographic data and issue descriptions are available locally. The [review desk](docs/review-desk.md) supports private drafting, independent verification, approval, withdrawal, and report triage in development. Real content still needs independent review.
 
 ## Proposed database design
 
