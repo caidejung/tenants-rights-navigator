@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the dates of visits with messages about access. Mark which visits you agreed to.",
+  "missing": "If you weren’t home, distinguish what you observed afterward from what others told you.",
+  "questions": [
+    "How do local rules treat the reason for this visit?",
+    "How can I ask for a clearer arrangement for future access?"
+  ],
+  "followUp": { "if": "Is monitoring also a concern?", "issue": "I32" }
+}
