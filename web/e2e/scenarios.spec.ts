@@ -287,3 +287,14 @@ test("J20 Keep a written intake route available without a phone number", async (
   await expect(page.getByText("Contact the program online")).toHaveAttribute("href", item.intake)
   await expect(page.locator('article a[href^="tel:"]')).toHaveCount(0)
 })
+
+test("J21 Avoid calculated deadlines when a removal notice lacks verified guidance", async ({
+  page,
+}) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I48")
+  await expect(page.getByText(/Which dates need immediate/)).toBeVisible()
+  await expect(page.locator(".topic-plan")).not.toContainText(/\d+ days/)
+  await page.getByRole("button", { name: "Urgent help" }).click()
+  await expect(page.getByText(/can’t determine your deadline/)).toBeVisible()
+})
