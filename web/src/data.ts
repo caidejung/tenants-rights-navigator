@@ -97,7 +97,7 @@ interface Endpoints {
     documents:
       | {
           title: string
-          type: string
+          type: "Rule" | "Proposed Rule" | "Notice"
           publication_date: string
           document_number: string
           pdf_url: string

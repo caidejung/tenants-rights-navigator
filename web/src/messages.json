@@ -465,5 +465,113 @@
     "No se pudieron comprobar los cambios. Inténtalo cuando tengas conexión.",
     "Vérification impossible. Réessayez une fois en ligne.",
     "无法检查更新。请联网后再试。"
-  ]
+  ],
+  "Federal statute": ["Ley federal", "Loi fédérale", "联邦法律"],
+  "City office": ["Oficina municipal", "Service municipal", "市政府部门"],
+  "State court": ["Tribunal estatal", "Tribunal de l’État", "州法院"],
+  "Government information": ["Información gubernamental", "Information officielle", "政府信息"],
+  "Public laws cited for this section": [
+    "Leyes citadas en esta sección",
+    "Lois citées pour cette section",
+    "本节引用的法律"
+  ],
+  "Numbers found in the publisher’s source credit for the full section. Check the original for dates and amendments.": [
+    "La lista corresponde a la sección completa. Consulta el original para ver fechas y cambios.",
+    "Ces numéros concernent toute la section. Consultez l’original pour les dates et modifications.",
+    "编号来自整节的出处说明。请查看原文确认日期和修订。"
+  ],
+  "Read the full source credit": [
+    "Ver todas las referencias",
+    "Voir toutes les références",
+    "查看完整出处"
+  ],
+  "Check directly with the publisher.": [
+    "Confirma la información con la entidad responsable.",
+    "Vérifiez directement auprès de l’organisme.",
+    "请直接向发布机构确认。"
+  ],
+  "Automatic check overdue. Confirm with the publisher.": [
+    "La revisión automática está atrasada. Consulta la fuente.",
+    "La vérification automatique est en retard. Consultez la source.",
+    "自动检查已逾期，请联系发布机构。"
+  ],
+  "Automatic check unavailable. Open the official site to confirm.": [
+    "No se pudo hacer la revisión automática. Consulta el sitio oficial.",
+    "Vérification automatique indisponible. Consultez le site officiel.",
+    "无法自动检查，请前往官方网站确认。"
+  ],
+  "No automated check yet.": [
+    "Aún no se ha hecho una revisión automática.",
+    "Aucune vérification automatique pour le moment.",
+    "尚未自动检查。"
+  ],
+  "Official sources": ["Fuentes oficiales", "Sources officielles", "官方资料"],
+  "Read the original documents. These links are for research. An automated check cannot establish which law applies or whether assistance is available.": [
+    "Lee los documentos originales. Una revisión automática no determina qué ley se aplica ni si hay ayuda disponible.",
+    "Consultez les documents originaux. Une vérification automatique ne détermine ni la loi applicable ni les aides disponibles.",
+    "请阅读原始文件。自动检查无法确定适用法律或援助是否可用。"
+  ],
+  "Search by topic, publisher, or citation": [
+    "Buscar por tema, entidad o cita",
+    "Rechercher par sujet, organisme ou référence",
+    "按主题、发布机构或引文搜索"
+  ],
+  "Federal sources only": [
+    "Solo fuentes federales",
+    "Sources fédérales uniquement",
+    "仅限联邦资料"
+  ],
+  "All issues": ["Todos los temas", "Tous les sujets", "所有问题"],
+  "Change choices": ["Cambiar selecciones", "Modifier mes choix", "更改选择"],
+  "No source matches these choices. Try a broader search.": [
+    "No hay resultados. Amplía la búsqueda.",
+    "Aucune source trouvée. Élargissez la recherche.",
+    "没有匹配的资料。请扩大搜索范围。"
+  ],
+  "Search all official sources": [
+    "Buscar en todas las fuentes",
+    "Rechercher dans toutes les sources",
+    "搜索全部官方资料"
+  ],
+  "Recent HUD publications from the Federal Register": [
+    "Publicaciones recientes de HUD en el Registro Federal",
+    "Publications récentes du HUD au Registre fédéral",
+    "《联邦公报》中近期的 HUD 文件"
+  ],
+  "These federal documents cover many housing topics. They are separate from your issue and location choices. A proposed rule may change or never take effect. Look inside the document for dates, scope, and later corrections.": [
+    "Estos documentos federales no dependen del tema ni de la ubicación que elegiste. Una propuesta puede cambiar o no entrar en vigor. Revisa las fechas, el alcance y las correcciones.",
+    "Ces documents fédéraux sont indépendants de vos choix. Un projet de règle peut changer ou ne jamais entrer en vigueur. Vérifiez les dates, la portée et les rectifications.",
+    "这些联邦文件不受所选地区和问题的限制。拟议规则可能更改或不生效。请查看日期、适用范围和后续更正。"
+  ],
+  "Check the full Federal Register index": [
+    "Ver el índice completo del Registro Federal",
+    "Consulter le Registre fédéral complet",
+    "查看完整《联邦公报》目录"
+  ],
+  "Recent publications are unavailable. Check the full index above.": [
+    "Publicaciones no disponibles. Consulta el índice anterior.",
+    "Publications indisponibles. Consultez l’index ci-dessus.",
+    "暂时无法获取最新文件。请查阅上方完整目录。"
+  ],
+  "Document type": ["Tipo de documento", "Type de document", "文件类型"],
+  "All types": ["Todos los tipos", "Tous les types", "全部类型"],
+  "Title or document number": [
+    "Título o número del documento",
+    "Titre ou numéro du document",
+    "标题或文件编号"
+  ],
+  "Page change detected": ["Cambio detectado", "Changement détecté", "发现更新"],
+  "Automated check on": ["Revisión automática del", "Vérification automatique du", "自动检查日期"],
+  "Search all locations and issues": [
+    "Buscar en todos los lugares y temas",
+    "Chercher dans tous les lieux et sujets",
+    "搜索所有地区及问题"
+  ],
+  "sources found": ["fuentes encontradas", "sources trouvées", "条资料"],
+  "Retrieved": ["Consulta del", "Consultation du", "获取日期"],
+  "Rule": ["Norma", "Règle", "规则"],
+  "Proposed Rule": ["Propuesta de norma", "Projet de règle", "拟议规则"],
+  "Notice": ["Aviso", "Avis", "通知"],
+  "documents found": ["documentos encontrados", "documents trouvés", "份文件"],
+  "Published": ["Publicado", "Publié le", "发布日期"]
 }
