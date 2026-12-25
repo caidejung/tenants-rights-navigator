@@ -1,0 +1,9 @@
+{
+  "prepare": "Make a private list of missing items and note any instructions about collection or storage.",
+  "missing": "If you cannot get inside, begin with the items you most urgently need.",
+  "questions": [
+    "How can I find out where my belongings were taken?",
+    "Can someone help me arrange a safe pickup or question a storage charge?"
+  ],
+  "followUp": { "if": "Are you also unable to enter the rental?", "issue": "I49" }
+}
