@@ -2,7 +2,7 @@ import { item } from "./fixture"
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test } from "@playwright/test"
 
-for (const route of ["home", "navigator", "issues", "resources"]) {
+for (const route of ["home", "navigator", "issues", "resources", "guide", "sources"]) {
   test(
     route + " has no horizontal scroll or detected A/AA violations at 320px",
     async ({ page }) => {

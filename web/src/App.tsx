@@ -1,3 +1,4 @@
+import { Guide } from "./Guide"
 import { Sources } from "./Sources"
 import { Shared } from "./Shared"
 import { Directory } from "./Directory"
@@ -34,6 +35,7 @@ const pages = {
   issues: "Issue library",
   resources: "Resources",
   sources: "Sources",
+  guide: "Guide",
 }
 type Page = keyof typeof pages
 function current(): Page | `referral/${string}` {
@@ -101,7 +103,9 @@ function TenantSession({ clear }: { clear: () => void }) {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {page === "sources" ? (
+        {page === "guide" ? (
+          <Guide />
+        ) : page === "sources" ? (
           <div className="wrap page">
             <Sources choices={choices} full />
           </div>
