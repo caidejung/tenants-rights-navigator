@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare billing dates, meter labels, and any shared charges on consecutive bills.",
+  "missing": "If you only see a total, note which utilities you expected the rent to include.",
+  "questions": [
+    "How can I find out which units this bill covers?",
+    "Who can explain how my share was calculated?"
+  ],
+  "followUp": { "if": "Do you need help keeping service on?", "issue": "I07" }
+}
