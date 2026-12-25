@@ -545,3 +545,54 @@ label {
     display: none !important;
   }
 }
+@media print {
+  .print-action,
+  .page > .controls,
+  .screening,
+  .result > .text-link,
+  .related,
+  .follow-up,
+  .page > .fields,
+  .page > .row button {
+    display: none !important;
+  }
+  .result,
+  .topic-plan,
+  .result article,
+  .evidence .external,
+  .result article > .external,
+  .national .external {
+    display: block;
+  }
+  .result p,
+  .result h2,
+  .result h3,
+  .national a {
+    margin-block: 8pt;
+  }
+  .result article,
+  .topic-plan {
+    break-inside: auto;
+  }
+  h2,
+  h3,
+  h4 {
+    break-after: avoid;
+  }
+  .evidence,
+  a,
+  li {
+    break-inside: avoid;
+  }
+  :root,
+  body,
+  p,
+  a {
+    color: black;
+    background: white;
+  }
+  .result svg,
+  .national svg {
+    display: none;
+  }
+}

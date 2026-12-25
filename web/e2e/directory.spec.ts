@@ -107,3 +107,19 @@ test("R29 prevents printing withdrawn listings", async ({ page }) => {
   await expect(page.getByText(/no verified listings/)).toBeVisible()
   await expect(page.getByRole("article")).toHaveCount(0)
 })
+test("R36 print hides answers and displays referral links", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, eligibility: "TEST" }] }),
+  )
+  await page.goto("/#resources")
+  await page.getByText(/Compare the criteria/).click()
+  await page.getByLabel(/Do these terms/).selectOption("no")
+  await page.emulateMedia({ media: "print" })
+  await expect(page.getByText(/cannot rule you out/)).toBeHidden()
+  await expect(page.locator("input:visible,select:visible,button:visible")).toHaveCount(0)
+  const link = page.getByText("Contact the program online")
+  await expect(link).toBeVisible()
+  expect(await link.evaluate((el) => getComputedStyle(el, "::after").content)).toContain(
+    "example.invalid",
+  )
+})
