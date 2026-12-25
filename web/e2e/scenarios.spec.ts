@@ -93,3 +93,16 @@ test("J07 Exclude neighboring repair services from plain-language searches", asy
   await expect(page.getByRole("article")).toHaveCount(1)
   await expect(page.getByRole("article")).toContainText("Essex County")
 })
+
+test("J08 Show a shared referral once for dampness and retaliation", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, issues: ["I22", "I43"] }] }),
+  )
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I22")
+  await page.locator(".follow-up button").click()
+  await page.getByText("Check the resource directory").click()
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(page.getByRole("article")).toContainText("mold")
+  await expect(page.getByRole("article")).toContainText("complained")
+})
