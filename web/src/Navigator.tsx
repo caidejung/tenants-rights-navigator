@@ -1,3 +1,4 @@
+import { Checklist } from "./Checklist"
 import { PlanLinks, BackToTop } from "./PlanLinks"
 import { useText } from "./language"
 import { Sources } from "./Sources"
@@ -49,6 +50,7 @@ export function Navigator({ choices }: { choices: Choices }) {
                   )
                 )
               })}
+              <Checklist choices={choices} />
               <h3 className="related">{t("Related issues")}</h3>
               <div className="related">
                 {topic.related

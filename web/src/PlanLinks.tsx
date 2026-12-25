@@ -1,4 +1,4 @@
-import { ListChecks, Phone, BookOpen, ArrowUp } from "lucide-react"
+import { ListChecks, Phone, ClipboardCheck, BookOpen, ArrowUp } from "lucide-react"
 import { useText } from "./language"
 import { type ReactNode } from "react"
 
@@ -22,6 +22,10 @@ export function PlanLinks({ children }: { children: ReactNode }) {
       <button className="text-link" onClick={() => jump("citations")}>
         <BookOpen aria-hidden="true" />
         {t("Citations")}
+      </button>
+      <button className="text-link" onClick={() => jump("checklist")}>
+        <ClipboardCheck aria-hidden="true" />
+        {t("Checklist")}
       </button>
       {children}
     </div>

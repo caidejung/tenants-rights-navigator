@@ -94,3 +94,27 @@ test("plan shortcuts move focus without changing the route or selections", async
   await expect(page.locator("main")).toBeFocused()
   await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
 })
+
+test("checklist survives navigation and translation without persistence", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I17")
+  await page.getByRole("button", { name: "Checklist" }).click()
+  const first = page.locator("#checklist input").first()
+  await first.check()
+  await page.getByText("Check the resource directory").click()
+  await page.getByRole("link", { name: "Navigator", exact: true }).click()
+  await page.locator(".language select").selectOption("es")
+  await expect(first).toBeChecked()
+  await page.getByText("¿Qué puedo decir cuando llame?").click()
+  await expect(page.getByText(/a Spanish interpreter/)).toBeVisible()
+  await page.emulateMedia({ media: "print" })
+  await expect(first).toBeVisible()
+  await page.emulateMedia({ media: "screen" })
+  await page.getByText("Borrar mis selecciones", { exact: true }).click()
+  await page.locator("#rental-issue").selectOption("I17")
+  await page.locator(".actions a").click()
+  await expect(first).not.toBeChecked()
+  expect(
+    await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage))),
+  ).toEqual([])
+})

@@ -1,0 +1,62 @@
+import { useText } from "./language"
+import type { Choices } from "./Choices"
+import { ChevronDown } from "lucide-react"
+
+const steps = [
+  "I wrote down what happened and the dates I remember.",
+  "I found any notices, receipts, or messages I have.",
+  "I picked the questions I want to ask first.",
+  "I checked when and how I can safely contact someone.",
+] as const
+export function Checklist({ choices }: { choices: Choices }) {
+  const { t, lang } = useText()
+  const { checks, mark } = choices
+  return (
+    <section className="checklist" tabIndex={-1} id="checklist" aria-labelledby="call-title">
+      <div className="row">
+        <h2 id="call-title">{t("Before I call")}</h2>
+        <span role="status">
+          {checks.length}/{steps.length} {t("completed")}
+        </span>
+      </div>
+      <p className="small">
+        {t(
+          "You can call at any time. Nothing on this list is required. Your checkmarks disappear when you reload or clear your choices.",
+        )}
+      </p>
+      {steps.map((key) => (
+        <label key={key}>
+          <input
+            type="checkbox"
+            autoComplete="off"
+            checked={checks.includes(key)}
+            onChange={(e) =>
+              mark(e.target.checked ? [...checks, key] : checks.filter((v) => v !== key))
+            }
+          />
+          {t(key)}
+        </label>
+      ))}
+      <details>
+        <summary>
+          {t("What can I say when I call?")}
+          <ChevronDown aria-hidden="true" />
+        </summary>
+        <p>
+          {t(
+            "I rent a home and need help. Do you serve my area? Is there a cost? If you can’t help, who else could I call?",
+          )}
+        </p>
+        {lang !== "en" && (
+          <p>
+            {t("Ask for an interpreter in English")} ·{" "}
+            <strong lang="en">
+              “I need {lang === "es" ? "a Spanish" : lang === "fr" ? "a French" : "a Chinese"}{" "}
+              interpreter, please.”
+            </strong>
+          </p>
+        )}
+      </details>
+    </section>
+  )
+}

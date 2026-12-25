@@ -22,6 +22,7 @@ export function useChoices() {
   const [state, setState] = useState("")
   const [county, setCounty] = useState("")
   const [selected, select] = useState<string[]>([])
+  const [checks, mark] = useState<string[]>([])
   const issue = selected[0] ?? ""
   const setIssue = (id: string) =>
     select((prev) => (id ? [id, ...prev.slice(1).filter((code) => code !== id)] : prev.slice(1)))
@@ -50,6 +51,8 @@ export function useChoices() {
     topic,
     setIssue,
     selected,
+    checks,
+    mark,
     clearIssues: () => select([]),
     add: (id: string) => select((prev) => (!id || prev.includes(id) ? prev : [...prev, id])),
     remove: (id: string) => select((prev) => prev.filter((code) => code !== id)),

@@ -586,5 +586,48 @@
   "My questions": ["Mis preguntas", "Mes questions", "咨询问题"],
   "Contacts": ["Contactos", "Contacts", "联系方式"],
   "Citations": ["Referencias", "Références", "引用资料"],
-  "Back to top": ["Volver arriba", "Haut de page", "回到顶部"]
+  "Back to top": ["Volver arriba", "Haut de page", "回到顶部"],
+  "Before I call": ["Antes de llamar", "Avant d’appeler", "致电前的准备"],
+  "I wrote down what happened and the dates I remember.": [
+    "Anoté lo que pasó y las fechas que recuerdo.",
+    "J’ai noté les faits et les dates dont je me souviens.",
+    "我记下了事情经过和记得的日期。"
+  ],
+  "I found any notices, receipts, or messages I have.": [
+    "Busqué los avisos, recibos y mensajes que tengo.",
+    "J’ai rassemblé les avis, reçus et messages disponibles.",
+    "我整理了现有的通知、收据和消息。"
+  ],
+  "I picked the questions I want to ask first.": [
+    "Elegí las preguntas que quiero hacer primero.",
+    "J’ai choisi les questions à poser en priorité.",
+    "我选好了最想先问的问题。"
+  ],
+  "I checked when and how I can safely contact someone.": [
+    "Verifiqué cuándo y cómo puedo comunicarme con alguien de forma segura.",
+    "J’ai vérifié quand et comment contacter quelqu’un en toute sécurité.",
+    "我确认了何时、如何安全地联系他人。"
+  ],
+  "You can call at any time. Nothing on this list is required. Your checkmarks disappear when you reload or clear your choices.": [
+    "Puedes pedir ayuda sin completar la lista. Las marcas se borran al recargar la página o borrar tus selecciones.",
+    "Vous pouvez demander de l’aide sans terminer cette liste. Les coches disparaissent si vous actualisez la page ou effacez vos choix.",
+    "不必完成清单就能求助。刷新网页或清除选择后，勾选记录将消失。"
+  ],
+  "What can I say when I call?": [
+    "¿Qué puedo decir cuando llame?",
+    "Que dire au téléphone ?",
+    "打电话时可以怎么说？"
+  ],
+  "I rent a home and need help. Do you serve my area? Is there a cost? If you can’t help, who else could I call?": [
+    "Alquilo una vivienda y necesito ayuda. ¿Atienden en mi zona? ¿Tiene algún costo? Si no pueden ayudarme, ¿a quién más puedo llamar?",
+    "Je suis locataire et j’ai besoin d’aide. Intervenez-vous dans mon secteur ? Est-ce payant ? Si vous ne pouvez pas m’aider, qui puis-je appeler ?",
+    "我是租户，需要帮助。你们的服务覆盖我所在的地区吗？收费吗？如果你们无法提供帮助，我还可以联系谁？"
+  ],
+  "Ask for an interpreter in English": [
+    "Pide interpretación en inglés",
+    "Demander un interprète en anglais",
+    "用英语请求口译"
+  ],
+  "Checklist": ["Lista de tareas", "Liste de préparation", "准备清单"],
+  "completed": ["completadas", "terminées", "已完成"]
 }
