@@ -263,3 +263,16 @@ test("J18 Distinguish confirmed language support from unknown support for compla
   await page.getByLabel("Language").selectOption("")
   await expect(page.getByText(/Languages — Check/)).toBeVisible()
 })
+
+test("J19 Check enlarged entry dispute questions and help links for mobile overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 840 })
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I30")
+  await page.addStyleTag({ content: ":root{font-size:225%!important}" })
+  await expect(page.getByText(/reason for this visit/)).toBeVisible()
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
+  await page.getByText("Check the resource directory").click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I30")
+})
