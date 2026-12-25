@@ -1,0 +1,9 @@
+{
+  "prepare": "Mark the wording that is unclear and the heading above it. Check whether it refers to a separate set of rules.",
+  "missing": "If you don’t have a copy, describe what you understood when you moved in.",
+  "questions": [
+    "What does this clause mean in everyday terms?",
+    "How can I check which version of the agreement applies?"
+  ],
+  "followUp": { "if": "Did someone say you broke a rule?", "issue": "I09" }
+}
