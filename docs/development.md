@@ -1,0 +1,47 @@
+# Local development
+
+Run from the repository root on a non-main branch. Use a local development database without personal data. The current workflow targets macOS or Linux with Make, uv, Python 3.12–3.14, Node.js 24 or 26, npm, and PostgreSQL 17. Docker Compose is optional if a local PostgreSQL server is available.
+
+## Set up a private environment
+
+Install the locked dependencies with `make setup`. If uv needs a particular interpreter, set `UV_PYTHON=3.14`. For the Compose path, create a local environment file once. The command below refuses to replace an existing file.
+
+```sh
+(umask 077 && set -C && printf 'POSTGRES_PASSWORD=%s\n' "$(openssl rand -hex 24)" > .env)
+docker compose up -d --wait
+make load
+```
+
+Compose binds the database to loopback on port 55432. The default database and user are both named `navigator`. For a separate local installation, skip Compose and supply POSTGRES_HOST, POSTGRES_PORT, POSTGRES_DB, POSTGRES_USER, and POSTGRES_PASSWORD through the environment or an untracked root .env. Use a dedicated database with schema creation rights. Never expose these settings to Vite. Do not run the import or tests against shared or production data.
+
+`make load` upgrades to the Alembic head, loads the [maintained issue catalog](rental-issues.md), and installs the pinned [Census inputs](geographic-data.md). The initial download requires network access. Allow reruns with the same files. If a checksum differs, stop and review the release. Do not bypass the digest comparison. The catalog loader owns the search terms and related links and replaces those sets transactionally. Manage them through the catalog, not direct database edits.
+
+## Run the site
+
+Run `make api` and `make web` in separate terminals. Open [the local frontend](http://127.0.0.1:5173). The API listens on loopback port 8000 with request logging disabled. Vite proxies /api to that port. These are development servers. No production hosting or authentication configuration is included.
+
+Try the deposit journey. Select a rental state and county, choose the deposit question, and explore options. Change the state and check that the old county clears while the issue remains selected. The directory starts empty. Its national links are external starting points.
+
+Stop each server with Ctrl+C. If using Compose, `docker compose stop` preserves the database volume.
+
+## Check a change
+
+- `make check` runs Ruff, mypy, Alembic drift detection, pytest, ESLint, Prettier, Vitest, TypeScript, and the production bundle build. Run after loading the database. The full national check skips if the default local reference cache is absent.
+- `make format` applies Ruff and Prettier formatting.
+- Install Chromium with `(cd web && npx playwright install chromium)`. With the loaded API and frontend running, use `make e2e`. The current browser checks assume an empty public directory and a loaded catalog. They exercise local pages and do not submit external applications.
+- For a schema change, inspect and test the generated Alembic revision, including its downgrade, before committing it. The migration test exercises reversal in a temporary schema and rolls it back. Never rehearse downgrades against working data.
+
+## Local directory intake
+
+Use `.venv/bin/python -m navigator.intake --list` to inspect submissions. The CLI accepts `--submit .local/submission.json` or `--withdraw PROGRAM_KEY`. Submission files must contain public provider information only. Keep them out of Git. For exact input constraints see [Submission](../navigator/intake.py).
+
+| JSON fields | Meaning |
+| --- | --- |
+| key, operator | Distinct program and organization identifiers using lowercase letters, digits, or hyphens |
+| name, website | Operator name and official HTTPS page, consistent across submissions |
+| title, description, service | Offering name, scope, and service label |
+| intake_url, evidence_url | Public HTTPS contact and verification leads without credentials |
+| edition, areas, issues | Active edition as text, list of geographic codes as strings, and list of catalog IDs |
+| eligibility | Optional published criteria, omitted when unknown |
+
+Use a distinct key per offering. This milestone supports only whole-area scope, a single operator per submission, and a web intake method. Do not submit partial territories or other services the current schema cannot represent accurately. There is no approval command. Submission never publishes a record. Withdrawal is permanent through this interface. Never create ad hoc approval rows to enable a listing.

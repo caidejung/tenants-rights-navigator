@@ -1,14 +1,18 @@
 # Tenant Rights Navigator
 
-Tenant Rights Navigator is a planned open-source project for residential tenants in the United States. The goal is to help people understand rental issues, check which information applies where they rent, and find housing assistance without creating an account.
+Tenant Rights Navigator is a public-interest software project for residential tenants in the United States. The goal is to help people understand rental issues, check which information applies where they rent, and find housing assistance without creating an account.
 
 ## Project status
 
-This branch contains product planning documents. It has no application, verified resource directory, or published legal guidance. The proposed acceptance checks have not been run against a product. An open-source license has yet to be selected.
+This local prototype connects React and TypeScript to FastAPI and PostgreSQL. Browse rental issues, choose an optional state and county, and explore contacts without an account. The directory has no verified listings, and the navigator has no jurisdiction-specific legal guidance. An open-source license remains undecided.
+
+## Run locally
+
+Follow the [setup and testing guide](docs/development.md) to configure the database. Use `make setup`, start PostgreSQL, and run `make load`. In separate terminals, run `make api` and `make web`. See [development progress](docs/progress.md) for test evidence and remaining work.
 
 ## Nationwide objective
 
-Recognize every county and county equivalent across all 50 states and the District of Columbia. For early planning, aim for reviewed guidance in roughly 20–25 jurisdictions and a directory of about 750 verified services. These estimates describe future work. Track geographic recognition, verified legal information, and verified assistance separately. No nationwide capability is implemented.
+Recognize every county and county equivalent across all 50 states and the District of Columbia. For early planning, aim for reviewed guidance in roughly 20–25 jurisdictions and a directory of about 750 verified services. These estimates describe future work. Track geographic recognition, verified legal information, and verified assistance separately. The current location picker uses a dated Census snapshot.
 
 See the [product vision](docs/product-vision.md), [scope](docs/scope.md), [roadmap](docs/roadmap.md), and [development standards](AGENTS.md).
 
@@ -16,11 +20,11 @@ See the [product vision](docs/product-vision.md), [scope](docs/scope.md), [roadm
 
 Use the [legal research method](docs/legal-research.md) to assess evidence and the [legal information standards](docs/legal-information.md) to decide what a tenant can see. The [resource verification framework](docs/resource-verification.md) explains how to confirm services and avoid duplicate listings. The [geographic data plan](docs/geographic-data.md) governs national recognition.
 
-The [editorial lifecycle](docs/editorial-lifecycle.md) defines approval, review, and withdrawal. The [privacy standards](docs/privacy.md) and [proposed architecture](docs/architecture.md) describe how those decisions should carry through to public and administrative tools. These policies establish procedures only. No data has been imported or verified.
+The [editorial lifecycle](docs/editorial-lifecycle.md) defines approval, review, and withdrawal. The [privacy standards](docs/privacy.md) and [proposed architecture](docs/architecture.md) describe how those decisions should carry through to public and administrative tools. Geographic data and issue descriptions are available locally. Editorial approval and content verification remain future work.
 
 ## Proposed database design
 
-Start with the [relational model](docs/database/model.md), [entity relationship diagrams](docs/database/relationships.md), and [data dictionary](docs/database/dictionary.md). The [architecture guide](docs/architecture.md) links the domain dictionaries and indexing strategy. These documents describe a proposed PostgreSQL design. No schema has been deployed.
+Start with the [relational model](docs/database/model.md), [entity relationship diagrams](docs/database/relationships.md), and [data dictionary](docs/database/dictionary.md). The [architecture guide](docs/architecture.md) links the domain dictionaries and indexing strategy. These documents describe a proposed PostgreSQL design. The local schema implements a subset of this design.
 
 ## Product documentation
 
