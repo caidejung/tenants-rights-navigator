@@ -1,0 +1,9 @@
+{
+  "prepare": "Find the name of the court and any instructions about responding. Seek help promptly before choosing a form.",
+  "missing": "If you can’t use an online form, ask for an accessible alternative.",
+  "questions": [
+    "How do I confirm which response procedure and time limit apply?",
+    "How can I check that a response was received?"
+  ],
+  "followUp": { "if": "Do you need help participating in court?", "issue": "I55" }
+}
