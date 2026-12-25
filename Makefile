@@ -1,0 +1,38 @@
+UV ?= uv
+PY := .venv/bin
+
+.PHONY: setup migrate load api web check e2e format
+
+setup:
+	$(UV) sync --frozen
+	npm ci --prefix web --no-audit
+
+migrate:
+	$(PY)/alembic upgrade head
+
+load: migrate
+	$(PY)/python -m navigator.catalog
+	$(PY)/python -m navigator.locations --activate
+
+api:
+	$(PY)/uvicorn navigator.api:app --host 127.0.0.1 --port 8000 --no-access-log
+
+web:
+	npm run dev --prefix web
+
+check:
+	$(PY)/ruff check navigator migrations tests
+	$(PY)/ruff format --check navigator migrations tests
+	$(PY)/mypy
+	$(PY)/alembic check
+	$(PY)/pytest -q
+	npm run lint --prefix web
+	npm test --prefix web
+	npm run build --prefix web
+
+e2e:
+	npm run e2e --prefix web
+
+format:
+	$(PY)/ruff format navigator migrations tests
+	npm run format --prefix web
