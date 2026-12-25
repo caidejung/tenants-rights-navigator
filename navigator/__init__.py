@@ -1,0 +1,1 @@
+"""Public tenant navigation service."""
