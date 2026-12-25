@@ -25,3 +25,13 @@ it("does not infer county reach from a state-only selection", () => {
   expect(findResources(items, { ...filters, county: "34013" })).toEqual(items)
   expect(findResources(items, { ...filters, county: "34013", issue: "I01" })).toEqual([])
 })
+
+it("distinguishes independent browsing from an area match", () => {
+  const rows = [
+    { areas: ["34"], issues: ["I17"], service: "", title: "", description: "", organization: "" },
+  ] as Resource[]
+  const filters = { query: "", issue: "", state: "", county: "", service: "" }
+  expect(findResources(rows, filters)).toHaveLength(1)
+  expect(findResources(rows, { ...filters, state: "42" })).toHaveLength(0)
+  expect(findResources(rows, { ...filters, state: "34", county: "34013" })).toHaveLength(1)
+})

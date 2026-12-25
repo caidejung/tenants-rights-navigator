@@ -28,7 +28,7 @@ export function findResources(
     (r) =>
       (!issue || r.issues.includes(issue)) &&
       (!service || service === r.service) &&
-      (r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
+      (!state || r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
       matches(query, [r.title, r.organization, r.service, r.description]),
   )
 }

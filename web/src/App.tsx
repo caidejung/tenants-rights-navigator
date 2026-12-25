@@ -1,3 +1,4 @@
+import { Directory } from "./Directory"
 import { useChoices } from "./Choices"
 import { Navigator } from "./Navigator"
 import { Library } from "./Library"
@@ -24,7 +25,12 @@ function Brand() {
     </a>
   )
 }
-const pages = { home: "Home", navigator: "Navigator", issues: "Issue library" }
+const pages = {
+  home: "Home",
+  navigator: "Navigator",
+  issues: "Issue library",
+  resources: "Resources",
+}
 type Page = keyof typeof pages
 function current(): Page {
   const hash = location.hash.slice(1)
@@ -75,7 +81,9 @@ export function App() {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {page === "navigator" ? (
+        {page === "resources" ? (
+          <Directory choices={choices} />
+        ) : page === "navigator" ? (
           <Navigator choices={choices} />
         ) : page === "issues" ? (
           <Library choices={choices} />

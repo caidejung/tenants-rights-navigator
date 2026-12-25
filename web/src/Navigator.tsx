@@ -46,6 +46,9 @@ export function Navigator({ choices }: { choices: Choices }) {
               problem. You can also visit a national starting point directly.
             </p>
           )}
+          <a href="#resources" className="primary">
+            Check the resource directory →
+          </a>
         </section>
         <NationalLinks />
       </div>
