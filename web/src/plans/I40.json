@@ -1,0 +1,9 @@
+{
+  "prepare": "Identify where access breaks down and what you would like to be able to do in that space.",
+  "missing": "If you don’t know the technical solution, describe the barrier without taking measurements.",
+  "questions": [
+    "How can I discuss permission and costs before arranging work?",
+    "What alternatives might help if a permanent change takes time?"
+  ],
+  "followUp": { "if": "Would a change in building rules also help?", "issue": "I39" }
+}
