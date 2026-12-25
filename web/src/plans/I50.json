@@ -1,0 +1,9 @@
+{
+  "prepare": "Open Urgent help for contact options. Consider what you need tonight, including transportation and accessible space.",
+  "missing": "If you don’t know how long you’ll be away, start by asking about immediate options.",
+  "questions": [
+    "Where can I ask about temporary housing and the terms of my rental?",
+    "How can I check what happens to belongings left behind?"
+  ],
+  "followUp": { "if": "Is a building hazard keeping you out?", "issue": "I24" }
+}
