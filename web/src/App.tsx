@@ -1,3 +1,4 @@
+import { Shared } from "./Shared"
 import { Directory } from "./Directory"
 import { useChoices } from "./Choices"
 import { Navigator } from "./Navigator"
@@ -33,8 +34,9 @@ const pages = {
   resources: "Resources",
 }
 type Page = keyof typeof pages
-function current(): Page {
+function current(): Page | `referral/${string}` {
   const hash = location.hash.slice(1)
+  if (hash.startsWith("referral/")) return `referral/${hash.slice(9)}`
   return Object.hasOwn(pages, hash) ? (hash as Page) : "home"
 }
 export function App() {
@@ -63,7 +65,9 @@ function TenantSession({ clear }: { clear: () => void }) {
     return () => window.removeEventListener("hashchange", navigate)
   }, [])
   useEffect(() => {
-    document.title = pages[page] + " | Tenant Rights Navigator"
+    document.title =
+      (Object.hasOwn(pages, page) ? pages[page as Page] : "Shared referral") +
+      " | Tenant Rights Navigator"
   }, [page])
   const [urgent, setUrgent] = useState(false)
   return (
@@ -95,7 +99,9 @@ function TenantSession({ clear }: { clear: () => void }) {
         </div>
       </header>
       <main id="main" tabIndex={-1}>
-        {page === "resources" ? (
+        {page.startsWith("referral/") ? (
+          <Shared choices={choices} reference={page.slice(9)} />
+        ) : page === "resources" ? (
           <Directory choices={choices} />
         ) : page === "navigator" ? (
           <Navigator choices={choices} />

@@ -123,3 +123,15 @@ test("R36 print hides answers and displays referral links", async ({ page }) => 
     "example.invalid",
   )
 })
+test("J24 never substitutes another version at a saved link", async ({ page }) => {
+  await page.route("**/api/resources", (r) => r.fulfill({ json: [item] }))
+  await page.goto("/#resources")
+  await page.getByText("Open this version to share").click()
+  await expect(page.getByRole("heading", { name: "Shared referral" })).toBeVisible()
+  await expect(page.getByRole("article")).toBeVisible()
+  await page.goto("/#referral/test/2")
+  await expect(page.getByText(/version is unavailable/)).toBeVisible()
+  await expect(page.getByRole("article")).toHaveCount(0)
+  await page.getByText("Open resource directory").click()
+  await expect(page.getByRole("article")).toBeVisible()
+})

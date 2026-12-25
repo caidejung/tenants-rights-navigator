@@ -50,6 +50,9 @@ export function Referral({
       <p>Ask about current availability. A listing doesn’t guarantee help.</p>
       <External href={r.website}>Organization website</External>
       <Evidence record={r} />
+      <a className="share" href={"#referral/" + r.key + "/" + r.version}>
+        Open this version to share
+      </a>
       <Report record={r} kind="program" />
     </article>
   )
