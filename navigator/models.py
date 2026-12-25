@@ -11,6 +11,7 @@ from sqlalchemy import (
     func,
     text,
 )
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
 from .db import Base
@@ -129,4 +130,23 @@ class Review(Base):
     __table_args__ = (
         CheckConstraint("reviewer <> approver AND expires_at > checked_at"),
         CheckConstraint("disposition IN ('approved','disputed','expired')"),
+    )
+
+
+class Edition(Base):
+    """Immutable editorial submission. The highest version replaces all earlier ones."""
+
+    __tablename__ = "editorial_edition"
+    kind: Mapped[str] = mapped_column(primary_key=True)
+    key: Mapped[str] = mapped_column(primary_key=True)
+    version: Mapped[int] = mapped_column(primary_key=True)
+    author: Mapped[str]
+    rationale: Mapped[str]
+    submitted: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.clock_timestamp()
+    )
+    payload: Mapped[dict[str, object]] = mapped_column(JSONB)
+    __table_args__ = (
+        CheckConstraint("kind IN ('program','guidance') AND version > 0"),
+        CheckConstraint("jsonb_typeof(payload) = 'object'"),
     )
