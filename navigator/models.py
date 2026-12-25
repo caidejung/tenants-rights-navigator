@@ -173,3 +173,19 @@ class Decision(Base):
         CheckConstraint("(action = 'verify') = (due IS NOT NULL) AND (due IS NULL OR due > at)"),
         Index("decision_due", "due", postgresql_where=text("due IS NOT NULL")),
     )
+
+
+class Permission(Base):
+    __tablename__ = "editorial_permission"
+    login: Mapped[str] = mapped_column(primary_key=True)
+    role: Mapped[str] = mapped_column(primary_key=True)
+    scope: Mapped[str] = mapped_column(primary_key=True)
+    expires: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('author','legal','provider','editor','publisher','duty','reader')"
+        ),
+        CheckConstraint(
+            "scope ~ '^(US|[0-9]{2}|[0-9]{5}|[*])$' AND (role <> 'legal' OR scope <> '*')"
+        ),
+    )
