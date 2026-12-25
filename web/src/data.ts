@@ -90,6 +90,7 @@ export interface City {
   longitude: number
 }
 interface Endpoints {
+  postal: { edition: string; hints: Record<string, string[]> }
   publications: {
     observed: string | null
     documents:

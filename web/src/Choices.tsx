@@ -1,3 +1,4 @@
+import { PostalSearch } from "./PostalSearch"
 import { CountySearch } from "./CountySearch"
 import "./choices.css"
 import { useState } from "react"
@@ -73,7 +74,8 @@ function AreaFields({
   const [county, changeCounty] = useState(choices.county)
   return (
     <>
-      <p>Choose where you rent or rented. All fields are optional. No street address is needed.</p>
+      <PostalSearch choices={choices} close={close} />
+      <h3>Or choose manually</h3>
       <CountySearch
         areas={areas}
         choose={(s, c) => {
@@ -190,14 +192,14 @@ export function LocationChoice({ choices }: { choices: Choices }) {
       <span>Rental location</span>
       <button
         aria-haspopup="dialog"
-        aria-label={"Rental location: " + (location ?? "Choose a location")}
+        aria-label={"Rental location: " + (location ?? "ZIP code, city, or county")}
         onClick={() => {
           choices.startCities(true)
           toggle(true)
         }}
       >
         <MapPin aria-hidden="true" />
-        <span>{location ?? "Choose a location"}</span>
+        <span>{location ?? "ZIP code, city, or county"}</span>
         <ChevronDown aria-hidden="true" />
       </button>
       {open && (

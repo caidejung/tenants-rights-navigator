@@ -125,3 +125,25 @@
   padding-top: 20px;
   border-top: 1px solid var(--rule);
 }
+.postal {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.postal ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.postal li {
+  border-bottom: 1px solid var(--rule);
+}
+.postal button {
+  width: 100%;
+  justify-content: space-between;
+  padding: 8px 4px;
+}
+.dialog-inner h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
