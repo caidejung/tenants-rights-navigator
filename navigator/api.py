@@ -26,6 +26,7 @@ from .models import (
     IssueLink,
     IssueTerm,
     Locality,
+    PostalHint,
     Release,
     Signal,
 )
@@ -315,3 +316,25 @@ def municipalities(db: DB) -> Municipalities:
 @app.get("/api/publications")
 def publications(db: DB) -> Bulletin:
     return latest(db, datetime.now(UTC))
+
+
+class PostalAreas(BaseModel):
+    edition: str
+    hints: dict[str, list[str]]
+
+
+@app.get("/api/postal")
+def postal(db: DB) -> PostalAreas:
+    edition = db.scalar(select(Release.edition).where(Release.active))
+    if not edition:
+        raise HTTPException(503)
+    hints: dict[str, list[str]] = {}
+    for zcta, code in db.execute(
+        select(PostalHint.zcta, PostalHint.area)
+        .where(PostalHint.edition == edition)
+        .order_by(PostalHint.zcta, PostalHint.area)
+    ):
+        hints.setdefault(zcta, []).append(code)
+    if not hints:
+        raise HTTPException(503, detail="ZIP suggestions unavailable.")
+    return PostalAreas(edition=edition, hints=hints)

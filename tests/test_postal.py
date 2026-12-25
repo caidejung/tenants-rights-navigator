@@ -15,3 +15,21 @@ def test_boundaries_and_changed_identifiers():
         ("00001", "01002"),
         ("00002", "01"),
     }
+
+
+def test_only_active_hints(db, client):
+    from navigator.census import EDITION, Location
+    from navigator.locations import install
+    from navigator.models import PostalHint
+
+    assert client.get("/api/postal").status_code == 503
+    install(
+        db,
+        [Location("34", "New Jersey", "NJ"), Location("34013", "Essex County", "NJ", "34")],
+        True,
+    )
+    assert client.get("/api/postal").status_code == 503
+    db.add(PostalHint(edition=EDITION, zcta="07102", area="34013"))
+    response = client.get("/api/postal")
+    assert response.json() == {"edition": EDITION, "hints": {"07102": ["34013"]}}
+    assert response.headers["cache-control"] == "no-store"
