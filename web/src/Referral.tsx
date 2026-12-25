@@ -16,9 +16,11 @@ export function Referral({
   selected: string[]
   shared?: boolean
 }) {
+  const Title = shared ? "h2" : "h3"
+  const Contact = shared ? "h3" : "h4"
   return (
     <article>
-      <h3>{r.title}</h3>
+      <Title>{r.title}</Title>
       <p>
         {r.organization} · {r.service}
       </p>
@@ -38,7 +40,7 @@ export function Referral({
       <Eligibility record={r} />
       <p>Cost — {r.cost}</p>
       <p>Limits — {r.exclusions}</p>
-      <h4>How to ask for help</h4>
+      <Contact>How to ask for help</Contact>
       <p>{r.instructions}</p>
       {r.phone && (
         <a className="text-link" href={"tel:" + r.phone}>
@@ -53,7 +55,11 @@ export function Referral({
       <External href={r.website}>Organization website</External>
       <Evidence record={r} />
       {!shared && (
-        <a className="share" href={"#referral/" + r.key + "/" + r.version}>
+        <a
+          aria-label={"Open this version to share — " + r.title}
+          className="share"
+          href={"#referral/" + r.key + "/" + r.version}
+        >
           Open this version to share
         </a>
       )}

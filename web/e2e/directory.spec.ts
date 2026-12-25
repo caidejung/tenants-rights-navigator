@@ -106,6 +106,8 @@ test("J24 never substitutes another version at a saved link", async ({ page }) =
   await page.goto("/#resources")
   await page.getByText("Open this version to share").click()
   await expect(page.getByRole("heading", { name: "Shared referral" })).toBeVisible()
+  await expect(page.getByRole("heading", { name: item.title, level: 2 })).toBeVisible()
+  await expect(page.getByRole("heading", { name: "How to ask for help", level: 3 })).toBeVisible()
   await expect(page.getByRole("article")).toBeVisible()
   await page.goto("/#referral/test/2")
   await expect(page.getByText(/version is unavailable/)).toBeVisible()
