@@ -86,3 +86,18 @@ test("city names accept a state abbreviation without guessing the county", async
     "New York city, NY",
   )
 })
+
+test("a tenant can use just the state from a ZIP without assuming a county", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  const zip = page.getByLabel("ZIP code", { exact: true })
+  await zip.fill("07")
+  await expect(zip).toHaveAttribute("aria-invalid", "false")
+  await zip.press("Tab")
+  await expect(zip).toHaveAttribute("aria-invalid", "true")
+  await zip.fill("０７１０２")
+  await page.getByRole("button", { name: "Use state only · New Jersey" }).click()
+  await expect(page.getByRole("button", { name: /Rental location/ })).toContainText("New Jersey")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await expect(page.getByLabel("County or equivalent")).toHaveValue("")
+})

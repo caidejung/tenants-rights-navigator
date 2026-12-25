@@ -10,14 +10,17 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
   const [value, type] = useState("")
   const postal = usePublicData("postal", value.length > 0)
   const id = useId()
-  const code = value.trim()
+  const code = value.trim().normalize("NFKC")
   const complete = /^[0-9]{5}$/.test(code)
-  const invalid = !!code && !complete
+  const [touched, blur] = useState(false)
+  const invalid = !!code && !complete && (touched || !/^[0-9]{1,4}$/.test(code))
+  const mismatch = postal.data && postal.data.edition !== choices.places.data?.edition
   const codes =
     postal.data?.edition === choices.places.data?.edition ? (postal.data?.hints[code] ?? []) : []
+  const candidates = Array.from(new Set([...codes, ...codes.map((k) => k.slice(0, 2))]))
   const areas = choices.places.data?.areas ?? []
   const options = complete
-    ? codes
+    ? candidates
         .flatMap((key) => {
           const state = areas.find((a) => a.code === key.slice(0, 2))
           if (!state) return []
@@ -54,7 +57,11 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
             value={value}
             aria-invalid={invalid}
             aria-describedby={id}
-            onChange={(e) => type(e.target.value)}
+            onBlur={() => blur(true)}
+            onChange={(e) => {
+              blur(false)
+              type(e.target.value)
+            }}
           />
         </span>
       </label>
@@ -65,28 +72,39 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
             ? t("Your ZIP stays in this browser. No street address needed.")
             : !postal.data
               ? ""
-              : options.length
-                ? t("Choose the area that matches your rental. ZIP areas can cross boundaries.")
-                : t("No matching area. Choose a location below or skip this step.")}
+              : mismatch
+                ? t("Location data changed. Reload or use the manual choices.")
+                : options.length
+                  ? t("Choose the area that matches your rental. ZIP areas can cross boundaries.")
+                  : t("No matching area. Choose a location below or skip this step.")}
       </p>
       {complete && !postal.data && <Status {...postal} label="ZIP suggestions" />}
       {!!options.length && (
-        <ul>
-          {options.map((o) => (
-            <li key={o.key}>
-              <button
-                className="text-link"
-                onClick={() => {
-                  choices.updateArea(o.state, o.county, o.city)
-                  close()
-                }}
-              >
-                {o.name}
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
-            </li>
-          ))}
-        </ul>
+        <>
+          {" "}
+          <ul>
+            {options.map((o) => (
+              <li key={o.key}>
+                <button
+                  className="text-link"
+                  onClick={() => {
+                    choices.updateArea(o.state, o.county, o.city)
+                    close()
+                  }}
+                >
+                  <span>
+                    {o.key.length === 2 ? t("Use state only") + " · " : ""}
+                    <span lang="en">{o.name}</span>
+                  </span>
+                  <ArrowRight size={18} aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+          <p className="small">
+            {t("Suggestions use 2020 Census ZIP areas. Confirm where you rented.")}
+          </p>
+        </>
       )}
     </div>
   )
