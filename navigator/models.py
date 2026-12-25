@@ -264,3 +264,9 @@ class SourceCheck(Base):
         CheckConstraint("outcome IN ('initial','unchanged','changed','unavailable')"),
         CheckConstraint("(digest IS NULL) = (outcome='unavailable')"),
     )
+
+
+class RegisterSnapshot(Base):
+    __tablename__ = "register_snapshot"
+    observed: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    documents: Mapped[list[dict[str, str]] | None] = mapped_column(JSONB(none_as_null=True))

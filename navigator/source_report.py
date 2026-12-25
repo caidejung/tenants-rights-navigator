@@ -8,11 +8,14 @@ from sqlalchemy.orm import Session
 from .db import engine
 from .dependencies import check_status, observations
 from .monitor import URLS
+from .register import latest
 
 
 def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
     checks = observations(db)
     messages = []
+    if not latest(db, now).documents:
+        messages.append("Check the HUD publication feed")
     for url in URLS:
         row, change = checks.get(url, (None, None))
         status = check_status(row, now)

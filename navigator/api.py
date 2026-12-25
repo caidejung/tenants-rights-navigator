@@ -31,6 +31,7 @@ from .models import (
 )
 from .publication import visible
 from .references import HUD, INDEX, Reference
+from .register import Bulletin, latest
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=4096)
@@ -309,3 +310,8 @@ def municipalities(db: DB) -> Municipalities:
             )
         places[code].counties.append(county)
     return Municipalities(edition=edition, places=list(places.values()))
+
+
+@app.get("/api/publications")
+def publications(db: DB) -> Bulletin:
+    return latest(db, datetime.now(UTC))

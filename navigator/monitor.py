@@ -18,6 +18,7 @@ from sqlalchemy.orm import Session
 from .db import engine
 from .models import SourceCheck
 from .references import INDEX
+from .register import refresh
 
 MAX_BYTES = 8 * 1024 * 1024
 URLS = sorted({urldefrag(r.url).url for r in INDEX})
@@ -121,6 +122,7 @@ def record(db: Session, url: str, result: Snapshot | None) -> str:
 
 
 def scan() -> None:
+    refresh()
     for url in URLS:
         try:
             result = observe(url)
