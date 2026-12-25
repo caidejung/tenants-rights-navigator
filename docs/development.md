@@ -44,4 +44,4 @@ Use `.venv/bin/python -m navigator.intake --list` to inspect submissions. The CL
 | edition, areas, issues | Active edition as text, list of geographic codes as strings, and list of catalog IDs |
 | eligibility | Optional published criteria, omitted when unknown |
 
-Use a distinct key per offering. This milestone supports only whole-area scope, a single operator per submission, and a web intake method. Do not submit partial territories or other services the current schema cannot represent accurately. There is no approval command. Submission never publishes a record. Withdrawal is permanent through this interface. Never create ad hoc approval rows to enable a listing.
+Use a distinct key per offering. This milestone supports only whole-area scope, a single operator per submission, and a web intake method. Do not submit partial territories or other services the current schema cannot represent accurately. Submission never publishes a record. Follow the [review desk](review-desk.md) for separate editorial actions. Permanent withdrawal requires global duty permission. Never insert approval rows manually.
