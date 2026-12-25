@@ -1,0 +1,9 @@
+{
+  "prepare": "Consider whether you plan to return and who would pay rent while you are away.",
+  "missing": "If you don’t have the lease, note any conversations about replacing a tenant.",
+  "questions": [
+    "What is the difference between a sublet and a transfer for my rental?",
+    "What permission might I need, and who would remain responsible for payment?"
+  ],
+  "followUp": { "if": "Are you hoping to end your own lease early?", "issue": "I11" }
+}
