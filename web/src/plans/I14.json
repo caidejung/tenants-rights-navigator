@@ -1,0 +1,9 @@
+{
+  "prepare": "Note the expected length of the stay and any guest terms in the agreement.",
+  "missing": "If plans are open-ended, describe what might change about the living arrangement.",
+  "questions": [
+    "How do guest rules affect this visit?",
+    "What should we check before asking to add a household member?"
+  ],
+  "followUp": { "if": "Has the landlord raised a lease complaint?", "issue": "I09" }
+}
