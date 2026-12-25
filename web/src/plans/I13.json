@@ -1,0 +1,9 @@
+{
+  "prepare": "List the expenses you disagree about and separate payments to the landlord from payments between roommates.",
+  "missing": "If there’s no written agreement, recall how you split the last bill you both accepted.",
+  "questions": [
+    "Which expenses depend on who signed the lease?",
+    "Could a mediator help us agree on a payment arrangement?"
+  ],
+  "followUp": { "if": "Is the dispute about a utility bill?", "issue": "I06" }
+}
