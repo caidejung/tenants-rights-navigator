@@ -26,7 +26,7 @@ Each row pairs related acceptance checks. Append A or B to the test ID to identi
 | R07 | J03, J04 | T07 | Deny location access and choose a rental town manually | Select a former home and check that the current location never overrides it |
 | R08 | J03, J13 | T08 | Enter a shared name and compare the candidate areas | Leave the choice unresolved and check that neither local set appears |
 | R09 | J03, J13, J17 | T09 | Select only a state and inspect the permitted levels | Clear the state and verify national browsing remains available |
-| R10 | J03, J15, J22 | T10 | Inspect labels for each relevant level in a covered municipality | Include a neighboring city in the data and check its exclusion |
+| R10 | J03, J15, J22 | T10 | Inspect the applicable jurisdiction labels and repeat without a county authority | Include a neighboring city in the data and check its exclusion |
 | R11 | J06, J10, J15, J25 | T11 | Enter an unsupported town and find a labeled broader option | Remove broader matches and verify the gap and edit option remain |
 | R12 | J13 | T12 | Confirm the county and check city and county results together | Leave the county unknown and check that both county sets stay hidden |
 | R13 | J01, J05, J07, J23 | T13 | Find a covered active provider by name and by service | Search for a withdrawn name and verify it is absent |
@@ -42,9 +42,9 @@ Each row pairs related acceptance checks. Append A or B to the test ID to identi
 | R23 | J07, J25 | T23 | Repeat a mixed query and compare the ordered identifiers and topic ranks | Add an out-of-area exact match and verify exclusion |
 | R24 | J14 | T24 | Sort equally relevant offices and check estimates against locality center distances | Include an unknown distance and verify it appears last |
 | R25 | J11, J15, J19, J21 | T25 | Inspect scope, limits, and referral on each guidance page | Check the print view for the same limits and absence of promises |
-| R26 | J08, J11, J15, J22 | T26 | Compare each citation with the claim and its geographic scope | Omit each required field in turn and expect publication to fail |
+| R26 | J08, J11, J15, J22 | T26 | Compare each citation with the claim and its geographic scope | Remove each required field in turn, then substitute a summary for primary authority and expect rejection |
 | R27 | J21 | T27 | Inspect guidance with consistent reviewed timing information against its source | Use absent and conflicting timing sources and verify no generated date and a contact where available |
-| R28 | J23, J24 | T28 | Publish a fully reviewed example and verify all public views | Remove each review field in turn and check all public views for leaks |
+| R28 | J23, J24 | T28 | Publish a fully reviewed example and verify all public views | Withhold approval, change the approved version, or omit a review field and verify exclusion across public views |
 | R29 | J22, J23, J24 | T29 | Advance the review clock to the cutoff and check suppression and review queue | Withdraw early and confirm alternatives survive on direct and search paths |
 | R30 | J23 | T30 | Report a broken number and check the version and reason in review | Revise the record before disposition and verify the report stays linked to the old version |
 | R31 | J17 | T31 | Complete every core task using only the keyboard and inspect focus order | Open and close filters and verify focus remains visible and can leave |
@@ -96,3 +96,18 @@ These examples include all journeys. Some journeys describe a general task that 
 | J25 | I47 | Add a proposed area with no local listing and retain broader matches | T11, T42, T43 |
 
 For the phase A pilot, repeat J03, J04, and J07 with K04 confirmed and each of K01–K04 independently missing from the reviewed materials. Check scope labels and gaps with T10 and T11. For phase B, vary K04–K07 to separate city changes from county changes. For phase C, use K08–K19 in stages, including the shared Camden name. For phase D, compare K20–K24 with K02 and check that no New Jersey content appears solely because an issue ID matches. Apply T26, T28, and T29 across phases.
+
+## Governance checks across the proposed architecture
+
+These are variations on existing checks. They do not increase the scenario count. Use controlled inputs only. Record the tested version, expected and observed visibility, and sanitized evidence. A passing behavior check cannot verify an actual provider or legal conclusion.
+
+| Policy | Task and issue | Requirements and checks | Evidence to inspect |
+| --- | --- | --- | --- |
+| [National geography](geographic-data.md) | J25 (I47) and J13 (I10) | R43 (T43) and R12 (T12) | Geographic release comparison, unresolved county choice, and separate gaps for legal and service results |
+| [Legal research](legal-research.md) | J11 (I12) and J21 (I48) | R26 (T26) and R27 (T27) | Reject a binding claim supported only by a summary. Withhold a conflicting time calculation. |
+| [Legal information](legal-information.md) | J15 (I44) and J08 (I22 and I43) | R10 (T10) and R06 (T06) | Verify scope labels when a municipal source expires and a separate issue remains supported |
+| [Resource verification](resource-verification.md) | J07 (I26) and J02 (I02) | R23 (T23) and R21 (T21) | Exclude a nearby office outside its service area. Count a shared program once and retain contact access with incomplete answers. |
+| [Editorial review](editorial-lifecycle.md) | J23 (I23) and J24 (I27) | R29 (T29) and R40 (T40) | Withdraw a broken route, retain a verified alternative, and check dependent views and staff decision history |
+| [Privacy](privacy.md) | J16 (I31) and J09 (I49) | R38 (T38) and R39 (T39) | Inspect storage and referral traffic, then clear the session while a delayed response is pending |
+
+For each variation, compare the [proposed architecture](architecture.md) with the actual point of enforcement when it exists. Check scope and withdrawal on both search and direct access. Repeat geographic cases with a recognized area outside the pilot and no approved local records.

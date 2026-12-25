@@ -31,7 +31,7 @@ Keep identifiers stable when priorities change. Record implementation evidence a
 | R07 | Ask where the rental is located | People may seek help after moving | Initial | P0 | With device location denied, select a rental state and locality manually without a street address | Proposed |
 | R08 | Resolve ambiguous locations explicitly | Place names and postal areas can overlap | Initial | P0 | For a query with 2 candidate jurisdictions, show both with their parent areas and apply neither until confirmed | Proposed |
 | R09 | Allow partial or missing locations | A tenant may know only the state | Initial | P0 | With a state alone, show only confirmed state and national matches. With no location, label national material and keep browsing available. | Proposed |
-| R10 | Separate levels of legal coverage | Local material may have narrow scope | Initial | P0 | For a covered municipality, label federal, state, county, and municipal material separately and exclude a neighboring municipality's material | Proposed |
+| R10 | Separate levels of legal coverage | Local material may have narrow scope | Initial | P0 | Label each applicable federal, state, county, or municipal source separately. Exclude neighboring material and omit inapplicable levels. | Proposed |
 | R11 | Explain gaps in geographic coverage | Missing records can look like an absence of rights | Initial | P0 | For an unsupported place, name the gap, offer broader verified help where available, and allow location changes without implying no protections exist | Proposed |
 | R12 | Match areas that cross boundaries | A city can span several counties | Later | P0 | For a city spanning 2 counties, retain citywide matches while awaiting county confirmation, then add only the selected county’s matches | Proposed |
 
@@ -62,9 +62,9 @@ Keep identifiers stable when priorities change. Record implementation evidence a
 | ID | Requirement | Rationale | Phase | Priority | Acceptance criteria | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | R25 | Explain the limits of guidance | Readers may mistake information for advice | Initial | P0 | Each guidance page and print view identifies its jurisdiction, states that it gives general information, and offers a route to individual help without predicting outcomes | Proposed |
-| R26 | Cite substantive legal claims | Readers need to verify the basis for guidance | Initial | P0 | Block publication if any claim lacks a matching jurisdiction, source title, issuing authority, official or reputable legal aid link, or review date | Proposed |
+| R26 | Cite substantive legal claims | Readers need to verify the basis for guidance | Initial | P0 | Require matching scope, title, issuer, authoritative source link, pinpoint citation, and review date for each claim. Block a binding statement without applicable primary authority. | Proposed |
 | R27 | Withhold unsupported time limits | A guessed date could mislead a tenant | Initial | P0 | For missing or conflicting timing sources, show no calculated deadline and offer a verified court or legal aid contact when available | Proposed |
-| R28 | Require verification before publication | Unchecked listings can waste scarce time | Initial | P0 | Only reviewed records with a reviewer, source, review date, and next review date can appear in search, guidance, or direct public views | Proposed |
+| R28 | Require verification before publication | Unchecked listings can waste scarce time | Initial | P0 | Require current verified evidence, reviewer, source, last and next checks, and approval of the exact version across search, guidance, and direct views | Proposed |
 | R29 | Retire stale or disputed material | Rules and services change | Initial | P0 | At the review cutoff or on withdrawal, suppress the affected item across public views, flag it for review, and retain unrelated verified alternatives | Proposed |
 | R30 | Accept reports of outdated information | Tenants may discover a broken contact first | Later | P1 | Report a listed problem by record and reason without personal details. The reviewer sees the affected version and can record a disposition. | Proposed |
 

@@ -12,6 +12,12 @@ Recognize every county and county equivalent across all 50 states and the Distri
 
 See the [product vision](docs/product-vision.md), [scope](docs/scope.md), [roadmap](docs/roadmap.md), and [development standards](AGENTS.md).
 
+## Research and governance
+
+Use the [legal research method](docs/legal-research.md) to assess evidence and the [legal information standards](docs/legal-information.md) to decide what a tenant can see. The [resource verification framework](docs/resource-verification.md) explains how to confirm services and avoid duplicate listings. The [geographic data plan](docs/geographic-data.md) governs national recognition.
+
+The [editorial lifecycle](docs/editorial-lifecycle.md) defines approval, review, and withdrawal. The [privacy standards](docs/privacy.md) and [proposed architecture](docs/architecture.md) describe how those decisions should carry through to public and administrative tools. These policies establish procedures only. No data has been imported or verified.
+
 ## Product documentation
 
 - [Product requirements](docs/product-requirements.md) — what tenants need at launch and how the platform could expand
