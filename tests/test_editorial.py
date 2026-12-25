@@ -131,3 +131,23 @@ def test_directory(client, db, desk):
     desk("duty")
     withdraw(db, "test")
     assert client.get("/api/resources").json() == []
+
+
+def test_desk(db, desk, tmp_path, capsys):
+    from argparse import Namespace
+
+    from navigator.desk import run
+
+    file = tmp_path / "draft.json"
+    file.write_text(Guidance.model_validate(guide).model_dump_json())
+    args = Namespace(
+        action="draft", kind="guidance", key="test", version=0, reason="private note", file=file
+    )
+    run(db, args)
+    args.action = "show"
+    args.version = 1
+    with pytest.raises(PermissionError):
+        run(db, args)
+    desk("reader")
+    run(db, args)
+    assert "private note" in capsys.readouterr().out
