@@ -10,6 +10,16 @@ from .content import Content
 from .models import SourceCheck
 from .monitor import URLS
 
+MAX_AGE = timedelta(hours=48)
+
+
+def check_status(latest: SourceCheck | None, now: datetime) -> str:
+    if latest is None:
+        return "pending"
+    if latest.outcome != "unavailable" and now - latest.observed > MAX_AGE:
+        return "stale"
+    return latest.outcome
+
 
 def observations(db: Session) -> dict[str, tuple[SourceCheck, datetime | None]]:
     changes = dict(
@@ -43,7 +53,7 @@ def validate_sources(
         latest, changed = checks[url]
         if (
             latest.digest is None
-            or now - latest.observed > timedelta(hours=48)
+            or check_status(latest, now) == "stale"
             or (changed and source.retrieved <= changed)
         ):
             raise ValueError("Source needs reassessment")

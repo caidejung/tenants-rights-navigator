@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Annotated, Literal
 from urllib.parse import urldefrag
 
@@ -15,7 +15,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 
 from .content import Citation, Guidance, Offering, Office
 from .db import session
-from .dependencies import observations
+from .dependencies import check_status, observations
 from .editorial import lock
 from .intake import Key
 from .models import (
@@ -250,6 +250,7 @@ class SourcePage(BaseModel):
 
 @app.get("/api/sources")
 def sources(db: DB) -> list[SourcePage]:
+    now = datetime.now(UTC)
     checks = observations(db)
     result = []
     for ref in (*INDEX, *HUD):
@@ -259,8 +260,8 @@ def sources(db: DB) -> list[SourcePage]:
             SourcePage(
                 reference=ref,
                 observed=check.observed if check else None,
-                outcome=check.outcome if check else "manual",
-                currency=check.currency if check else None,
+                outcome=check_status(check, now) if ref in INDEX else "manual",
+                currency=check.currency if check and check_status(check, now) != "stale" else None,
                 last_change=change,
             )
         )

@@ -78,3 +78,32 @@ def test_pdf_download_bound(monkeypatch):
     publisher.size = monitor.MAX_BYTES + 1
     with pytest.raises(ValueError):
         monitor.observe(url)
+
+
+def test_source_alerts_persist_after_success(db, client):
+    from datetime import UTC, datetime, timedelta
+
+    from sqlalchemy import update
+
+    from navigator.models import SourceCheck
+    from navigator.monitor import URLS, record
+    from navigator.source_report import alerts
+
+    url = URLS[0]
+    start = datetime.now(UTC)
+    assert f"pending {url}" in alerts(db, start, start)
+    for result in ["baseline", "revision", "revision"]:
+        record(db, url, (result, "publisher note"))
+    now = datetime.now(UTC)
+    assert any(s.startswith("changed") and url in s for s in alerts(db, now, start))
+    assert f"stale {url}" in alerts(db, now + timedelta(days=3), start)
+    db.execute(
+        update(SourceCheck)
+        .where(SourceCheck.url == url)
+        .values(observed=SourceCheck.observed - timedelta(days=3))
+    )
+    page = next(
+        row for row in client.get("/api/sources").json() if row["reference"]["url"].startswith(url)
+    )
+    assert page["outcome"] == "stale"
+    assert page["currency"] is None
