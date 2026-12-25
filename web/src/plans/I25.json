@@ -1,0 +1,9 @@
+{
+  "prepare": "Note how long the noise lasts, when it occurs, and which rooms it affects.",
+  "missing": "If the source is unclear, describe the sound without guessing who caused it.",
+  "questions": [
+    "What options exist for raising the problem in writing?",
+    "Could mediation or a maintenance check help with this kind of disturbance?"
+  ],
+  "followUp": { "if": "Does the sound seem to come from building equipment?", "issue": "I26" }
+}
