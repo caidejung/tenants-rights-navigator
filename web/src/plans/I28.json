@@ -1,0 +1,9 @@
+{
+  "prepare": "List the concerns by room and separate problems in shared spaces from those inside the unit.",
+  "missing": "If there’s no report yet, describe what you hope an inspector can check.",
+  "questions": [
+    "Which office handles inspections for this rental?",
+    "How can I ask about privacy, access, and getting a copy of the findings?"
+  ],
+  "followUp": { "if": "Are you worried about pressure after reporting a problem?", "issue": "I43" }
+}
