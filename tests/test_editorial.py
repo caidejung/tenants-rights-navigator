@@ -99,3 +99,15 @@ def test_retracted_versions(db, desk, event):
         desk("duty")
         decide(db, "guidance", "test", 1, event, "test")
     assert list(visible(db, "guidance")) == []
+
+
+def test_explanation(client, db, desk):
+    draft(db, "test", 0, Guidance.model_validate(guide), "private reason")
+    assert client.get("/api/guidance").json() == []
+    publish(db, desk)
+    response = client.get("/api/guidance")
+    (row,) = response.json()
+    assert row["sources"][0]["pinpoint"] == "TEST"
+    assert row["area"] == "US" and row["version"] == 1
+    assert "author" not in row and "private reason" not in response.text
+    assert client.post("/api/guidance", json={}).status_code == 405

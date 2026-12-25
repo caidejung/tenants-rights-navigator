@@ -10,6 +10,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
+from .content import Guidance
 from .db import session
 from .models import (
     Area,
@@ -24,6 +25,7 @@ from .models import (
     Review,
     ServiceArea,
 )
+from .publication import visible
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 DB = Annotated[Session, Depends(session)]
@@ -192,3 +194,25 @@ def resources(db: DB) -> list[Resource]:
             )
         )
     return result
+
+
+class Explanation(Guidance):
+    key: str
+    version: int
+    checked_at: datetime
+    expires_at: datetime
+
+
+@app.get("/api/guidance")
+def guidance(db: DB) -> list[Explanation]:
+    return [
+        Explanation(
+            **item.model_dump(),
+            key=row.key,
+            version=row.version,
+            checked_at=check.at,
+            expires_at=check.due,
+        )
+        for row, item, check in visible(db, "guidance")
+        if isinstance(item, Guidance) and check.due
+    ]
