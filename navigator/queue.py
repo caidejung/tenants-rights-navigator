@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .db import engine
+from .dependencies import observations, validate_sources
 from .editorial import check_scope, decode, history
 from .models import Edition
 from .staff import require
@@ -19,6 +20,7 @@ def register(db: Session, now: datetime) -> list[tuple[str, str, str, int, str]]
         .order_by(Edition.kind, Edition.key, Edition.version.desc())
     )
     result = []
+    checks = observations(db)
     for row in rows:
         events = history(db, row)
         due = events["verify"].due if "verify" in events else None
@@ -34,6 +36,7 @@ def register(db: Session, now: datetime) -> list[tuple[str, str, str, int, str]]
             )
             try:
                 check_scope(db, row.key, decode.validate_python(row.payload))
+                validate_sources(decode.validate_python(row.payload), checks, now)
             except ValueError:
                 status = "blocked"
         result.append(

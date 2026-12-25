@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .content import Content, Guidance, Offering, validate_window
+from .dependencies import observations, validate_sources
 from .intake import Key
 from .models import Area, Decision, Edition, Issue, Program, Release
 from .staff import require
@@ -129,6 +130,7 @@ def decide(
         if row.author == actor:
             raise PermissionError("Independent decision required")
         check_scope(db, key, item)
+        validate_sources(item, observations(db), now)
         if due:
             if due.tzinfo is None:
                 raise ValueError("Missing time zone")

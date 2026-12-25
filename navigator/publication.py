@@ -7,6 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .content import Content, validate_window
+from .dependencies import observations, validate_sources
 from .editorial import check_scope, decode
 from .models import Decision, Edition
 
@@ -39,6 +40,7 @@ def visible(
     for row, event in db.execute(rows):
         groups.setdefault(row, {})[event.action] = event
     now = publication_time(db)
+    checks = observations(db)
     for row, events in groups.items():
         if set(events) != {"verify", "approve", "publish"}:
             continue
@@ -59,6 +61,7 @@ def visible(
             if item.kind != kind:
                 continue
             validate_window(item, check.at, check.due)
+            validate_sources(item, checks, now)
             check_scope(db, row.key, item)
         except ValueError:
             continue

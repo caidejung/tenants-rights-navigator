@@ -235,3 +235,25 @@ def test_lock_is_per_record_and_released_on_rollback():
         assert available("program")
         first.rollback()
         assert available("guidance")
+
+
+def test_changed_dependency_does_not_restore_on_repeat_poll(db, client, desk):
+    from test_content import source
+
+    from navigator.monitor import record
+    from navigator.references import INDEX
+
+    url = INDEX[0].url.split("#")[0]
+    record(db, url, ("old", None))
+    draft(
+        db,
+        "test",
+        0,
+        Guidance.model_validate(guide | dict(sources=[source | dict(url=INDEX[0].url)])),
+        "test",
+    )
+    publish(db, desk)
+    assert client.get("/api/guidance").json()
+    record(db, url, ("new", None))
+    record(db, url, ("new", None))
+    assert not client.get("/api/guidance").json()
