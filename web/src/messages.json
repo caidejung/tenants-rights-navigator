@@ -209,5 +209,26 @@
   ],
   "Lease renewals": ["Renovación del contrato", "Renouvellement du bail", "续租"],
   "Eviction notices": ["Avisos de desalojo", "Avis d’expulsion", "驱逐通知"],
-  "Landlord entry": ["Entrada del propietario", "Accès du propriétaire", "房东入户"]
+  "Landlord entry": ["Entrada del propietario", "Accès du propriétaire", "房东入户"],
+  "Search issues": ["Buscar problemas", "Rechercher un sujet", "搜索问题"],
+  "Category": ["Categoría", "Catégorie", "类别"],
+  "All categories": ["Todas las categorías", "Toutes les catégories", "全部类别"],
+  "Clear filters": ["Quitar filtros", "Effacer les filtres", "清除筛选"],
+  "Try a different word or choose all categories.": [
+    "Prueba otra palabra o selecciona todas las categorías.",
+    "Essayez un autre mot ou toutes les catégories.",
+    "试试其他词，或选择全部类别。"
+  ],
+  "Explore this issue": ["Ver este problema", "Explorer ce sujet", "查看此问题"],
+  "Find a topic by describing what happened. Try “no heat” or “rent increase.” Leave out names and addresses.": [
+    "Describe lo que pasó. Prueba “sin calefacción” o “aumento de renta”. No incluyas nombres ni direcciones.",
+    "Décrivez le problème. Essayez « sans chauffage » ou « hausse de loyer ». Évitez les noms et les adresses.",
+    "输入问题关键词，例如“暖气”或“涨租”。请勿填写姓名和地址。"
+  ],
+  "issue found": ["problema encontrado", "sujet trouvé", "个匹配问题"],
+  "issues found": ["problemas encontrados", "sujets trouvés", "个匹配问题"],
+  "no heat": ["sin calefacción", "sans chauffage", "暖气"],
+  "rent increase": ["aumento de renta", "hausse de loyer", "涨租"],
+  "mold": ["moho", "moisissures", "发霉"],
+  "deposit refund": ["devolución de fianza", "remboursement caution", "退还押金"]
 }

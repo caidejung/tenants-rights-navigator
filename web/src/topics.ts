@@ -11,6 +11,7 @@ export function localTopic(topic: Topic, lang: Language): Topic {
     : topic.group
   return {
     ...topic,
+    groupKey: topic.group,
     title: label?.split("/")[0] ?? topic.title,
     group,
     terms: [...topic.terms, topic.title, ...phrases],

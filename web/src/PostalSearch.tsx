@@ -58,7 +58,7 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
           />
         </span>
       </label>
-      <p className="small" role="status" id={id}>
+      <p className="small" role={code ? "status" : undefined} id={id}>
         {invalid
           ? t("Enter 5 digits, including any leading zeros.")
           : !complete

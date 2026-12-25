@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from "react"
 export interface Topic {
   code: string
   group: string
+  groupKey?: string
   title: string
   description: string
   example: string

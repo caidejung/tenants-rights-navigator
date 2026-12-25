@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { useState } from "react"
 import { ChevronDown, Search } from "lucide-react"
 import type { Choices } from "./Choices"
@@ -5,21 +6,23 @@ import { findTopics } from "./filter"
 import { Status } from "./ui"
 
 export function Library({ choices }: { choices: Choices }) {
+  const { lang, t } = useText()
   const { data, failed, retry } = choices.topics
   const [query, search] = useState(""),
     [group, filter] = useState("")
-  const topics = findTopics(data ?? [], query).filter((t) => !group || t.group === group)
-  const groups = Array.from(new Set(data?.map((t) => t.group)))
+  const topics = findTopics(data ?? [], query).filter((t) => !group || t.groupKey === group)
+  const groups = [...new Map(data?.map((topic) => [topic.groupKey, topic.group])).entries()]
   return (
     <div className="wrap page">
-      <h1>Issue library</h1>
+      <h1>{t("Issue library")}</h1>
       <p>
-        Find a topic by describing what happened. Try “no heat” or “rent increase.” Leave out names
-        and addresses.
+        {t(
+          "Find a topic by describing what happened. Try “no heat” or “rent increase.” Leave out names and addresses.",
+        )}
       </p>
       <div className="fields">
         <label>
-          Search issues
+          {t("Search issues")}
           <div className="input">
             <Search aria-hidden="true" />
             <input
@@ -31,22 +34,33 @@ export function Library({ choices }: { choices: Choices }) {
           </div>
         </label>
         <label>
-          Category
+          {t("Category")}
           <select value={group} onChange={(e) => filter(e.target.value)}>
-            <option value="">All categories</option>
-            {groups.map((g) => (
-              <option key={g}>{g}</option>
+            <option value="">{t("All categories")}</option>
+            {groups.map(([key, g]) => (
+              <option key={key} value={key}>
+                {g}
+              </option>
             ))}
           </select>
         </label>
       </div>
+      {!query && !group && (
+        <div className="examples">
+          {[t("no heat"), t("rent increase"), t("mold"), t("deposit refund")].map((phrase) => (
+            <button key={phrase} onClick={() => search(phrase)}>
+              {phrase}
+            </button>
+          ))}
+        </div>
+      )}
       {!data ? (
         <Status label="rental issues" failed={failed} retry={retry} />
       ) : (
         <>
           <div className="row">
             <span role="status">
-              {topics.length} {topics.length === 1 ? "issue" : "issues"} found
+              {topics.length} {topics.length === 1 ? t("issue found") : t("issues found")}
             </span>
             <button
               className="text-link"
@@ -55,15 +69,15 @@ export function Library({ choices }: { choices: Choices }) {
                 filter("")
               }}
             >
-              Clear filters
+              {t("Clear filters")}
             </button>
           </div>
-          {!topics.length && <p>Try a different word or choose all categories.</p>}
-          {groups.map((g) => {
+          {!topics.length && <p>{t("Try a different word or choose all categories.")}</p>}
+          {groups.map(([key, g]) => {
             const matches = topics.filter((t) => t.group === g)
             return (
               matches.length > 0 && (
-                <section key={g} className="group">
+                <section key={key} className="group">
                   <h2>{g}</h2>
                   {matches.map((topic) => (
                     <details key={topic.code}>
@@ -71,14 +85,20 @@ export function Library({ choices }: { choices: Choices }) {
                         {topic.title}
                         <ChevronDown aria-hidden="true" />
                       </summary>
-                      <p>{topic.description}</p>
-                      <p>You might search for “{topic.example}”</p>
+                      {lang === "en" ? (
+                        <>
+                          <p>{topic.description}</p>
+                          <p>You might search for “{topic.example}”</p>
+                        </>
+                      ) : (
+                        <p lang="en">{topic.description}</p>
+                      )}
                       <a
                         href="#navigator"
                         className="text-link"
                         onClick={() => choices.setIssue(topic.code)}
                       >
-                        Explore this issue →
+                        {t("Explore this issue")} →
                       </a>
                     </details>
                   ))}
