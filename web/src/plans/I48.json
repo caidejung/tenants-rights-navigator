@@ -1,0 +1,9 @@
+{
+  "prepare": "Look for the sender, the reason given, and every date shown. Seek individual help promptly to understand the notice.",
+  "missing": "If you don’t have a copy, describe how you received the message and any words you remember.",
+  "questions": [
+    "How can I tell whether a court is involved?",
+    "Which dates need immediate attention, and where can I confirm them?"
+  ],
+  "followUp": { "if": "Do you also have court papers?", "issue": "I52" }
+}
