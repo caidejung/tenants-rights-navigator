@@ -1,0 +1,153 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f6f5ea;
+  border-bottom: 1px solid #dfdfd1;
+}
+.intro {
+  max-width: 622px;
+  padding: 56px 0 58px;
+  position: relative;
+}
+.intro h1 {
+  font-weight: 570;
+  font-size: clamp(2.4rem, 5vw, 3.65rem);
+  letter-spacing: -0.048em;
+  line-height: 1.04;
+}
+.intro em {
+  color: var(--teal);
+  font-style: normal;
+}
+.intro p {
+  font-size: 1.15rem;
+  margin: 20px 0 28px;
+  max-width: 46ch;
+  line-height: 1.44;
+}
+.start {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.actions .primary {
+  gap: 20px;
+  padding-inline: 26px;
+}
+.actions span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.common {
+  padding-block: 44px;
+}
+.common .row {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 3vw;
+}
+.links a {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  border-top: 1px solid var(--rule);
+  text-decoration: none;
+  padding: 19px 0;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.links a:hover {
+  color: var(--teal);
+  text-decoration: underline;
+}
+.links span {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--mint);
+  color: var(--teal);
+}
+.links a > svg {
+  margin-left: auto;
+  color: var(--teal);
+}
+.support {
+  padding: 26px 32px;
+  background: #edf4ef;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 48px;
+  flex-wrap: wrap;
+}
+.support h2 {
+  font-size: 1.25rem;
+}
+.support .text-link {
+  margin-left: auto;
+}
+@media (max-width: 1000px) {
+  .links {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .intro {
+    max-width: 560px;
+  }
+}
+@media (max-width: 700px) {
+  .links,
+  .start {
+    grid-template-columns: 1fr;
+  }
+  .links a {
+    padding: 12px 0;
+  }
+  .common {
+    padding: 28px 0;
+  }
+  .common .row {
+    margin-bottom: 8px;
+  }
+  .intro {
+    padding: 36px 0;
+  }
+  .intro p {
+    font-size: 1.03rem;
+  }
+  .actions {
+    gap: 14px;
+  }
+  .actions .primary {
+    width: 100%;
+  }
+  .actions span {
+    margin: auto;
+  }
+  .support {
+    padding: 20px;
+  }
+  .support .text-link {
+    margin-left: 0;
+  }
+}

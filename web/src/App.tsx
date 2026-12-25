@@ -4,7 +4,8 @@ import { Navigator } from "./Navigator"
 import { Library } from "./Library"
 import { useEffect, useState } from "react"
 import { LifeBuoy } from "lucide-react"
-import { NationalLinks, Urgent } from "./ui"
+import { Home } from "./Home"
+import { Urgent } from "./ui"
 
 function Brand() {
   return (
@@ -88,10 +89,7 @@ export function App() {
         ) : page === "issues" ? (
           <Library choices={choices} />
         ) : (
-          <div className="wrap page">
-            <h1>Find help with your rental</h1>
-            <NationalLinks />
-          </div>
+          <Home choices={choices} />
         )}
       </main>
       <footer>
