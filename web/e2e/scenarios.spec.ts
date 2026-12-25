@@ -139,3 +139,16 @@ test("J10 Relax a service filter without dropping the rental county or utility t
   await expect(page.getByLabel("Rental issue")).toHaveValue("I07")
   await expect(page.getByRole("heading", { name: /Essex County/ })).toBeVisible()
 })
+
+test("J11 Preserve individual help when sublet guidance cannot load", async ({ page }) => {
+  await page.route("**/api/guidance", (r) => r.abort())
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I12")
+  await expect(page.getByText(/couldn’t load guidance/)).toBeVisible()
+  await expect(page.getByText(/difference between a sublet/)).toBeVisible()
+  await expect(page.getByRole("link", { name: /Find legal aid/ })).toHaveAttribute(
+    "rel",
+    "noreferrer",
+  )
+  await expect(page.getByText(/haven’t verified/)).toHaveCount(0)
+})
