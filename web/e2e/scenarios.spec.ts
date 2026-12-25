@@ -18,3 +18,22 @@ test("J01 Recover a filtered phone referral after a connection failure", async (
   await expect(page.getByRole("link", { name: /Call/ })).toBeVisible()
   await expect(page.getByRole("combobox", { name: "Service" })).toHaveValue("TEST SERVICE")
 })
+
+test("J02 Keep optional screening answers out of requests and browser storage", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, eligibility: "TEST CRITERION" }] }),
+  )
+  await page.goto("/#resources", { waitUntil: "networkidle" })
+  const outgoing: string[] = []
+  page.on("request", (r) => outgoing.push(r.url()))
+  await page.getByText(/Compare the criteria/).click()
+  await page.getByLabel(/Do these terms/).selectOption("unsure")
+  await expect(page.getByText(/eligibility is unclear/)).toBeVisible()
+  await expect(page.getByText("Contact the program online")).toHaveAttribute("href", item.intake)
+  expect(outgoing).toEqual([])
+  expect(await page.evaluate(() => JSON.stringify([localStorage, sessionStorage]))).not.toContain(
+    "unsure",
+  )
+})
