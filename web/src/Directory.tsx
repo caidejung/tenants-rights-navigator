@@ -145,7 +145,7 @@ export function Directory({ choices }: { choices: Choices }) {
           )}
         </section>
         <div className="result">
-          <NationalLinks query={query} />
+          <NationalLinks selected={choices.selected} query={query} />
           <Sources choices={choices} />
         </div>
       </div>

@@ -64,7 +64,7 @@ export function Navigator({ choices }: { choices: Choices }) {
           </a>
         </section>
         <div className="result">
-          <NationalLinks />
+          <NationalLinks selected={choices.selected} />
           <Sources choices={choices} />
         </div>
       </div>

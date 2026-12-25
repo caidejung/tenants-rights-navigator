@@ -19,3 +19,14 @@ test("tenant guide can be read in Spanish and printed", async ({ page }) => {
   await page.emulateMedia({ media: "print" })
   await expect(page.getByText(/¿Necesitas alojamiento/)).toBeVisible()
 })
+
+test("tenant tasks bring matching national help to the top", async ({ page }) => {
+  await page.goto("/#resources")
+  await page.getByLabel("Rental issue").selectOption("I07")
+  await expect(page.locator(".national a").first()).toHaveAttribute(
+    "href",
+    "https://www.usa.gov/help-with-energy-bills",
+  )
+  await page.getByLabel("Rental issue").selectOption("I39")
+  await expect(page.locator(".national a").first()).toContainText("Report housing discrimination")
+})

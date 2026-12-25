@@ -77,27 +77,70 @@ export function External({ href, children }: { href: string; children: ReactNode
 }
 const startingPoints = [
   {
+    issues:
+      "I08 I09 I10 I11 I12 I13 I14 I15 I16 I17 I18 I31 I34 I43 I45 I47 I48 I49 I51 I52 I53 I54 I55 I56",
     href: "https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help",
     label: "Find legal aid · Legal Services Corporation",
     terms: "lawyer attorney eviction notice court help lsc",
   },
   {
+    issues: "I02 I03",
     href: "https://www.usa.gov/emergency-pay-rent",
     label: "Help paying rent · USA.gov",
     terms: "rent assistance back rent payment financial aid",
   },
   {
+    issues: "I01 I04 I05 I19 I20 I21 I22 I23 I24 I25 I26 I27 I28 I29 I30 I32 I33 I44",
     href: "https://www.usa.gov/tenant-rights",
     label: "Landlord complaints · USA.gov",
     terms: "rental dispute tenant rights maintenance repairs",
   },
   {
+    issues: "I49 I50",
     href: "https://www.usa.gov/emergency-housing",
     label: "Emergency housing · USA.gov",
     terms: "shelter homeless 211 immediate help",
   },
+  {
+    issues: "I06 I07 I19 I33",
+    label: "Energy bills and utility shutoffs · USA.gov",
+    terms: "electricity gas heat LIHEAP energy utilities bills heating cooling".toLowerCase(),
+    href: "https://www.usa.gov/help-with-energy-bills",
+  },
+  {
+    issues: "I35 I36 I37 I38 I39 I40 I41 I42 I43",
+    label: "Report housing discrimination · HUD",
+    terms: "bias disability accommodation animal housing discrimination complaint",
+    href: "https://www.hud.gov/program_offices/fair_housing_equal_opp/online-complaint",
+  },
+  {
+    issues: "I37 I46",
+    label: "Housing vouchers · USA.gov",
+    terms: "section 8 subsidy income benefits voucher",
+    href: "https://www.usa.gov/housing-voucher-section-8",
+  },
+  {
+    issues: "I46",
+    label: "Public housing · USA.gov",
+    terms: "housing authority local public housing office",
+    href: "https://www.usa.gov/public-housing",
+  },
+  {
+    issues: "I48 I49 I52 I53 I54 I56",
+    label: "Avoid eviction · USA.gov",
+    terms: "court notice case hearing eviction deadline",
+    href: "https://www.usa.gov/avoid-eviction",
+  },
 ]
-export function NationalLinks({ query = "" }: { query?: string }) {
+export function NationalLinks({
+  query = "",
+  selected = [],
+}: {
+  query?: string
+  selected?: string[]
+}) {
+  const priority = (issues: string) =>
+    Number(issues.split(" ").some((code) => selected.includes(code)))
   const words = query.toLowerCase().trim().split(/\s+/)
   const matches = startingPoints.filter(({ label, terms }) =>
     words.every((w) => (label.toLowerCase() + " " + terms).includes(w)),
@@ -120,11 +163,13 @@ export function NationalLinks({ query = "" }: { query?: string }) {
             : "No matching national links. Showing all starting points."}
         </p>
       )}
-      {(filtered ? matches : startingPoints).map((link) => (
-        <External key={link.href} href={link.href}>
-          {link.label}
-        </External>
-      ))}
+      {[...(filtered ? matches : startingPoints)]
+        .sort((a, b) => priority(b.issues) - priority(a.issues))
+        .map((link) => (
+          <External key={link.href} href={link.href}>
+            {link.label}
+          </External>
+        ))}
     </section>
   )
 }
