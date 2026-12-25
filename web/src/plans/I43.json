@@ -1,0 +1,9 @@
+{
+  "prepare": "Make a private timeline of your request, the response, and any later changes to rent, access, or services.",
+  "missing": "If the complaint was verbal, recall who heard it without entering names here.",
+  "questions": [
+    "What would help distinguish a routine change from possible retaliation?",
+    "How can I seek help if the original problem is still unresolved?"
+  ],
+  "followUp": { "if": "Has anyone pressured or threatened you?", "issue": "I31" }
+}
