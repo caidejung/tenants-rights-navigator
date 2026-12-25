@@ -1,0 +1,9 @@
+{
+  "prepare": "Find the original deposit receipt and any messages naming a new owner or manager.",
+  "missing": "If the receipt is missing, look for the deposit amount in your move-in agreement.",
+  "questions": [
+    "How can I confirm who currently holds the deposit?",
+    "What records can help me track a transfer?"
+  ],
+  "followUp": { "if": "Have you moved out without a refund?", "issue": "I17" }
+}
