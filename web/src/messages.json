@@ -704,5 +704,63 @@
     "No se pudo enviar el informe. Inténtalo más tarde.",
     "Échec de l’envoi. Réessayez plus tard.",
     "发送报告失败。请稍后再试。"
+  ],
+  "Distance unavailable": ["Distancia desconocida", "Distance inconnue", "距离未知"],
+  "Matching issues": ["Problemas relacionados", "Sujets correspondants", "匹配问题"],
+  "Rental issues": ["Problemas de alquiler", "Problèmes de location", "租房问题"],
+  "Check with the provider": ["Consulta al proveedor", "Demandez au service", "请咨询服务机构"],
+  "Check with provider": ["Consultar al proveedor", "Demander au service", "请咨询机构"],
+  "How to ask for help": ["Cómo pedir ayuda", "Comment demander de l’aide", "如何求助"],
+  "Contact the program online": [
+    "Contactar al programa en línea",
+    "Contacter le service en ligne",
+    "在线联系"
+  ],
+  "Ask about current availability. A listing doesn’t guarantee help.": [
+    "Pregunta por la disponibilidad. Una entrada no garantiza ayuda.",
+    "Demandez les disponibilités. Cette fiche ne garantit aucune aide.",
+    "请确认当前名额。列出服务不代表一定能获得援助。"
+  ],
+  "Organization website": ["Sitio de la organización", "Site de l’organisme", "机构网站"],
+  "Open this version to share": [
+    "Abrir esta versión para compartirla",
+    "Ouvrir cette version pour la partager",
+    "打开此版本以分享"
+  ],
+  "Check the service area and criteria before contacting this program.": [
+    "Confirma la zona y los requisitos antes de contactar al programa.",
+    "Vérifiez la zone et les critères avant de contacter le service.",
+    "联系前请确认服务范围和申请条件。"
+  ],
+  "This version is unavailable. Check the directory for current alternatives.": [
+    "Esta versión no está disponible. Consulta otras opciones en el directorio.",
+    "Cette version est indisponible. Consultez l’annuaire pour d’autres possibilités.",
+    "此版本不可用。请在目录中查找其他服务。"
+  ],
+  "Open resource directory": ["Abrir el directorio", "Ouvrir l’annuaire", "打开援助目录"],
+  "Estimated distance from the selected place reference point": [
+    "Distancia estimada desde el punto de referencia",
+    "Distance estimée depuis le point de référence",
+    "距所选地区参考点的估计距离"
+  ],
+  "Call": ["Llamar", "Appeler", "致电"],
+  "Service area": ["Zona de servicio", "Zone desservie", "服务范围"],
+  "Cost": ["Costo", "Coût", "费用"],
+  "Limits": ["Límites", "Restrictions", "限制"],
+  "Languages": ["Idiomas", "Langues", "语言"],
+  "Access options": ["Accesibilidad", "Accessibilité", "无障碍服务"],
+  "In person": ["En persona", "Sur place", "现场地址"],
+  "Reviewed": ["Revisado el", "Vérifié le", "审核日期"],
+  "Check again by": ["Próxima revisión antes del", "À revérifier avant le", "下次检查截止日期"],
+  "Federal": ["Federal", "Fédéral", "联邦"],
+  "City or place": ["Ciudad o localidad", "Ville ou localité", "城市或地区"],
+  "When this applies": ["Cuándo se aplica", "Conditions d’application", "适用范围"],
+  "Exceptions": ["Excepciones", "Exceptions", "例外"],
+  "Possible next step": ["Posible paso siguiente", "Prochaine démarche possible", "可能的下一步"],
+  "Effective from": ["En vigor desde", "En vigueur depuis le", "生效日期"],
+  "Earlier events may follow different rules.": [
+    "Para hechos anteriores podrían regir otras normas.",
+    "Les faits antérieurs peuvent relever d’autres règles.",
+    "之前的情况可能适用其他规定。"
   ]
 }

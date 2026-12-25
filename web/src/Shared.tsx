@@ -1,8 +1,10 @@
+import { useText } from "./language"
 import type { Choices } from "./Choices"
 import { usePublication } from "./data"
 import { Referral } from "./Referral"
 import { NationalLinks, Status } from "./ui"
 export function Shared({ choices, reference }: { choices: Choices; reference: string }) {
+  const { t } = useText()
   const feed = usePublication("resources")
   const row = feed.data?.find(
     (r) =>
@@ -15,8 +17,8 @@ export function Shared({ choices, reference }: { choices: Choices; reference: st
   )
   return (
     <div className="wrap page">
-      <h1>Shared referral</h1>
-      <p>Check the service area and criteria before contacting this program.</p>
+      <h1>{t("Shared referral")}</h1>
+      <p>{t("Check the service area and criteria before contacting this program.")}</p>
       <div className="columns">
         <section className="result">
           {!feed.data ? (
@@ -33,11 +35,11 @@ export function Shared({ choices, reference }: { choices: Choices; reference: st
             />
           ) : (
             <p role="status">
-              This version is unavailable. Check the directory for current alternatives.
+              {t("This version is unavailable. Check the directory for current alternatives.")}
             </p>
           )}
           <a className="primary" href="#resources">
-            Open resource directory
+            {t("Open resource directory")}
           </a>
         </section>
         <NationalLinks />

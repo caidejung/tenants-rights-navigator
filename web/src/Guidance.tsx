@@ -37,34 +37,36 @@ export function Guidance({
       {rows.map((r) => {
         const label =
           r.area === "US"
-            ? "Federal"
+            ? t("Federal")
             : r.area === state
-              ? "State or district"
+              ? t("State or district")
               : r.area === choices.city
-                ? "City or place"
-                : "County or equivalent"
+                ? t("City or place")
+                : t("County or equivalent")
         const area = places.data?.areas.find((a) => a.code === r.area)
         return (
-          <article className="explanation" lang="en" key={r.key + "/" + r.version}>
+          <article className="explanation" key={r.key + "/" + r.version}>
             <h3>
               {label} ·{" "}
               {area?.name ??
                 choices.cityList.find((c) => c.code === r.area)?.name ??
                 "United States"}
             </h3>
-            <p>{r.statement}</p>
             <p>
-              <strong>When this applies</strong> — {r.conditions}
+              <span lang="en">{r.statement}</span>
             </p>
             <p>
-              <strong>Exceptions</strong> — {r.exceptions}
+              <strong>{t("When this applies")}</strong> — <span lang="en">{r.conditions}</span>
             </p>
             <p>
-              <strong>Possible next step</strong> — {r.next_step}
+              <strong>{t("Exceptions")}</strong> — <span lang="en">{r.exceptions}</span>
             </p>
             <p>
-              Effective from {utcDate(r.effective)} (UTC). Earlier events may follow different
-              rules.
+              <strong>{t("Possible next step")}</strong> — <span lang="en">{r.next_step}</span>
+            </p>
+            <p>
+              {t("Effective from")} {utcDate(r.effective)} (UTC).{" "}
+              {t("Earlier events may follow different rules.")}
             </p>
             <Evidence record={r} />
             <Report record={r} kind="guidance" />
@@ -81,8 +83,9 @@ export function Guidance({
       )}
       {rows.length > 0 && (
         <p>
-          General information only. A legal adviser can help you check which rules apply, including
-          local rules we haven’t reviewed.
+          {t(
+            "General information only. For advice about your situation, speak with a qualified legal professional.",
+          )}
         </p>
       )}
     </>
