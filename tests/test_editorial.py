@@ -111,3 +111,22 @@ def test_explanation(client, db, desk):
     assert row["area"] == "US" and row["version"] == 1
     assert "author" not in row and "private reason" not in response.text
     assert client.post("/api/guidance", json={}).status_code == 405
+
+
+def test_directory(client, db, desk):
+    from test_content import offering
+
+    from navigator.content import Offering
+    from navigator.intake import submit, withdraw
+
+    item = Offering.model_validate(offering)
+    submit(db, item.entry)
+    draft(db, "test", 0, item, "private draft")
+    publish(db, desk, "program")
+    response = client.get("/api/resources")
+    (row,) = response.json()
+    assert row["areas"] == ["11"] and row["issues"] == ["I17"]
+    assert row["eligibility"] is None and row["phone"] is None
+    assert "private draft" not in response.text
+    withdraw(db, "test")
+    assert client.get("/api/resources").json() == []

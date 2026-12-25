@@ -4,13 +4,13 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, HttpUrl, ValidationError
-from sqlalchemy import and_, func, select, text
+from pydantic import BaseModel, HttpUrl
+from sqlalchemy import select, text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
-from .content import Guidance
+from .content import Citation, Guidance, Offering
 from .db import session
 from .models import (
     Area,
@@ -18,12 +18,7 @@ from .models import (
     IssueGroup,
     IssueLink,
     IssueTerm,
-    Organization,
-    Program,
-    ProgramIssue,
     Release,
-    Review,
-    ServiceArea,
 )
 from .publication import visible
 
@@ -135,65 +130,48 @@ class Resource(BaseModel):
     issues: list[str]
     areas: list[str]
 
+    key: str
+    version: int
+    edition: str
+    expires_at: datetime
+    instructions: str
+    phone: str | None
+    visit: str | None
+    languages: list[str]
+    access: list[str]
+    cost: str
+    exclusions: str
+    sources: list[Citation]
+
 
 @app.get("/api/resources")
 def resources(db: DB) -> list[Resource]:
-    latest = (
-        select(Review.program, func.max(Review.checked_at).label("at"))
-        .group_by(Review.program)
-        .subquery()
-    )
-    query = (
-        select(
-            Program,
-            Organization,
-            Review,
-            func.array_agg(ProgramIssue.issue.distinct()),
-            func.array_agg(ServiceArea.code.distinct()),
-        )
-        .join(Organization, Organization.key == Program.operator)
-        .join(latest, latest.c.program == Program.key)
-        .join(Review, and_(Review.program == Program.key, Review.checked_at == latest.c.at))
-        .join(ProgramIssue, ProgramIssue.program == Program.key)
-        .join(ServiceArea, ServiceArea.program == Program.key)
-        .join(Release, Release.edition == ServiceArea.edition)
-        .where(
-            Release.active,
-            Program.withdrawn_at.is_(None),
-            Review.disposition == "approved",
-            Review.checked_at <= func.now(),
-            Review.expires_at > func.now(),
-        )
-        .group_by(Program.key, Organization.key, Review.program, Review.checked_at)
-        .order_by(Program.title, Program.key)
-    )
     result = []
-    for program, operator, review, topics, areas in db.execute(query):
-        try:
-            links = [
-                HttpUrl(value)
-                for value in (operator.website, program.intake_url, program.evidence_url)
-            ]
-        except ValidationError:
+    for row, item, check in visible(db, "program"):
+        if not isinstance(item, Offering) or not check.due:
             continue
-        if any(url.scheme != "https" or url.username or url.password for url in links):
-            continue
+        entry = item.entry
         result.append(
             Resource(
-                title=program.title,
-                organization=operator.name,
-                service=program.service,
-                description=program.description,
-                eligibility=program.eligibility,
-                website=links[0],
-                intake=links[1],
-                source=links[2],
-                checked_at=review.checked_at,
-                issues=sorted(topics),
-                areas=sorted(areas),
+                key=row.key,
+                version=row.version,
+                edition=entry.edition,
+                title=entry.title,
+                organization=entry.name,
+                service=entry.service,
+                description=entry.description,
+                eligibility=entry.eligibility,
+                website=entry.website,
+                intake=entry.intake_url,
+                source=entry.evidence_url,
+                checked_at=check.at,
+                expires_at=check.due,
+                issues=sorted(entry.issues),
+                areas=sorted(entry.areas),
+                **item.model_dump(exclude={"entry", "kind", "risk", "accepting_inquiries"}),
             )
         )
-    return result
+    return sorted(result, key=lambda r: (r.title.casefold(), r.key))
 
 
 class Explanation(Guidance):
