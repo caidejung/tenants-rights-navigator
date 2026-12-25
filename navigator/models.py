@@ -270,3 +270,16 @@ class RegisterSnapshot(Base):
     __tablename__ = "register_snapshot"
     observed: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
     documents: Mapped[list[dict[str, str]] | None] = mapped_column(JSONB(none_as_null=True))
+
+
+class PostalHint(Base):
+    """Area suggestions only. No tenant input is stored here."""
+
+    __tablename__ = "postal_hint"
+    edition: Mapped[str] = mapped_column(primary_key=True)
+    zcta: Mapped[str] = mapped_column(primary_key=True)
+    area: Mapped[str] = mapped_column(primary_key=True)
+    __table_args__ = (
+        ForeignKeyConstraint(["edition", "area"], ["area.edition", "area.code"]),
+        CheckConstraint("zcta ~ '^[0-9]{5}$'"),
+    )

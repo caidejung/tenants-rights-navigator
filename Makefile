@@ -14,6 +14,7 @@ load: migrate
 	$(PY)/python -m navigator.catalog
 	$(PY)/python -m navigator.locations --activate
 	$(PY)/python -m navigator.municipal
+	$(PY)/python -m navigator.postal
 
 api:
 	$(PY)/uvicorn navigator.api:app --host 127.0.0.1 --port 8000 --no-access-log
