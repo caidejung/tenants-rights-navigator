@@ -1,0 +1,9 @@
+{
+  "prepare": "Identify what you rent and what you own. Look for separate agreements for the home and the site.",
+  "missing": "If a bill combines charges, mark the amounts you cannot identify.",
+  "questions": [
+    "Which local rules should I check for a site rental?",
+    "Who can help me understand changes to park fees or site terms?"
+  ],
+  "followUp": { "if": "Is the site rent increasing?", "issue": "I01" }
+}
