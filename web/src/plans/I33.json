@@ -1,0 +1,9 @@
+{
+  "prepare": "Note which service stopped and any messages from management or the utility company.",
+  "missing": "If the cause is uncertain, describe the interruption without attributing it to anyone.",
+  "questions": [
+    "Who can help check the reason for the interruption promptly?",
+    "Where can I ask about restoring service while a dispute is unresolved?"
+  ],
+  "followUp": { "if": "Did the supplier also send a payment warning?", "issue": "I07" }
+}
