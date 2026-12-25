@@ -230,5 +230,96 @@
   "no heat": ["sin calefacción", "sans chauffage", "暖气"],
   "rent increase": ["aumento de renta", "hausse de loyer", "涨租"],
   "mold": ["moho", "moisissures", "发霉"],
-  "deposit refund": ["devolución de fianza", "remboursement caution", "退还押金"]
+  "deposit refund": ["devolución de fianza", "remboursement caution", "退还押金"],
+  "National starting points": ["Enlaces nacionales", "Ressources nationales", "全国求助渠道"],
+  "These links open other websites. Check availability and eligibility directly with the provider.": [
+    "Los enlaces abren otros sitios. Confirma los requisitos y la disponibilidad con cada proveedor.",
+    "Ces liens ouvrent d’autres sites. Vérifiez les conditions et les disponibilités auprès du service.",
+    "这些链接将打开其他网站。请直接向服务机构确认申请条件和名额。"
+  ],
+  "No matching national links. Showing all starting points.": [
+    "No hay coincidencias. Se muestran todos los enlaces nacionales.",
+    "Aucun résultat. Tous les liens nationaux sont affichés.",
+    "没有匹配的全国资源。以下显示全部链接。"
+  ],
+  "Urgent housing help": ["Ayuda urgente de vivienda", "Aide urgente au logement", "紧急住房援助"],
+  "call 211": ["Llamar al 211", "Appeler le 211", "拨打 211"],
+  "If you have court papers or a notice, seek individual legal help promptly. This site can’t determine your deadline.": [
+    "Si recibiste documentos judiciales o un aviso, busca asesoría legal cuanto antes. Este sitio no calcula tu plazo.",
+    "Si vous avez reçu un avis ou des documents judiciaires, consultez rapidement un juriste. Ce site ne calcule pas vos délais.",
+    "如收到法院文件或通知，请尽快寻求法律帮助。本网站无法确定你的个人期限。"
+  ],
+  "Try again": ["Reintentar", "Réessayer", "重试"],
+  "Site language": ["Idioma del sitio", "Langue du site", "网站语言"],
+  "In most U.S. areas, call 211 to ask about emergency housing.": [
+    "En la mayoría de las zonas de EE. UU., llama al 211 para preguntar por alojamiento de emergencia.",
+    "Dans la plupart des régions des États-Unis, appelez le 211 pour demander un hébergement d’urgence.",
+    "在美国大多数地区，可拨打 211 咨询紧急住宿。"
+  ],
+  "Need an interpreter? You can ask in English.": [
+    "Si necesitas interpretación, puedes decir en inglés lo siguiente.",
+    "Pour demander un interprète, vous pouvez dire en anglais la phrase suivante.",
+    "需要口译吗？可以用英语这样说。"
+  ],
+  "This section couldn’t load. Check your connection.": [
+    "No se pudo cargar esta sección. Revisa tu conexión.",
+    "Impossible de charger cette section. Vérifiez votre connexion.",
+    "无法加载此部分。请检查网络连接。"
+  ],
+  "Loading…": ["Cargando…", "Chargement…", "加载中…"],
+  "national link matches your search.": [
+    "enlace nacional coincide.",
+    "lien national trouvé.",
+    "个相关的全国链接"
+  ],
+  "national links match your search.": [
+    "enlaces nacionales coinciden.",
+    "liens nationaux trouvés.",
+    "个相关的全国链接"
+  ],
+  "Find legal aid · Legal Services Corporation": [
+    "Buscar asistencia legal · Legal Services Corporation",
+    "Trouver une aide juridique · Legal Services Corporation",
+    "查找法律援助 · Legal Services Corporation"
+  ],
+  "Help paying rent · USA.gov": [
+    "Ayuda para pagar el alquiler · USA.gov",
+    "Aide au paiement du loyer · USA.gov",
+    "房租援助 · USA.gov"
+  ],
+  "Landlord complaints · USA.gov": [
+    "Quejas contra el propietario · USA.gov",
+    "Plainte contre un propriétaire · USA.gov",
+    "投诉房东 · USA.gov"
+  ],
+  "Emergency housing · USA.gov": [
+    "Alojamiento de emergencia · USA.gov",
+    "Hébergement d’urgence · USA.gov",
+    "紧急住所 · USA.gov"
+  ],
+  "Energy bills and utility shutoffs · USA.gov": [
+    "Facturas y cortes de energía · USA.gov",
+    "Factures et coupures d’énergie · USA.gov",
+    "能源账单与停供 · USA.gov"
+  ],
+  "Report housing discrimination · HUD": [
+    "Denunciar discriminación en la vivienda · HUD",
+    "Signaler une discrimination au logement · HUD",
+    "举报住房歧视 · HUD"
+  ],
+  "Housing vouchers · USA.gov": [
+    "Vales de vivienda · USA.gov",
+    "Bons d’aide au logement · USA.gov",
+    "住房券 · USA.gov"
+  ],
+  "Public housing · USA.gov": [
+    "Vivienda pública · USA.gov",
+    "Logement public · USA.gov",
+    "公共住房 · USA.gov"
+  ],
+  "Avoid eviction · USA.gov": [
+    "Evitar el desalojo · USA.gov",
+    "Éviter une expulsion · USA.gov",
+    "避免被驱逐 · USA.gov"
+  ]
 }

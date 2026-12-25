@@ -26,7 +26,7 @@ test("R18 combines confirmed language and access options", async ({ page }) => {
     }),
   )
   await page.goto("/#resources")
-  await page.getByLabel("Language").selectOption("LANGUAGE")
+  await page.getByRole("combobox", { name: "Language", exact: true }).selectOption("LANGUAGE")
   await page.getByLabel("Access option").selectOption("ACCESS")
   await expect(page.getByRole("article")).toHaveCount(1)
   await page.getByRole("combobox", { name: "Service" }).selectOption("TEST SERVICE")

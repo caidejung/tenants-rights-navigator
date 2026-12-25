@@ -125,7 +125,7 @@ function TenantSession({
             <label className="language">
               <Globe2 aria-hidden="true" size={18} />
               <select
-                aria-label={t("Language")}
+                aria-label={t("Site language")}
                 value={lang}
                 onChange={(e) => changeLanguage(e.target.value as Language)}
               >

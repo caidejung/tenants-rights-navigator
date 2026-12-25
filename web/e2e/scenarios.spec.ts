@@ -257,10 +257,10 @@ test("J18 Distinguish confirmed language support from unknown support for compla
   )
   await page.goto("/#resources")
   await page.getByLabel("Rental issue").selectOption("I38")
-  await page.getByLabel("Language").selectOption("Spanish")
+  await page.getByRole("combobox", { name: "Language", exact: true }).selectOption("Spanish")
   await expect(page.getByRole("article")).toHaveCount(1)
   await expect(page.getByText(/Only confirmed options/)).toBeVisible()
-  await page.getByLabel("Language").selectOption("")
+  await page.getByRole("combobox", { name: "Language", exact: true }).selectOption("")
   await expect(page.getByText(/Languages — Check/)).toBeVisible()
 })
 

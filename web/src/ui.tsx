@@ -1,3 +1,4 @@
+import { normalize } from "./filter"
 import { useText } from "./language"
 import { useId, useLayoutEffect, useRef, type ReactNode } from "react"
 import { ArrowUpRight, X, RotateCcw } from "lucide-react"
@@ -53,18 +54,25 @@ export function Status({
   retry: () => void
   label: string
 }) {
+  const { t, lang } = useText()
   return (
     <div className="status" role="status">
       {failed ? (
         <>
-          <p>We couldn’t load {label}. Check your connection and try again.</p>
+          <p>
+            {lang === "en" ? (
+              <>We couldn’t load {label}. Check your connection and try again.</>
+            ) : (
+              t("This section couldn’t load. Check your connection.")
+            )}
+          </p>
           <button className="text-link" onClick={retry}>
             <RotateCcw />
-            Try again
+            {t("Try again")}
           </button>
         </>
       ) : (
-        <>Loading {label}…</>
+        <>{lang === "en" ? <>Loading {label}…</> : t("Loading…")}</>
       )}
     </div>
   )
@@ -133,7 +141,7 @@ const startingPoints = [
     terms: "court notice case hearing eviction deadline",
     href: "https://www.usa.gov/avoid-eviction",
   },
-]
+] as const
 export function NationalLinks({
   query = "",
   selected = [],
@@ -141,53 +149,64 @@ export function NationalLinks({
   query?: string
   selected?: string[]
 }) {
+  const { t } = useText()
   const priority = (issues: string) =>
     Number(issues.split(" ").some((code) => selected.includes(code)))
-  const words = query.toLowerCase().trim().split(/\s+/)
+  const words = normalize(query).split(/\s+/)
   const matches = startingPoints.filter(({ label, terms }) =>
-    words.every((w) => (label.toLowerCase() + " " + terms).includes(w)),
+    words.every((w) => normalize(t(label) + " " + label + " " + terms).includes(w)),
   )
   const filtered = matches.length > 0 && matches.length < startingPoints.length
   return (
     <section className="national">
-      <h2>National starting points</h2>
+      <h2>{t("National starting points")}</h2>
       <p>
-        These links open other websites. Check availability and eligibility directly with the
-        provider.
+        {t(
+          "These links open other websites. Check availability and eligibility directly with the provider.",
+        )}
       </p>
       {query.trim() && (
         <p role="status">
           {matches.length
             ? matches.length +
-              " national " +
-              (matches.length === 1 ? "link matches" : "links match") +
-              " your search."
-            : "No matching national links. Showing all starting points."}
+              " " +
+              (matches.length === 1
+                ? t("national link matches your search.")
+                : t("national links match your search."))
+            : t("No matching national links. Showing all starting points.")}
         </p>
       )}
       {[...(filtered ? matches : startingPoints)]
         .sort((a, b) => priority(b.issues) - priority(a.issues))
         .map((link) => (
           <External key={link.href} href={link.href}>
-            {link.label}
+            {t(link.label)}
           </External>
         ))}
     </section>
   )
 }
 export function Urgent({ close }: { close: () => void }) {
+  const { t } = useText()
   return (
-    <Dialog title="Urgent housing help" close={close}>
+    <Dialog title={t("Urgent housing help")} close={close}>
       <p>
-        Need somewhere to stay? In most U.S. areas, <a href="tel:211">call 211</a> to ask about
-        emergency housing referrals.{" "}
+        {t("In most U.S. areas, call 211 to ask about emergency housing.")}{" "}
         <a href="https://www.usa.gov/emergency-housing" rel="noreferrer">
-          Source: USA.gov
+          USA.gov
         </a>
       </p>
+      <a className="primary" href="tel:211">
+        {t("call 211")}
+      </a>
       <p>
-        If you have court papers or a notice, seek individual legal help promptly. This site can’t
-        determine your deadline.
+        {t("Need an interpreter? You can ask in English.")}{" "}
+        <strong lang="en">“I need an interpreter.”</strong>
+      </p>
+      <p>
+        {t(
+          "If you have court papers or a notice, seek individual legal help promptly. This site can’t determine your deadline.",
+        )}
       </p>
       <NationalLinks />
     </Dialog>
