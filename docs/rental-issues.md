@@ -64,3 +64,34 @@ Every topic should support plain labels and examples (R02), keyboard and screen 
 | I16 | deposit-custody | Who holds my deposit | Tracking funds during the tenancy or a change of owner | new owner can't find my deposit | deposit transfer, deposit account | I15, I17 | R07 | ~J04 | Later |
 | I17 | deposit-return | I haven't received my deposit | Missing funds after leaving the home | moved out and got nothing back | deposit refund, withheld deposit | I16, I18 | R03 | J04 | First |
 | I18 | deposit-deductions | My landlord kept part of my deposit | Specific deductions for damage, cleaning, or other costs | charged for carpet after moving | damage deduction, cleaning deduction | I17, I04 | R04 | ~J04 | Next |
+
+## G04 Housing conditions
+
+| ID | Slug | Title | Scope | Example search | Synonyms | Related | Requirement | Journey | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I19 | no-heat | My home has no heat | Loss of heat or an unreliable heating system | apartment freezing at night | broken furnace, heat outage | I26, I33 | R05 | J06 | First |
+| I20 | water-access | I have no running or hot water | Loss of water supply or hot water | shower only runs cold | water outage, no hot water | I21, I33 | R17 | ~J06 | First |
+| I21 | leaks | Water is coming in | Leaks, flooding, or water damage | ceiling drips every rain | plumbing leak, water intrusion | I22, I26 | R22 | J07 | First |
+| I22 | mold | I see mold or smell dampness | Visible growth or recurring dampness | black spots on wall | mildew, musty smell | I21, I28 | R06 | J08 | First |
+| I23 | pests | I found pests in my home | Insects or rodents in a unit or shared area | bugs in my bed | infestation, vermin | I26, I28 | R29 | J23 | Next |
+| I24 | building-safety | Part of my building feels unsafe | Damaged stairs, wiring, or safety equipment | loose railing on stairs | building hazard, unsafe structure | I28, I26 | R05 | ~J06 | First |
+| I25 | noise | Noise is disrupting my home | Persistent disturbances from nearby units or equipment | upstairs noise all night | loud neighbors, noise complaint | I13, I26 | R17 | J20 | Next |
+
+## G05 Maintenance and repairs
+
+| ID | Slug | Title | Scope | Example search | Synonyms | Related | Requirement | Journey | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I26 | repair-request | I need something fixed | Making a first maintenance request | who do I tell about a leak | work order, maintenance request | I21, I27 | R13 | J07 | First |
+| I27 | delayed-repairs | I asked but nothing was fixed | Following up on ignored or incomplete work | still broken after several calls | repair delay, unfinished repair | I26, I28 | R23 | J07 | First |
+| I28 | inspection-request | I want someone to inspect my home | Looking for an independent conditions review | who checks housing problems | housing inspection, code complaint | I24, I27 | R15 | ~J07 | Next |
+| I29 | repair-costs | Who pays for a repair | Disputed repair charges or repayment for work | I paid the plumber myself | repair reimbursement, maintenance charge | I04, I18 | R04 | ~J05 | Next |
+
+## G06 Landlord conduct
+
+| ID | Slug | Title | Scope | Example search | Synonyms | Related | Requirement | Journey | Priority |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| I30 | unannounced-entry | My landlord comes in without asking | Access to the home without expected notice or consent | owner walked in again | unauthorized entry, surprise visit | I31, I32 | R33 | J19 | First |
+| I31 | harassment | My landlord keeps threatening me | Repeated pressure, intimidation, or unwanted contact | manager keeps sending threats | landlord harassment, intimidation | I30, I34 | R39 | J16 | First |
+| I32 | surveillance | I am worried about being watched | Cameras, monitoring, or recording around the rental | camera pointed at my window | tenant surveillance, recording concerns | I30, I31 | R38 | ~J16 | Next |
+| I33 | utility-interference | My landlord turned off a utility | Suspected deliberate interruption of a household service | owner cut the power | landlord shutoff, service cutoff | I07, I19 | R05 | ~J06 | First |
+| I34 | belongings | My belongings were moved or taken | Removal, storage, or access to personal items | my stuff is gone | property removal, missing possessions | I30, I31 | R37 | ~J09 | Next |
