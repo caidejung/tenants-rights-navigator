@@ -9,6 +9,7 @@ from navigator.content import Guidance
 from navigator.editorial import decide, draft
 from navigator.locations import install
 from navigator.models import Permission
+from navigator.publication import visible
 
 
 @pytest.fixture
@@ -82,3 +83,19 @@ def test_author_recusal(db, desk):
     )
     with pytest.raises(PermissionError, match="Independent"):
         decide(db, "guidance", "test", 1, "verify", "test", datetime.now(UTC) + timedelta(hours=1))
+
+
+@pytest.mark.parametrize("event", ["withdraw", "dispute", "correct"])
+def test_retracted_versions(db, desk, event):
+    item = Guidance.model_validate(guide)
+    draft(db, "test", 0, item, "test")
+    assert list(visible(db, "guidance")) == []
+    publish(db, desk)
+    assert len(list(visible(db, "guidance"))) == 1
+    if event == "correct":
+        desk("author")
+        draft(db, "test", 1, item, "replace")
+    else:
+        desk("duty")
+        decide(db, "guidance", "test", 1, event, "test")
+    assert list(visible(db, "guidance")) == []
