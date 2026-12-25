@@ -1,0 +1,9 @@
+{
+  "prepare": "Separate issues in common spaces from problems inside individual homes. Ask what others are comfortable sharing.",
+  "missing": "If meeting together is difficult, start with a question about safe ways to communicate.",
+  "questions": [
+    "How can a group raise a maintenance concern while protecting individual privacy?",
+    "What should we know before choosing someone to speak for the group?"
+  ],
+  "followUp": { "if": "Have earlier requests for work gone unanswered?", "issue": "I27" }
+}
