@@ -11,10 +11,15 @@ from .editorial import check_scope, decode
 from .models import Decision, Edition
 
 
-def visible(db: Session, kind: str) -> Iterator[tuple[Edition, Content, Decision]]:
+def visible(
+    db: Session, kind: str, key: str | None = None
+) -> Iterator[tuple[Edition, Content, Decision]]:
+    condition = Edition.kind == kind
+    if key is not None:
+        condition = condition & (Edition.key == key)
     heads = (
         select(Edition.key, func.max(Edition.version).label("version"))
-        .where(Edition.kind == kind)
+        .where(condition)
         .group_by(Edition.key)
         .subquery()
     )
@@ -22,7 +27,7 @@ def visible(db: Session, kind: str) -> Iterator[tuple[Edition, Content, Decision
         select(Edition, Decision)
         .join(heads, (heads.c.key == Edition.key) & (heads.c.version == Edition.version))
         .join(Decision)
-        .where(Edition.kind == kind)
+        .where(condition)
         .order_by(Edition.key)
     )
     groups: dict[Edition, dict[str, Decision]] = {}

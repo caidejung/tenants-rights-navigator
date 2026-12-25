@@ -166,3 +166,26 @@ def test_queue(db, desk):
     desk("reader")
     assert register(db, now)[0][-1] == "published"
     assert register(db, now + timedelta(days=1))[0][-1] == "overdue"
+
+
+def test_anonymous_report(client, db, desk):
+    from sqlalchemy import select
+
+    from navigator.models import Signal
+
+    draft(db, "test", 0, Guidance.model_validate(guide), "test")
+    payload = dict(kind="guidance", key="test", version=1, reason="scope")
+
+    def send(**extra):
+        return client.post(
+            "/api/reports", json=payload | extra, headers={"X-Navigator-Report": "1"}
+        )
+
+    assert send().status_code == 409
+    publish(db, desk)
+    assert client.post("/api/reports", json=payload).status_code == 403
+    assert send(note="private").status_code == 422
+    assert send(reason="personal").status_code == 422
+    assert send().status_code == send().status_code == 204
+    (signal,) = db.scalars(select(Signal))
+    assert signal.reason == "scope" and signal.version == 1

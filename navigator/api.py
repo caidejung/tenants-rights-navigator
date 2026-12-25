@@ -1,17 +1,20 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel, HttpUrl
+from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from sqlalchemy import select, text
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
 from .content import Citation, Guidance, Offering
 from .db import session
+from .editorial import lock
+from .intake import Key
 from .models import (
     Area,
     Issue,
@@ -19,6 +22,7 @@ from .models import (
     IssueLink,
     IssueTerm,
     Release,
+    Signal,
 )
 from .publication import visible
 
@@ -194,3 +198,23 @@ def guidance(db: DB) -> list[Explanation]:
         for row, item, check in visible(db, "guidance")
         if isinstance(item, Guidance) and check.due
     ]
+
+
+class Report(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    kind: Literal["program", "guidance"]
+    key: Key
+    version: int = Field(ge=1, le=2147483647)
+    reason: Literal["contact", "scope", "outdated", "access"]
+
+
+@app.post("/api/reports", status_code=204)
+def report(db: DB, request: Request, body: Report) -> Response:
+    if request.headers.get("X-Navigator-Report") != "1":
+        raise HTTPException(403)
+    lock(db, body.kind, body.key)
+    if not any(row.version == body.version for row, _, _ in visible(db, body.kind, body.key)):
+        raise HTTPException(409, detail="This version is unavailable.")
+    db.execute(insert(Signal).values(**body.model_dump()).on_conflict_do_nothing())
+    db.commit()
+    return Response(status_code=204)

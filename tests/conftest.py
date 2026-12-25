@@ -24,9 +24,12 @@ def connection():
 
 @pytest.fixture
 def db(connection):
+    # Endpoint commits may release their own savepoint. Keep an outer test boundary.
+    boundary = connection.begin_nested()
     with Session(connection, join_transaction_mode="create_savepoint") as session:
         yield session
         session.rollback()
+    boundary.rollback()
 
 
 @pytest.fixture
