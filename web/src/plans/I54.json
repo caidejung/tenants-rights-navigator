@@ -1,0 +1,9 @@
+{
+  "prepare": "Check the latest notice for the date, time, location, and attendance method. Keep private meeting links off this site.",
+  "missing": "If notices disagree, contact the court promptly to check the current arrangements.",
+  "questions": [
+    "What information should I organize for this hearing?",
+    "Who can help if I cannot attend as scheduled or my connection fails?"
+  ],
+  "followUp": { "if": "Do you need interpretation or another way to participate?", "issue": "I55" }
+}
