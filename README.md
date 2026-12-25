@@ -8,7 +8,7 @@ This local prototype connects React and TypeScript to FastAPI and PostgreSQL. Ch
 
 ## Run locally
 
-Follow the [setup and testing guide](docs/development.md) to configure the database. Use `make setup`, start PostgreSQL, and run `make load`. Run `make sources` for the latest publication metadata and `make serve` for the [local site](http://127.0.0.1:8080). For daily updates, run `make monitor` in a separate terminal. See [development progress](docs/progress.md) for test evidence and remaining work.
+Follow the [setup and testing guide](docs/development.md) to configure the database. Use `make setup`, start PostgreSQL, and run `make load`. Run `make sources` for the latest publication metadata and `make serve` for the [local site](http://127.0.0.1:8080). For [daily updates and review alerts](docs/source-monitoring.md), run `make monitor` in a separate terminal. See [development progress](docs/progress.md) for test evidence and remaining work.
 
 ## Try a tenant journey
 

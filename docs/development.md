@@ -18,7 +18,9 @@ Compose binds the database to loopback on port 55432. The default database and u
 
 ## Run the site
 
-Run `make api` and `make web` in separate terminals. Open [the local frontend](http://127.0.0.1:5173). The API listens on loopback port 8000 with request logging disabled. Vite proxies /api to that port. These are development servers. No production hosting or authentication configuration is included.
+For the compiled site, run `make sources` to collect public metadata and `make serve` to build and serve the app on [port 8080](http://127.0.0.1:8080). Test [health](http://127.0.0.1:8080/api/health), [sources](http://127.0.0.1:8080/api/sources), and [publications](http://127.0.0.1:8080/api/publications). Restart the preview after code changes. The compiled site uses a single origin and disables device location access. See [source monitoring](source-monitoring.md) for daily updates and failed checks.
+
+For live frontend edits, run `make api` and `make web` in separate terminals. Open [the local frontend](http://127.0.0.1:5173). The API listens on loopback port 8000 with request logging disabled. Vite proxies /api to that port. These are development servers. No production hosting or authentication configuration is included.
 
 Try the deposit journey. Select a rental state and county, choose the deposit question, and explore options. Change the state and check that the old county clears while the issue remains selected. The directory starts empty. Its national links are external starting points.
 
