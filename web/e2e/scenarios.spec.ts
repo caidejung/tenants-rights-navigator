@@ -298,3 +298,16 @@ test("J21 Avoid calculated deadlines when a removal notice lacks verified guidan
   await page.getByRole("button", { name: "Urgent help" }).click()
   await expect(page.getByText(/can’t determine your deadline/)).toBeVisible()
 })
+
+test("J22 Keep hearing preparation printable after a court referral expires", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, issues: ["I54"], expires_at: "2000-01-01" }] }),
+  )
+  await page.goto("/#referral/test/1")
+  await expect(page.getByText(/version is unavailable/)).toBeVisible()
+  await page.getByRole("link", { name: "Navigator", exact: true }).click()
+  await page.getByLabel("Rental issue").selectOption("I54")
+  await page.emulateMedia({ media: "print" })
+  await expect(page.getByText(/connection fails/)).toBeVisible()
+  await expect(page.getByRole("link", { name: /Find legal aid/ })).toBeVisible()
+})
