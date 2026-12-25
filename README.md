@@ -6,6 +6,12 @@ Tenant Rights Navigator is a planned open-source project for residential tenants
 
 This branch contains product planning documents. It has no application, verified resource directory, or published legal guidance. The proposed acceptance checks have not been run against a product. An open-source license has yet to be selected.
 
+## Nationwide objective
+
+Recognize every county and county equivalent across all 50 states and the District of Columbia. For early planning, aim for reviewed guidance in roughly 20–25 jurisdictions and a directory of about 750 verified services. These estimates describe future work. Track geographic recognition, verified legal information, and verified assistance separately. No nationwide capability is implemented.
+
+See the [product vision](docs/product-vision.md), [scope](docs/scope.md), [roadmap](docs/roadmap.md), and [development standards](AGENTS.md).
+
 ## Product documentation
 
 - [Product requirements](docs/product-requirements.md) — what tenants need at launch and how the platform could expand

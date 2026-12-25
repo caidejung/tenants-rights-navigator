@@ -89,3 +89,9 @@ Keep identifiers stable when priorities change. Record implementation evidence a
 | R40 | Restrict editorial changes | Unauthorized edits can misdirect tenants | Initial | P0 | Anonymous and read-only attempts to publish or withdraw records fail without changes. Authorized changes record actor, time, and version. | Proposed |
 | R41 | Validate published links and text | Untrusted content can expose readers to harm | Initial | P0 | Reject executable link schemes and render embedded markup in plain-text fields inert in previews, results, and detail pages | Proposed |
 | R42 | Extend coverage through structured records | New places and topics should reuse existing flows | Initial | P1 | Add a test topic, jurisdiction, and linked resource through data alone. Verify browsing, matching, and removal without changing application logic. | Proposed |
+
+## Nationwide recognition
+
+| ID | Requirement | Rationale | Phase | Priority | Acceptance criteria | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| R43 | Recognize every county and county equivalent in all 50 states and the District of Columbia | A tenant needs an accurate location even when local research is incomplete | Later | P1 | Reconcile every in-scope identity in a declared release to exactly 1 selectable identity at that level. Report 0 missing or duplicate identities before claiming national recognition. Withhold legal and assistance coverage labels independently when either lacks evidence. | Proposed |

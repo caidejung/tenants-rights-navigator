@@ -59,6 +59,7 @@ Each row pairs related acceptance checks. Append A or B to the test ID to identi
 | R40 | J24 | T40 | Publish and withdraw as an editor and inspect actor, time, and version | Repeat both operations anonymously and as a reader and compare unchanged records |
 | R41 | J24 | T41 | Preview and publish plain text containing markup and verify inert display in every view | Submit an executable link scheme and verify rejection before publication |
 | R42 | J25 | T42 | Add linked example records and check browsing and matching without code edits | Remove the examples and verify no dangling public referrals |
+| R43 | J25 | T43 | Reconcile the national release against selectable county and equivalent identities and report missing or duplicated matches | Retain a recognized location with legal evidence only, service evidence only, and neither, checking the gaps independently |
 
 ## Issue and location examples for the existing checks
 
@@ -92,6 +93,6 @@ These examples include all journeys. Some journeys describe a general task that 
 | J22 | I54 | Verify the selected court separately from K03 and retire stale instructions | T10, T29 |
 | J23 | I23 | Report an invalid contact without losing area restrictions | T29, T30 |
 | J24 | I27 | Open a withdrawn municipal referral and check that no stale contact appears | T28, T29 |
-| J25 | I47 | Add a proposed area with no local listing and retain broader matches | T11, T42 |
+| J25 | I47 | Add a proposed area with no local listing and retain broader matches | T11, T42, T43 |
 
 For the phase A pilot, repeat J03, J04, and J07 with K04 confirmed and each of K01–K04 independently missing from the reviewed materials. Check scope labels and gaps with T10 and T11. For phase B, vary K04–K07 to separate city changes from county changes. For phase C, use K08–K19 in stages, including the shared Camden name. For phase D, compare K20–K24 with K02 and check that no New Jersey content appears solely because an issue ID matches. Apply T26, T28, and T29 across phases.

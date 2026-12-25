@@ -2,6 +2,8 @@
 
 The proposed unit of coverage is an [issue](rental-issues.md), a jurisdiction, and a type of help at a particular time. “We have a referral for repairs here” says nothing about whether a local repair rule has been reviewed. Track explanations, court procedures, and referrals independently. Nothing in this model grants publication approval.
 
+Recognition under R43 extends to every county and county equivalent in all 50 states and the District of Columbia. A recognized area may have neither verified guidance nor verified assistance. Report each gap independently.
+
 ## Representing places and authority
 
 Give each proposed jurisdiction a permanent K identifier, official name, government type, display level, aliases, and dated references to boundary sources and external geographic codes. Keep name and boundary history. A reused name must never silently inherit past content. When a boundary changes, flag affected relationships, guidance, and service areas for review before reusing them.

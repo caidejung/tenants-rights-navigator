@@ -1,5 +1,11 @@
 # Proposed geographic coverage
 
+## National objective
+
+Recognize every county and county equivalent across all 50 states and the District of Columbia (R43). Plan for reviewed legal guidance in roughly 20–25 jurisdictions initially. The candidates below help prioritize research. Track verified assistance separately under the [scope rules](scope.md). Nationwide recognition can advance while local reviews remain incomplete.
+
+## Research pilot
+
 Start research with rentals in **Newark, New Jersey**. Limit the first review to rent increases (I01), missing deposits (I17), and repair requests (I26). Investigate Newark, Essex County, New Jersey, and federal material for each question. Keep the pilot focused on these tasks and identify gaps in local coverage.
 
 ## Why start here?
