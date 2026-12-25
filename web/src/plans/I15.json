@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the move-in cost breakdown with the payment request. Mark items described as refundable.",
+  "missing": "If there’s only a total, list the labels used in the conversation.",
+  "questions": [
+    "How can I tell which charges are deposits?",
+    "What proof of payment should I ask for before handing over money?"
+  ],
+  "followUp": { "if": "Is a separate fee unclear?", "issue": "I04" }
+}
