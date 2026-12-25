@@ -520,3 +520,28 @@ label {
 .follow-up .text-link {
   padding-block: 6px;
 }
+.screening {
+  padding: 14px;
+  background: var(--paper);
+}
+.screening summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+}
+.screening label,
+.screening select {
+  display: block;
+  margin: 12px 0;
+  width: 100%;
+}
+.screening select {
+  border: 1px solid var(--muted);
+  background: white;
+  min-height: 44px;
+}
+@media print {
+  .screening {
+    display: none !important;
+  }
+}

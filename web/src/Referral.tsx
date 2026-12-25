@@ -1,3 +1,4 @@
+import { Eligibility } from "./Eligibility"
 import { Evidence } from "./Evidence"
 import { External } from "./ui"
 import type { Resource } from "./data"
@@ -12,7 +13,7 @@ export function Referral({ r, areas }: { r: Resource; areas: Map<string, string>
       <p>
         Service area — {r.areas.map((code) => areas.get(code) ?? "Check with provider").join(" · ")}
       </p>
-      <p>Eligibility — {r.eligibility ?? "Unknown"}. Confirm with the provider.</p>
+      <Eligibility record={r} />
       <p>Cost — {r.cost}</p>
       <p>Limits — {r.exclusions}</p>
       <h4>How to ask for help</h4>

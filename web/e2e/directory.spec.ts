@@ -56,3 +56,24 @@ test("R18 combines confirmed language and access options", async ({ page }) => {
   await page.getByText("Clear search and issue").click()
   await expect(page.getByRole("article")).toHaveCount(2)
 })
+
+test("R21 keeps contact available for every answer and clears on collapse", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, eligibility: "TEST CRITERIA" }] }),
+  )
+  await page.goto("/#resources")
+  const toggle = page.getByText(/Compare the criteria/)
+  await toggle.click()
+  const answer = page.getByLabel(/Do these terms/)
+  for (const [key, text] of [
+    ["yes", "Only the provider"],
+    ["no", "cannot rule"],
+    ["unsure", "unclear"],
+  ]) {
+    await answer.selectOption(key)
+    await expect(page.locator(".screening")).toContainText(text)
+    await expect(page.getByText("Contact the program online")).toBeVisible()
+  }
+  await toggle.click()
+  await expect(answer).toHaveValue("")
+})
