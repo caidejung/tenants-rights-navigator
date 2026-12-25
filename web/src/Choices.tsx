@@ -1,3 +1,4 @@
+import { CountySearch } from "./CountySearch"
 import "./choices.css"
 import { useState } from "react"
 import { ChevronDown, MapPin, ClipboardList } from "lucide-react"
@@ -48,6 +49,13 @@ function AreaFields({
       <p>
         Choose where you rent or rented. You can skip either field. No street address is needed.
       </p>
+      <CountySearch
+        areas={areas}
+        choose={(s, c) => {
+          changeState(s)
+          changeCounty(c)
+        }}
+      />
       <label>
         State or district
         <select

@@ -62,3 +62,27 @@
 .small {
   font-size: 0.9rem;
 }
+.lookup summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-weight: 600;
+  padding-block: 10px;
+}
+.lookup ul {
+  max-height: 12rem;
+  overflow: auto;
+  padding: 6px;
+  list-style: none;
+  margin: 0;
+}
+.lookup button {
+  padding-block: 8px;
+}
+.lookup input {
+  width: 100%;
+  display: block;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  padding: 10px;
+  margin-block: 10px;
+}

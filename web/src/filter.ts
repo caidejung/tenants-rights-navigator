@@ -1,5 +1,5 @@
 import type { Topic, Resource } from "./data"
-function normalize(text: string) {
+export function normalize(text: string) {
   return text
     .toLowerCase()
     .replace(/[’']/g, "")
