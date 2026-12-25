@@ -151,3 +151,50 @@
     margin-left: 0;
   }
 }
+
+@media (min-width: 960px) {
+  .hero:before {
+    content: "";
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: calc(50% - 54px);
+    background: url("/neighborhood.svg") no-repeat left bottom;
+    background-size: auto 98%;
+    z-index: -1;
+  }
+  .intro {
+    max-width: min(51%, 622px);
+  }
+}
+@media (min-width: 701px) and (max-width: 959px) {
+  .hero:before {
+    content: "";
+    position: absolute;
+    right: -80px;
+    bottom: 0;
+    width: 42%;
+    height: 100%;
+    background: url("/neighborhood.svg") no-repeat left bottom / auto 72%;
+    z-index: -1;
+  }
+  .intro {
+    max-width: 67%;
+  }
+}
+
+@media (max-width: 369px) {
+  nav a {
+    font-size: 0.78rem;
+  }
+  nav {
+    gap: 4px;
+  }
+}
+@media (min-width: 1310px) {
+  .hero:before {
+    background-size: cover;
+    background-position: left bottom;
+    right: 0;
+    width: min(46%, 660px);
+  }
+}
