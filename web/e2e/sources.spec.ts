@@ -7,7 +7,7 @@ test("official citations stay distinct from verified guidance", async ({ page })
     page.getByRole("link", { name: /Disability accommodations in policies/ }),
   ).toHaveAttribute("href", "https://uscode.house.gov/us/usc/t42/s3604/#f-3-B")
   await page.getByText("Search all official sources").click()
-  await page.getByRole("checkbox").check()
+  await page.getByRole("checkbox", { name: "Search all locations and issues" }).check()
   await page.getByRole("searchbox").fill("New Jersey")
   await expect(page.getByRole("link", { name: /Landlord and tenant materials/ })).toBeVisible()
 })

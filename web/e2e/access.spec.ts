@@ -60,3 +60,33 @@ test("populated referral, screening, and report forms reflow", async ({ page }) 
   await page.addStyleTag({ content: ":root{font-size:225%!important}" })
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390)
 })
+
+for (const [lang, title, lookup] of [
+  ["es", "No tengo calefacción", "Código postal"],
+  ["fr", "Je n’ai plus de chauffage", "Code postal"],
+  ["zh-Hans", "家里没有暖气", "邮政编码"],
+]) {
+  test(lang + " supports the complete ZIP-to-plan path at 320px", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 780 })
+    await page.goto("/")
+    await page.locator(".language select").selectOption(lang)
+    await page.locator(".choice button").click()
+    await page.getByLabel(lookup, { exact: true }).fill("07102")
+    const result = page.getByRole("button", { name: /Newark city, Essex County/ })
+    await expect(result).toBeVisible()
+    expect(await page.locator("dialog").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    )
+    await result.click()
+    await page.locator("#rental-issue").selectOption("I19")
+    await page.locator(".actions a").click()
+    await expect(page.locator(".topic-plan h2")).toHaveText(title)
+    await expect(page.locator(".context")).toContainText("Newark")
+    await expect(page.locator(".topic-plan")).not.toContainText("We haven’t verified")
+    const issues = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze()
+    expect(issues.violations.map((v) => [v.id, v.nodes[0].target])).toEqual([])
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  })
+}
