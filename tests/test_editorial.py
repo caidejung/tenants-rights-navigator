@@ -189,3 +189,13 @@ def test_anonymous_report(client, db, desk):
     assert send().status_code == send().status_code == 204
     (signal,) = db.scalars(select(Signal))
     assert signal.reason == "scope" and signal.version == 1
+    from navigator.reports import resolve
+
+    with pytest.raises(PermissionError):
+        resolve(db, signal.id, "test")
+    desk("duty")
+    resolve(db, signal.id, "test")
+    with pytest.raises(ValueError):
+        resolve(db, signal.id, "again")
+    assert send().status_code == 204
+    assert len(list(db.scalars(select(Signal)))) == 2
