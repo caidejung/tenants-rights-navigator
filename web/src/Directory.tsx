@@ -15,7 +15,14 @@ export function Directory({ choices }: { choices: Choices }) {
   const available = (records.data ?? []).filter(
     (r) => r.edition === choices.places.data?.edition && Date.parse(r.expires_at) > Date.now(),
   )
-  const results = findResources(available, { ...choices, query, service, language, access })
+  const results = findResources(available, {
+    ...choices,
+    catalog: choices.topics.data,
+    query,
+    service,
+    language,
+    access,
+  })
   const areas = new Map(
     choices.places.data?.areas.map((a) => [
       a.code,

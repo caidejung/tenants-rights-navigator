@@ -24,6 +24,7 @@ export function findResources(
   filters: {
     query: string
     selected?: string[]
+    catalog?: Topic[]
     issue: string
     state: string
     county: string
@@ -33,6 +34,9 @@ export function findResources(
   },
 ) {
   const { query, issue, state, county, service } = filters
+  const topicMatches = new Set(
+    normalize(query) ? findTopics(filters.catalog ?? [], query).map((t) => t.code) : [],
+  )
   return records.filter(
     (r) =>
       (!issue || (filters.selected ?? [issue]).some((code) => r.issues.includes(code))) &&
@@ -40,6 +44,7 @@ export function findResources(
       (!filters.language || r.languages.includes(filters.language)) &&
       (!filters.access || r.access.includes(filters.access)) &&
       (!state || r.areas.includes(state) || Boolean(county && r.areas.includes(county))) &&
-      matches(query, [r.title, r.organization, r.service, r.description]),
+      (matches(query, [r.title, r.organization, r.service, r.description]) ||
+        r.issues.some((id) => topicMatches.has(id))),
   )
 }

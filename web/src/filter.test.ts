@@ -51,3 +51,16 @@ it("returns shared referrals once and excludes unrelated and out-of-state entrie
   expect(findResources(rows, filters)).toEqual(rows.slice(0, 2))
   expect(findResources(rows, { ...filters, state: "11" })).toEqual([])
 })
+it("uses an issue synonym only for services linked to the issue", () => {
+  const catalog = [{ code: "I17", terms: ["deposit refund"] }] as Topic[]
+  const rows = [{ issues: ["I17"] }, { issues: ["I18"] }] as Resource[]
+  const filters = {
+    catalog,
+    state: "",
+    county: "",
+    issue: "",
+    query: "refund deposit",
+    service: "",
+  }
+  expect(findResources(rows, filters)).toEqual([rows[0]])
+})
