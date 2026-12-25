@@ -1,4 +1,4 @@
-import { useId, useEffect, useRef, type ReactNode } from "react"
+import { useId, useLayoutEffect, useRef, type ReactNode } from "react"
 import { ArrowUpRight, X, RotateCcw } from "lucide-react"
 
 export function Dialog({
@@ -12,10 +12,14 @@ export function Dialog({
 }) {
   const panel = useRef<HTMLDialogElement>(null)
   const heading = useId()
-  useEffect(() => {
+  useLayoutEffect(() => {
+    const trigger = document.activeElement
     const el = panel.current!
     el.showModal()
-    return () => el.close()
+    return () => {
+      el.close()
+      if (trigger instanceof HTMLElement) trigger.focus()
+    }
   }, [])
   return (
     <dialog
