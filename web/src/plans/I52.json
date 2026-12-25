@@ -1,0 +1,9 @@
+{
+  "prepare": "Look for the court name, document title, and dates. Keep case numbers and names off this site.",
+  "missing": "If a page is missing, ask the court how to obtain a complete copy promptly.",
+  "questions": [
+    "How can I confirm the current status of the case?",
+    "Which dates, appearances, or responses should I check immediately?"
+  ],
+  "followUp": { "if": "Do you need help finding response information?", "issue": "I53" }
+}
