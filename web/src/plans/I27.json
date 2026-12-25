@@ -1,0 +1,9 @@
+{
+  "prepare": "Put the original request, promised visit, and work completed in date order. Mark what still needs attention.",
+  "missing": "If you called instead of writing, note roughly when you called and what response you received.",
+  "questions": [
+    "What follow-up options are available after a missed visit?",
+    "How can I check my options before paying for work myself?"
+  ],
+  "followUp": { "if": "Would an independent inspection help?", "issue": "I28" }
+}
