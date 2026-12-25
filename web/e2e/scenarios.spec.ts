@@ -187,3 +187,29 @@ test("J13 Restrict renewal referrals to statewide reach when the county is uncer
   await expect(page.getByRole("article")).toHaveCount(1)
   await expect(page.locator("article h3")).toHaveText("34")
 })
+
+test("J14 Compare accessible mediation routes without implying travel distance", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: [
+        item,
+        {
+          ...item,
+          key: "med",
+          service: "Mediation",
+          access: ["Step-free"],
+          visit: "TEST OFFICE",
+          issues: ["I13"],
+        },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByRole("combobox", { name: "Service" }).selectOption("Mediation")
+  await page.getByLabel("Access option").selectOption("Step-free")
+  await expect(page.getByRole("article")).toContainText("TEST OFFICE")
+  await expect(page.getByRole("article")).not.toContainText("miles")
+  await expect(page.getByText("Contact the program online")).toBeVisible()
+})
