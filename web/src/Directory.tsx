@@ -1,15 +1,20 @@
 import { useState } from "react"
 import { Search } from "lucide-react"
-import { usePublicData } from "./data"
+import { usePublication } from "./data"
 import { type Choices, IssueChoice, LocationChoice } from "./Choices"
 import { findResources } from "./filter"
 import { External, NationalLinks, Status } from "./ui"
 
 export function Directory({ choices }: { choices: Choices }) {
-  const records = usePublicData("resources")
+  const records = usePublication("resources")
   const [query, setQuery] = useState("")
   const [service, setService] = useState("")
-  const results = findResources(records.data ?? [], { ...choices, query, service })
+  const results = findResources(
+    (records.data ?? []).filter(
+      (r) => r.edition === choices.places.data?.edition && Date.parse(r.expires_at) > Date.now(),
+    ),
+    { ...choices, query, service },
+  )
   const areas = new Map(
     choices.places.data?.areas.map((a) => [
       a.code,

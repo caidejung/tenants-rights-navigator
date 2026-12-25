@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useState, useCallback } from "react"
 export interface Topic {
   code: string
   group: string
@@ -98,7 +98,10 @@ export function usePublicData<K extends keyof Endpoints>(key: K) {
         if (current) setData(result)
       })
       .catch(() => {
-        if (current) setFailed(true)
+        if (current) {
+          setData(undefined)
+          setFailed(true)
+        }
       })
       .finally(() => clearTimeout(timer))
     return () => {
@@ -107,10 +110,36 @@ export function usePublicData<K extends keyof Endpoints>(key: K) {
       request.abort()
     }
   }, [key, version])
-  const retry = () => {
+  const retry = useCallback(() => {
     setFailed(false)
     setData(undefined)
     setVersion((v) => v + 1)
-  }
-  return { data, failed, retry }
+  }, [])
+  const refresh = useCallback(() => setVersion((v) => v + 1), [])
+  return { data, failed, retry, refresh }
+}
+
+export function usePublication<K extends "resources" | "guidance">(key: K) {
+  const result = usePublicData(key)
+  const { data, retry, refresh } = result
+  useEffect(() => {
+    if (!data) return
+    let delay = Infinity
+    for (const row of data) {
+      const left = Date.parse(row.expires_at) - Date.now()
+      if (Number.isFinite(left) && left > 0) delay = Math.min(delay, left)
+    }
+    const timer = window.setTimeout(delay <= 60000 ? retry : refresh, Math.min(delay, 60000))
+    const resume = () => {
+      if (document.visibilityState === "visible") retry()
+    }
+    document.addEventListener("visibilitychange", resume)
+    window.addEventListener("pageshow", resume)
+    return () => {
+      clearTimeout(timer)
+      document.removeEventListener("visibilitychange", resume)
+      window.removeEventListener("pageshow", resume)
+    }
+  }, [data, retry, refresh])
+  return result
 }
