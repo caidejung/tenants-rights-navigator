@@ -72,3 +72,24 @@ test("J06 Keep urgent phone help usable when all catalog requests fail", async (
     true,
   )
 })
+
+test("J07 Exclude neighboring repair services from plain-language searches", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: ["34013", "34017"].map((code) => ({
+        ...item,
+        key: code,
+        areas: [code],
+        issues: ["I26"],
+      })),
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByLabel("County or equivalent").selectOption("34013")
+  await page.getByText("Apply location").click()
+  await page.getByRole("searchbox").fill("repairs")
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(page.getByRole("article")).toContainText("Essex County")
+})
