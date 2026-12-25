@@ -1,0 +1,9 @@
+{
+  "prepare": "Describe what stopped working, where it is, and how it affects daily use of the rental.",
+  "missing": "If there’s no maintenance portal, look for a contact method in your rental papers.",
+  "questions": [
+    "How should I send a repair request and keep a record?",
+    "What should I ask about arranging access for repairs?"
+  ],
+  "followUp": { "if": "Have you already asked for this repair?", "issue": "I27" }
+}
