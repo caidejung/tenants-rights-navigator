@@ -50,3 +50,14 @@ test("J03 Keep uncertain county selections out of rent increase results", async 
   await expect(page.locator(".context")).toContainText("New Jersey")
   await expect(page.getByText(/Which parts of the new amount/)).toBeVisible()
 })
+
+test("J05 Carry a fee question into a lease discussion without losing the original topic", async ({
+  page,
+}) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I04")
+  await page.locator(".follow-up button").click()
+  await expect(page.locator(".topic-plan")).toHaveCount(2)
+  await expect(page.getByText(/Where should I look for the terms/)).toBeVisible()
+  await expect(page.getByText(/What does this clause mean/)).toBeVisible()
+})
