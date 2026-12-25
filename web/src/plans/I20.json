@@ -1,0 +1,9 @@
+{
+  "prepare": "Describe which taps are affected and whether cold water, hot water, or both are missing.",
+  "missing": "If you don’t know the cause, start with when you last had normal service.",
+  "questions": [
+    "Where can I ask about a water interruption affecting several homes?",
+    "What options do I have while waiting for service to return?"
+  ],
+  "followUp": { "if": "Do you suspect a deliberate shutoff?", "issue": "I33" }
+}
