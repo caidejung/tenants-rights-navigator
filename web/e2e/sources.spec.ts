@@ -30,3 +30,15 @@ test("tenant tasks bring matching national help to the top", async ({ page }) =>
   await page.getByLabel("Rental issue").selectOption("I39")
   await expect(page.locator(".national a").first()).toContainText("Report housing discrimination")
 })
+
+test("a state directory cannot crowd out a relevant federal section", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByText("Apply location").click()
+  await page.getByLabel("Rental issue").selectOption("I39")
+  await expect(page.locator(".source-list a").first()).toContainText("Disability access changes")
+  await expect(page.locator(".source-list a").nth(1)).toContainText("3604(f)(3)(B)")
+  await page.getByLabel("Rental issue").selectOption("I01")
+  await expect(page.locator(".source-list a").first()).toHaveAttribute("href", /t_i_r.pdf#page=23$/)
+})

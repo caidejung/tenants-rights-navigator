@@ -15,6 +15,8 @@
   border-top: 1px solid var(--rule);
 }
 .source-list .external {
+  border: none;
+  padding-top: 0;
   font-weight: 620;
   display: inline-flex;
   align-items: center;

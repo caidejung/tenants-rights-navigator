@@ -64,8 +64,8 @@ export function Navigator({ choices }: { choices: Choices }) {
           </a>
         </section>
         <div className="result">
-          <NationalLinks selected={choices.selected} />
           <Sources choices={choices} />
+          <NationalLinks selected={choices.selected} />
         </div>
       </div>
       <Print feed="guidance" rows={feed.data} retry={feed.retry} />

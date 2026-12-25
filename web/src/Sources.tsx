@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import type { Choices } from "./Choices"
 import type { SourcePage } from "./data"
 import { External, Status } from "./ui"
@@ -29,11 +29,13 @@ function Entry({ page }: { page: SourcePage }) {
       <p className="small">
         {outcome === "manual"
           ? "Check directly with the publisher."
-          : outcome === "unavailable"
-            ? "Automatic check unavailable. Open the official site to confirm."
-            : observed
-              ? "Automated check on " + observed.slice(0, 10) + " (UTC)"
-              : "No automated check yet."}
+          : outcome === "stale"
+            ? "Automatic check overdue. Confirm with the publisher."
+            : outcome === "unavailable"
+              ? "Automatic check unavailable. Open the official site to confirm."
+              : observed
+                ? "Automated check on " + observed.slice(0, 10) + " (UTC)"
+                : "No automated check yet."}
       </p>
     </li>
   )
@@ -43,6 +45,22 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
   const { sources, state, selected } = choices
   const [q, search] = useState("")
   const [all, browse] = useState(false)
+  const { refresh } = sources
+  useEffect(() => {
+    const timer = window.setInterval(refresh, 15 * 60 * 1000)
+    const resume = () => {
+      if (document.visibilityState === "visible") refresh()
+    }
+    document.addEventListener("visibilitychange", resume)
+    return () => {
+      clearInterval(timer)
+      document.removeEventListener("visibilitychange", resume)
+    }
+  }, [refresh])
+  const specificity = (entry: SourcePage) =>
+    entry.reference.area === "US" ? 0 : entry.reference.area.length
+  const direct = (entry: SourcePage) =>
+    Number(entry.reference.issues.some((id) => selected.includes(id)))
   const query = normalize(q)
   const matches = (sources.data ?? [])
     .filter(({ reference: r }) => {
@@ -63,13 +81,13 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
                 r.citation,
                 ...(choices.topics.data ?? [])
                   .filter((t) => r.issues.includes(t.code))
-                  .map((t) => t.title),
+                  .flatMap((t) => [t.title, ...t.terms]),
               ].join(" "),
             ).includes(term),
           )
       )
     })
-    .sort((a, b) => b.reference.area.length - a.reference.area.length)
+    .sort((a, b) => direct(b) - direct(a) || specificity(b) - specificity(a))
   return (
     <section className="source-list">
       {full ? <h1>Official sources</h1> : <h2>Official sources</h2>}
