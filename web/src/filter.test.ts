@@ -64,3 +64,23 @@ it("uses an issue synonym only for services linked to the issue", () => {
   }
   expect(findResources(rows, filters)).toEqual([rows[0]])
 })
+it("orders exact names before general descriptions and breaks ties by key", () => {
+  const items = ["b", "a", "c"].map((key) => ({
+    key,
+    title: "Same",
+    organization: key === "c" ? "Tenant help" : "Other",
+    description: "Tenant help",
+    issues: ["I17"],
+    areas: ["34"],
+  })) as Resource[]
+  const search = (rows: Resource[]) =>
+    findResources(rows, {
+      state: "34",
+      county: "",
+      service: "",
+      query: "tenant help",
+      issue: "I17",
+    }).map((r) => r.key)
+  expect(search(items)).toEqual(["c", "a", "b"])
+  expect(search(items.reverse())).toEqual(["c", "a", "b"])
+})
