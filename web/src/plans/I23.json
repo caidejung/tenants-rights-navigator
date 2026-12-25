@@ -1,0 +1,9 @@
+{
+  "prepare": "List where you noticed pests and whether the problem returned after treatment.",
+  "missing": "If you can’t identify the pest, describe the signs you noticed instead.",
+  "questions": [
+    "How can I request treatment that includes shared areas?",
+    "What if I need help preparing the unit for a visit?"
+  ],
+  "followUp": { "if": "Has an earlier repair request gone unanswered?", "issue": "I27" }
+}
