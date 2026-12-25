@@ -1,9 +1,11 @@
+import { useText, type Message } from "./language"
 import { useState } from "react"
 import type { Publication } from "./data"
 
 export function Report({ record, kind }: { record: Publication; kind: "guidance" | "program" }) {
+  const { t } = useText()
   const [reason, choose] = useState("")
-  const [status, set] = useState("")
+  const [status, set] = useState<Message | "">("")
   async function send() {
     set("Sending…")
     try {
@@ -29,29 +31,33 @@ export function Report({ record, kind }: { record: Publication; kind: "guidance"
   }
   return (
     <details className="screening">
-      <summary>Report a problem</summary>
-      <p>We send the item reference and the reason you select. This doesn’t request assistance.</p>
+      <summary>{t("Report a problem")}</summary>
+      <p>
+        {t(
+          "We send the item reference and the reason you select. This doesn’t request assistance.",
+        )}
+      </p>
       <label>
-        What seems wrong?
+        {t("What seems wrong?")}
         <select
           autoComplete="off"
           value={reason}
           onChange={(e) => choose(e.target.value)}
           disabled={status === "Sending…" || status === "Report received."}
         >
-          <option value="">Choose a reason</option>
-          {kind === "program" && <option value="contact">Contact route doesn’t work</option>}
-          <option value="outdated">Information looks outdated</option>
-          <option value="scope">Wrong area or topic</option>
-          <option value="access">Access problem</option>
+          <option value="">{t("Choose a reason")}</option>
+          {kind === "program" && <option value="contact">{t("Contact route doesn’t work")}</option>}
+          <option value="outdated">{t("Information looks outdated")}</option>
+          <option value="scope">{t("Wrong area or topic")}</option>
+          <option value="access">{t("Access problem")}</option>
         </select>
       </label>
       {reason && status !== "Report received." && (
         <button className="text-link" disabled={status === "Sending…"} onClick={send}>
-          Send report
+          {t("Send report")}
         </button>
       )}
-      <p role="status">{status}</p>
+      <p role="status">{status && t(status)}</p>
     </details>
   )
 }

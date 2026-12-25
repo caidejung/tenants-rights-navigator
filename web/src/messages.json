@@ -629,5 +629,80 @@
     "用英语请求口译"
   ],
   "Checklist": ["Lista de tareas", "Liste de préparation", "准备清单"],
-  "completed": ["completadas", "terminées", "已完成"]
+  "completed": ["completadas", "terminées", "已完成"],
+  "Unknown": ["Se desconoce", "Inconnue", "未知"],
+  "Check the provider’s criteria": [
+    "Consultar los requisitos",
+    "Voir les critères du service",
+    "查看机构要求"
+  ],
+  "Compare the criteria privately (optional)": [
+    "Comparar los requisitos en privado (opcional)",
+    "Comparer les critères en privé (facultatif)",
+    "私下对照申请条件（选填）"
+  ],
+  "Your choice stays on this page. Close this section to clear it.": [
+    "Tu respuesta se queda aquí. Cierra esta sección para borrarla.",
+    "Votre réponse reste sur cette page. Fermez cette section pour l’effacer.",
+    "选择仅保留在本页。收起本栏即可清除。"
+  ],
+  "Do these terms describe your situation?": [
+    "¿Estos requisitos describen tu situación?",
+    "Ces critères correspondent-ils à votre situation ?",
+    "你的情况符合这些条件吗？"
+  ],
+  "Skip this question": ["Omitir esta pregunta", "Passer cette question", "跳过此问题"],
+  "They seem to fit": ["Parece que sí", "Cela semble correspondre", "似乎符合"],
+  "Something differs": ["Hay diferencias", "Il y a des différences", "有些不符"],
+  "I’m not sure": ["No lo sé", "Je ne sais pas", "不确定"],
+  "The terms seem to fit. Only the provider can confirm eligibility.": [
+    "Parece que cumples los requisitos. Solo el proveedor puede confirmarlo.",
+    "Les critères semblent correspondre. Seul le service peut confirmer votre admissibilité.",
+    "看起来符合条件。只有服务机构可以确认资格。"
+  ],
+  "Ask about exceptions or other options. This comparison cannot rule you out.": [
+    "Pregunta por excepciones u otras opciones. Esta comparación no te excluye.",
+    "Demandez s’il y a des exceptions ou d’autres options. Cette comparaison ne vous exclut pas.",
+    "请询问例外情况或其他方案。本对照不能判定你没有资格。"
+  ],
+  "Your eligibility is unclear. You can ask the provider without answering here.": [
+    "No se sabe si cumples los requisitos. Puedes consultar al proveedor sin responder aquí.",
+    "Votre admissibilité reste incertaine. Contactez le service même sans répondre ici.",
+    "资格尚不明确。无需在此作答即可联系服务机构。"
+  ],
+  "Report a problem": ["Informar de un problema", "Signaler un problème", "报告问题"],
+  "We send the item reference and the reason you select. This doesn’t request assistance.": [
+    "Enviamos la referencia y el motivo elegido. Esto no solicita ayuda.",
+    "Seuls la référence et le motif choisi sont transmis. Ce signalement ne demande pas d’aide.",
+    "仅发送条目编号和所选原因。报告问题不会申请援助。"
+  ],
+  "What seems wrong?": ["¿Qué problema hay?", "Quel est le problème ?", "有什么问题？"],
+  "Choose a reason": ["Elige un motivo", "Choisir un motif", "选择原因"],
+  "Contact route doesn’t work": ["El contacto no funciona", "Contact impossible", "联系方式无效"],
+  "Information looks outdated": [
+    "Información desactualizada",
+    "Information obsolète",
+    "信息可能过时"
+  ],
+  "Wrong area or topic": ["Zona o tema incorrecto", "Zone ou sujet incorrect", "地区或问题不符"],
+  "Access problem": ["Problema de acceso", "Problème d’accès", "访问障碍"],
+  "Send report": ["Enviar informe", "Envoyer le signalement", "提交报告"],
+  "Eligibility": ["Requisitos", "Admissibilité", "申请资格"],
+  "Confirm with the provider.": [
+    "Confirma con el proveedor.",
+    "Vérifiez auprès du service.",
+    "请向服务机构确认。"
+  ],
+  "Sending…": ["Enviando…", "Envoi en cours…", "发送中…"],
+  "Report received.": ["Informe recibido.", "Signalement reçu.", "已收到报告。"],
+  "This version is no longer available. Refresh for current options.": [
+    "Esta versión ya no está disponible. Actualiza la página.",
+    "Cette version n’est plus disponible. Actualisez la page.",
+    "此版本已不可用。请刷新页面。"
+  ],
+  "Couldn’t send the report. Try again later.": [
+    "No se pudo enviar el informe. Inténtalo más tarde.",
+    "Échec de l’envoi. Réessayez plus tard.",
+    "发送报告失败。请稍后再试。"
+  ]
 }
