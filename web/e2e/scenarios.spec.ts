@@ -311,3 +311,16 @@ test("J22 Keep hearing preparation printable after a court referral expires", as
   await expect(page.getByText(/connection fails/)).toBeVisible()
   await expect(page.getByRole("link", { name: /Find legal aid/ })).toBeVisible()
 })
+
+test("J25 Explain missing local referrals for a manufactured home site", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I47")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByLabel("County or equivalent").selectOption("34013")
+  await page.getByText("Apply location").click()
+  await expect(page.getByText(/park fees/)).toBeVisible()
+  await page.getByText("Check the resource directory").click()
+  await expect(page.getByText(/no verified listings/)).toBeVisible()
+  await expect(page.getByRole("heading", { name: "National starting points" })).toBeVisible()
+})
