@@ -15,6 +15,7 @@ export function Report({ record, kind }: { record: Publication; kind: "guidance"
         signal: AbortSignal.timeout(10000),
         body: JSON.stringify({ kind, key: record.key, version: record.version, reason }),
       })
+      if (response.status === 409) window.dispatchEvent(new Event("publicationchange"))
       set(
         response.status === 204
           ? "Report received."

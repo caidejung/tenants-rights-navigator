@@ -124,3 +124,17 @@ test("shared referral changes discard the previous comparison", async ({ page })
   await expect(page.getByLabel(/Do these terms/)).toHaveValue("")
   await expect(page.getByLabel(/Do these terms/)).toBeHidden()
 })
+test("a stale report invalidates the open referral", async ({ page }) => {
+  let current = true
+  await page.route("**/api/resources", (r) => r.fulfill({ json: current ? [item] : [] }))
+  await page.route("**/api/reports", (r) => {
+    current = false
+    return r.fulfill({ status: 409 })
+  })
+  await page.goto("/#referral/test/1")
+  await page.getByText("Report a problem").click()
+  await page.getByLabel("What seems wrong?").selectOption("outdated")
+  await page.getByText("Send report").click()
+  await expect(page.getByText(/Check the directory for current/)).toBeVisible()
+  await expect(page.getByRole("article")).toHaveCount(0)
+})

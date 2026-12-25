@@ -135,10 +135,12 @@ export function usePublication<K extends "resources" | "guidance">(key: K) {
     }
     document.addEventListener("visibilitychange", resume)
     window.addEventListener("pageshow", resume)
+    window.addEventListener("publicationchange", retry)
     return () => {
       clearTimeout(timer)
       document.removeEventListener("visibilitychange", resume)
       window.removeEventListener("pageshow", resume)
+      window.removeEventListener("publicationchange", retry)
     }
   }, [data, retry, refresh])
   return result
