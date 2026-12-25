@@ -1,6 +1,21 @@
 # Proposed architecture and governance responsibilities
 
-This document describes future responsibilities. No application, database, import process, or verification service exists here.
+The local prototype implements the following subset. The broader model remains a design target.
+
+## Running components
+
+| Boundary | Current behavior | Remaining limitation |
+| --- | --- | --- |
+| [React shell](../web/src/App.tsx) | Hash navigation, temporary selections, local filtering, and a shared urgent dialog | English only, no offline operation or complete accessibility audit |
+| [FastAPI](../navigator/api.py) | GET /api/health checks PostgreSQL. GET /api/issues returns the catalog. GET /api/locations returns the active release. GET /api/resources returns eligible public records. | Full lists are fetched to keep searches local. Evaluate response size and freshness before scaling the directory. |
+| [SQLAlchemy](../navigator/models.py) | Issue metadata, dated state and county identities, program submissions, geographic and topic joins, and a provisional review table | No legal claim storage, staff access model, or production approval process |
+| [Alembic](../migrations/versions) | Versioned schema changes, database comparison, and isolated upgrade and downgrade testing | No production deployment, recovery rehearsal, or operational monitoring |
+
+The service has no public write endpoints. Local CLI operations require database access. The directory read requires a current approval on the latest review, safe HTTPS destinations, active area coverage, and a submission without a withdrawal. These preliminary filters cannot establish source quality. Do not promote records manually. Before public use, bind every decision to an immutable version, enforce reviewer roles, and invalidate dependent views after changes.
+
+The [national links](../web/src/ui.tsx) reference [USA.gov emergency housing](https://www.usa.gov/emergency-housing), [rent assistance](https://www.usa.gov/emergency-pay-rent), [landlord complaints](https://www.usa.gov/tenant-rights), and [Legal Services Corporation](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help). They are navigation aids outside the verified directory. Recheck their destinations and assign an editorial owner before public release.
+
+## Intended responsibilities
 
 | Component | Responsibility | Boundary to preserve |
 | --- | --- | --- |

@@ -2,7 +2,14 @@
 
 A renter can select a county even when there is no local article or confirmed referral. Evaluate each question independently. Which places can the tenant identify? Which statements have current authority here? Which services accept inquiries from this area?
 
-This is a logical design for the [proposed architecture](../architecture.md). It specifies future constraints and transactions. No tables, data, or runtime checks exist.
+This is a logical design for the [proposed architecture](../architecture.md). The [implemented models](../../navigator/models.py) and [migrations](../../migrations/versions) are the source of truth for the current database. The full dictionary and diagrams describe the intended system.
+
+## Milestone differences
+
+- The prototype uses stable group and issue codes directly as keys. English labels and examples live on the issue. Terms and directed links are normalized. Translation review and slug history remain pending.
+- Geographic keys combine release and code. The county parent FK stays inside that release. The state and county layers are the only supported roles. There is no claim of continuity between releases or an inferred legal mandate.
+- Organizations and programs have separate keys. Programs join to multiple issues and areas. The current intake accepts a single operator and public web route. The reviewed directory needs independent route versions, multiple operators, exclusions, and evidence associations before publication.
+- Review history currently belongs only to a program key and check time. The general revision, claim, evidence, and editorial decision tables have not been built. There is no public intake or tenant persistence.
 
 ## What each row represents
 

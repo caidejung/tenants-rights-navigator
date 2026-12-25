@@ -1,6 +1,17 @@
 # National geographic data stewardship
 
-For R43, reconcile the county layer against a declared Census Bureau release covering all 50 states and the District of Columbia. Keep each in-scope equivalent even where there is no county government. Never infer a housing authority, court, or provider from that layer. This is a maintenance plan. No release has been selected or imported.
+For R43, reconcile the county layer against a declared Census Bureau release covering all 50 states and the District of Columbia. Keep each in-scope equivalent even where there is no county government. Never infer a housing authority, court, or provider from that layer. The local prototype recognizes the 2024 snapshot. The remaining stewardship rules below describe the intended publication process.
+
+## Development snapshot
+
+The [parser](../navigator/census.py) joins the [2024 national county Gazetteer](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_counties_national.zip) with the [county population estimates file](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/counties/totals/co-est2024-alldata.csv) from the same Census vintage. See the [Gazetteer release page](https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2024.html) for context. The second file supplies state names and an independent county list for reconciliation. No population values are persisted. Both sources come from the same agency.
+
+- Run `.venv/bin/python -m navigator.locations` to validate and stage a development snapshot. Use `--activate` to select it locally after inspection. The [loader](../navigator/locations.py) pins source URLs and SHA-256 digests, caches files under .local, and rejects changed inputs. Activation and persistence share a transaction. No geographic file belongs in Git.
+- Decode the Gazetteer as UTF-8 and the estimates file as Windows-1252. Preserve leading zeros, names, and diacritics. Match the reference's 040 and 050 summary levels to state and county roles. Exclude Puerto Rico from the Gazetteer comparison under the current scope. Reject inconsistent state abbreviations, missing identifiers, duplicate rows, and name mismatches.
+- The [national test](../tests/test_nationwide.py) compares API output with the reference by code, name, and parent. The local run matched 51 state-level areas and 3,144 county-level areas. The figures describe this release only. Neither count is a hardcoded list of jurisdictions.
+- Before a vintage change, select compatible source files, independently review their digests and layouts, and document changes before updating the pins. Stage without activation and compare the candidate with the prior snapshot. Keep the prior release active if scope, compatibility, or provider impact is uncertain.
+
+This implementation handles names and codes only. It lacks polygons, successor review, production rollback controls, and independent sign-off. A development activation grants no publication authority.
 
 ## Identity across releases
 
