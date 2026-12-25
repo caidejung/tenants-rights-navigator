@@ -1,0 +1,9 @@
+{
+  "prepare": "Describe which message or form you cannot use and which format would work better.",
+  "missing": "If you cannot read the notice, note when it arrived and ask for prompt help identifying its purpose.",
+  "questions": [
+    "How can I request an accessible copy and a usable reply method?",
+    "What if the original message asks for a response before a new copy arrives?"
+  ],
+  "followUp": { "if": "Is this about taking part in a court case?", "issue": "I55" }
+}
