@@ -47,7 +47,7 @@ A frozen submission, including its owned detail and junction rows.
 | `reason` | text | — | Why the submission was made |
 | `public_note` | text? | — | Sanitized explanation required for material public corrections |
 
-Unique (item_id, number). Require consecutive numbering under an item lock. The first has no predecessor. Later revisions reference the immediately preceding revision of the same item. Require exactly 1 matching shared-key detail at commit. Keep independent translations as separate items.
+Unique (item_id, number) and unique non-null previous_id. Require consecutive numbering under an item lock. The first has no predecessor. Later revisions reference the immediately preceding revision of the same item. Require exactly 1 matching shared-key detail at commit. Keep independent translations as separate items.
 
 ## assignment
 
