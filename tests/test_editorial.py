@@ -151,3 +151,18 @@ def test_desk(db, desk, tmp_path, capsys):
     desk("reader")
     run(db, args)
     assert "private note" in capsys.readouterr().out
+
+
+def test_queue(db, desk):
+    from navigator.queue import register
+
+    draft(db, "test", 0, Guidance.model_validate(guide), "test")
+    now = datetime.now(UTC)
+    with pytest.raises(PermissionError):
+        register(db, now)
+    desk("reader")
+    assert register(db, now)[0][-1] == "verify"
+    publish(db, desk)
+    desk("reader")
+    assert register(db, now)[0][-1] == "published"
+    assert register(db, now + timedelta(days=1))[0][-1] == "overdue"
