@@ -1,0 +1,9 @@
+{
+  "prepare": "Note whether the concern was about how you pay, where the money comes from, or how income was counted.",
+  "missing": "If the reason is unclear, recall what changed after you explained your payment arrangement.",
+  "questions": [
+    "How can I check local protections for this form of payment?",
+    "Who can clarify a disagreement about benefit paperwork?"
+  ],
+  "followUp": { "if": "Has your housing assistance also changed?", "issue": "I46" }
+}
