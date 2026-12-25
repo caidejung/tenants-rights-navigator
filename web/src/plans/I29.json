@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the estimate or bill with any agreement about arranging and paying for the work.",
+  "missing": "Without a bill, note who requested the work and whether anyone discussed the cost.",
+  "questions": [
+    "What should I check before agreeing to a charge?",
+    "How can I request repayment for work I already paid for?"
+  ],
+  "followUp": { "if": "Was the amount taken from a deposit?", "issue": "I18" }
+}
