@@ -81,3 +81,52 @@ class Area(Base):
         CheckConstraint("abbreviation ~ '^[A-Z]{2}$' AND length(trim(name)) > 0"),
         Index("area_children", "edition", "state", "name"),
     )
+
+
+class Organization(Base):
+    __tablename__ = "organization"
+    key: Mapped[str] = mapped_column(primary_key=True)
+    name: Mapped[str]
+    website: Mapped[str]
+
+
+class Program(Base):
+    __tablename__ = "program"
+    key: Mapped[str] = mapped_column(primary_key=True)
+    operator: Mapped[str] = mapped_column(ForeignKey("organization.key"), index=True)
+    title: Mapped[str]
+    description: Mapped[str]
+    service: Mapped[str]
+    intake_url: Mapped[str]
+    evidence_url: Mapped[str]
+    eligibility: Mapped[str | None]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+
+class ProgramIssue(Base):
+    __tablename__ = "program_issue"
+    program: Mapped[str] = mapped_column(ForeignKey("program.key"), primary_key=True)
+    issue: Mapped[str] = mapped_column(ForeignKey("issue.code"), primary_key=True)
+
+
+class ServiceArea(Base):
+    __tablename__ = "service_area"
+    program: Mapped[str] = mapped_column(ForeignKey("program.key"), primary_key=True)
+    edition: Mapped[str] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(primary_key=True)
+    __table_args__ = (ForeignKeyConstraint(["edition", "code"], ["area.edition", "area.code"]),)
+
+
+class Review(Base):
+    __tablename__ = "program_review"
+    program: Mapped[str] = mapped_column(ForeignKey("program.key"), primary_key=True)
+    checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), primary_key=True)
+    reviewer: Mapped[str]
+    approver: Mapped[str]
+    expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    disposition: Mapped[str]
+    __table_args__ = (
+        CheckConstraint("reviewer <> approver AND expires_at > checked_at"),
+        CheckConstraint("disposition IN ('approved','disputed','expired')"),
+    )
