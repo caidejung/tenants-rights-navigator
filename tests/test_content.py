@@ -141,3 +141,14 @@ def test_dependency_expires_before_check():
             now,
             now + timedelta(hours=2),
         )
+
+
+def test_only_public_visits_have_coordinates():
+    point = dict(latitude=0, longitude=0)
+    with pytest.raises(ValueError):
+        Offering.model_validate(offering | dict(office=point))
+    with pytest.raises(ValueError):
+        Offering.model_validate(offering | dict(office=point | dict(latitude=91), visit="TEST"))
+    assert (
+        Offering.model_validate(offering | dict(office=point, visit="TEST")).office.longitude == 0
+    )

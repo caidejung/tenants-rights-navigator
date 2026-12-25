@@ -13,7 +13,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from starlette.middleware.base import RequestResponseEndpoint
 
-from .content import Citation, Guidance, Offering
+from .content import Citation, Guidance, Offering, Office
 from .db import session
 from .dependencies import observations
 from .editorial import lock
@@ -151,6 +151,8 @@ class Resource(BaseModel):
     instructions: str
     phone: str | None
     visit: str | None
+    office: Office | None
+    area_names: dict[str, str]
     languages: list[str]
     access: list[str]
     cost: str
@@ -160,11 +162,18 @@ class Resource(BaseModel):
 
 @app.get("/api/resources")
 def resources(db: DB) -> list[Resource]:
+    labels: dict[str, str] = {}
     result = []
     for row, item, check in visible(db, "program"):
         if not isinstance(item, Offering) or not check.due:
             continue
         entry = item.entry
+        missing = entry.areas - labels.keys()
+        if missing:
+            for area in db.scalars(
+                select(Area).where(Area.edition == entry.edition, Area.code.in_(missing))
+            ):
+                labels[area.code] = area.name + (f", {area.abbreviation}" if area.state else "")
         result.append(
             Resource(
                 key=row.key,
@@ -182,6 +191,7 @@ def resources(db: DB) -> list[Resource]:
                 expires_at=check.due,
                 issues=sorted(entry.issues),
                 areas=sorted(entry.areas),
+                area_names={code: labels[code] for code in sorted(entry.areas)},
                 **item.model_dump(exclude={"entry", "kind", "risk", "accepting_inquiries"}),
             )
         )

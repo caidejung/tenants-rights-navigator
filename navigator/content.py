@@ -74,6 +74,11 @@ class Guidance(StrictText):
         return self
 
 
+class Office(StrictText):
+    latitude: float = Field(ge=-90, le=90, strict=True, allow_inf_nan=False)
+    longitude: float = Field(ge=-180, le=180, strict=True, allow_inf_nan=False)
+
+
 class Offering(StrictText):
     kind: Literal["program"]
     entry: Submission
@@ -85,11 +90,14 @@ class Offering(StrictText):
     accepting_inquiries: Literal[True]
     phone: str | None = Field(default=None, pattern=r"^\+1[0-9]{10}$")
     visit: str | None = None
+    office: Office | None = None
     languages: list[str] = Field(default_factory=list, max_length=100)
     access: list[str] = Field(default_factory=list, max_length=30)
 
     @model_validator(mode="after")
     def provider(self) -> Self:
+        if self.office and not self.visit:
+            raise ValueError("Only include coordinates for a public visit address")
         if not any(
             s.url == self.entry.evidence_url and s.authority in {"provider", "agency", "court"}
             for s in self.sources
