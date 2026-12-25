@@ -276,3 +276,14 @@ test("J19 Check enlarged entry dispute questions and help links for mobile overf
   await page.getByText("Check the resource directory").click()
   await expect(page.getByLabel("Rental issue")).toHaveValue("I30")
 })
+
+test("J20 Keep a written intake route available without a phone number", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({ json: [{ ...item, access: ["Written intake"], issues: ["I25"] }] }),
+  )
+  await page.goto("/#resources")
+  await page.getByLabel("Rental issue").selectOption("I25")
+  await page.getByLabel("Access option").selectOption("Written intake")
+  await expect(page.getByText("Contact the program online")).toHaveAttribute("href", item.intake)
+  await expect(page.locator('article a[href^="tel:"]')).toHaveCount(0)
+})
