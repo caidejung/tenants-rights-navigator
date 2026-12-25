@@ -1,6 +1,8 @@
 """Public citation index. No application of law to tenant facts."""
 
+import json
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -78,4 +80,17 @@ INDEX = (
         "3451000",
         (),
     ),
+)
+
+# State directory paths transcribed from https://www.hud.gov/states
+HUD = tuple(
+    Reference(
+        f"{name} housing resources",
+        "U.S. Department of Housing and Urban Development",
+        "State information",
+        link,
+        code,
+        (),
+    )
+    for code, (name, link) in json.loads(Path(__file__).with_name("hud.json").read_text()).items()
 )

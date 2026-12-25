@@ -32,3 +32,17 @@ def test_no_arbitrary_fetch():
         observe("https://example.invalid/")
     with pytest.raises(ValueError):
         fingerprint(INDEX[0].url, b"Missing citation")
+
+
+def test_source_feed(client, db):
+    from navigator.monitor import record
+    from navigator.references import HUD
+
+    assert len({r.area for r in HUD}) == 51
+    assert all(r.url.startswith("https://www.hud.gov/states/") for r in HUD)
+    record(db, INDEX[0].url.split("#")[0], ("private fingerprint", "test cutoff"))
+    result = client.get("/api/sources")
+    assert "private fingerprint" not in result.text
+    assert result.json()[0]["currency"] == "test cutoff"
+    assert result.json()[-1]["outcome"] == "manual"
+    assert client.get("/api/guidance").json() == []

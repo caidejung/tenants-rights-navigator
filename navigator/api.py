@@ -1,5 +1,6 @@
 from datetime import datetime
 from typing import Annotated, Literal
+from urllib.parse import urldefrag
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
@@ -13,6 +14,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 
 from .content import Citation, Guidance, Offering
 from .db import session
+from .dependencies import observations
 from .editorial import lock
 from .intake import Key
 from .models import (
@@ -25,6 +27,7 @@ from .models import (
     Signal,
 )
 from .publication import visible
+from .references import HUD, INDEX, Reference
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 DB = Annotated[Session, Depends(session)]
@@ -221,3 +224,30 @@ def report(db: DB, request: Request, body: Report) -> Response:
     db.execute(insert(Signal).values(**body.model_dump()).on_conflict_do_nothing())
     db.commit()
     return Response(status_code=204)
+
+
+class SourcePage(BaseModel):
+    reference: Reference
+    observed: datetime | None
+    outcome: str
+    currency: str | None
+    last_change: datetime | None
+
+
+@app.get("/api/sources")
+def sources(db: DB) -> list[SourcePage]:
+    checks = observations(db)
+    result = []
+    for ref in (*INDEX, *HUD):
+        observation = checks.get(urldefrag(ref.url).url)
+        check, change = observation or (None, None)
+        result.append(
+            SourcePage(
+                reference=ref,
+                observed=check.observed if check else None,
+                outcome=check.outcome if check else "manual",
+                currency=check.currency if check else None,
+                last_change=change,
+            )
+        )
+    return result
