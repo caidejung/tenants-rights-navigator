@@ -1,0 +1,9 @@
+{
+  "prepare": "Describe the device or activity you noticed and which space it appears to cover.",
+  "missing": "If you’re unsure whether anything is being recorded, separate what you observed from your concerns.",
+  "questions": [
+    "Who can help me understand privacy rules for this space?",
+    "How can I raise a concern without exposing private images?"
+  ],
+  "followUp": { "if": "Are you also concerned about entry into the home?", "issue": "I30" }
+}
