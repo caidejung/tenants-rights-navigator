@@ -35,3 +35,14 @@ def test_reversible_in_disposable_schema(connection):
             "alembic_version"
         }
         savepoint.rollback()
+
+
+def test_immutable_history(connection):
+    import pytest
+    from sqlalchemy.exc import DBAPIError
+
+    for table in ("decision", "editorial_edition"):
+        for operation in ("DELETE FROM", "UPDATE"):
+            suffix = " SET version = 2" if operation == "UPDATE" else ""
+            with pytest.raises(DBAPIError, match="new editorial"), connection.begin_nested():
+                connection.exec_driver_sql(f"{operation} {table}{suffix}")
