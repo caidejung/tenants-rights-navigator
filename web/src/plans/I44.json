@@ -1,0 +1,9 @@
+{
+  "prepare": "Identify the town or city where the rental sits and the kind of building. The county selector cannot establish city coverage.",
+  "missing": "If you’re unsure about the town, check the location on the rental agreement with an adviser.",
+  "questions": [
+    "Which office can confirm whether local rent rules cover this unit?",
+    "How can I check for exceptions or ask for a rent history?"
+  ],
+  "followUp": { "if": "Have you received a proposed increase?", "issue": "I01" }
+}
