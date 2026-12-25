@@ -1,0 +1,9 @@
+{
+  "prepare": "Match each deduction to a room or item. Compare any move-in notes with the final inspection.",
+  "missing": "Without photos, recall what you reported when you moved in and who saw the condition.",
+  "questions": [
+    "How can I ask for the basis of each deduction?",
+    "What could help distinguish wear from damage in this situation?"
+  ],
+  "followUp": { "if": "Is there a separate repair bill?", "issue": "I29" }
+}
