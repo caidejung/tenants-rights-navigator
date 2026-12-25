@@ -16,3 +16,22 @@ def test_directory_foreign_keys(connection):
         "issue",
         "program",
     }
+
+
+def test_reversible_in_disposable_schema(connection):
+    from alembic import command
+    from alembic.config import Config
+
+    from navigator.db import Base
+
+    assert connection.exec_driver_sql("select current_schema()").scalar().startswith("test_")
+    config = Config("alembic.ini")
+    config.attributes["connection"] = connection
+    with connection.begin_nested() as savepoint:
+        command.downgrade(config, "base")
+        assert set(inspect(connection).get_table_names()) == {"alembic_version"}
+        command.upgrade(config, "head")
+        assert set(inspect(connection).get_table_names()) == set(Base.metadata.tables) | {
+            "alembic_version"
+        }
+        savepoint.rollback()

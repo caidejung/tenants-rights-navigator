@@ -1,6 +1,7 @@
 from alembic import context
-from navigator.db import Base, engine
+
 from navigator import models  # noqa: F401
+from navigator.db import Base, engine
 
 
 def run(connection):
