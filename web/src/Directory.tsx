@@ -1,3 +1,4 @@
+import { useText } from "./language"
 import { Sources } from "./Sources"
 import { Print } from "./Print"
 import { Referral } from "./Referral"
@@ -9,6 +10,7 @@ import { findResources, miles } from "./filter"
 import { External, NationalLinks, Status } from "./ui"
 
 export function Directory({ choices }: { choices: Choices }) {
+  const { t, lang } = useText()
   const records = usePublication("resources")
   const [near, sortNear] = useState("")
   const [query, setQuery] = useState("")
@@ -39,16 +41,17 @@ export function Directory({ choices }: { choices: Choices }) {
   )
   return (
     <div className="wrap page">
-      <h1>Resource directory</h1>
+      <h1>{t("Resource directory")}</h1>
       <p>
-        Search by service or organization. Leave out names of individuals, addresses, and personal
-        details.
+        {t(
+          "Search by service or organization. Leave out names of individuals, addresses, and personal details.",
+        )}
       </p>
       <div className="fields controls">
         <LocationChoice choices={choices} />
         <IssueChoice choices={choices} />
         <label>
-          Search resources
+          {t("Search resources")}
           <div className="input">
             <Search aria-hidden="true" />
             <input
@@ -62,19 +65,19 @@ export function Directory({ choices }: { choices: Choices }) {
         {available.length > 0 && (
           <>
             <Facet
-              label="Service"
+              label={t("Service")}
               items={available.map((r) => r.service)}
               value={service}
               change={setService}
             />
             <Facet
-              label="Language"
+              label={t("Language")}
               items={available.flatMap((r) => r.languages)}
               value={language}
               change={setLanguage}
             />
             <Facet
-              label="Access option"
+              label={t("Access option")}
               items={available.flatMap((r) => r.access)}
               value={access}
               change={setAccess}
@@ -90,26 +93,37 @@ export function Directory({ choices }: { choices: Choices }) {
             checked={near === choices.city}
             onChange={(e) => sortNear(e.target.checked ? choices.city : "")}
           />{" "}
-          Sort equally relevant results by straight-line distance from the Census reference point
-          for {choices.locality.name}. Travel distances vary.
+          {t(
+            "Sort equally relevant results by straight-line distance from the Census reference point for",
+          )}{" "}
+          {choices.locality.name}. {t("Travel distances vary.")}
         </label>
       )}
       <div className="columns">
         <section className="result">
-          <h2>{choices.location ?? "All service areas"}</h2>
+          <h2>{choices.location ?? t("All service areas")}</h2>
           {available.length > 0 && !choices.location && (
-            <p>You’re browsing all locations. Choose the rental area to check service coverage.</p>
+            <p>
+              {t(
+                "You’re browsing all locations. Choose the rental area to check service coverage.",
+              )}
+            </p>
           )}
           {!results.length && (
             <div>
               <External href={statePage?.url ?? "https://www.hud.gov/states"}>
                 {statePage
-                  ? statePage.title + " · HUD"
-                  : "Find your state’s housing resources · HUD"}
+                  ? lang === "en"
+                    ? statePage.title + " · HUD"
+                    : choices.places.data?.areas.find((a) => a.code === choices.state)?.name +
+                      " · " +
+                      t("Find your state’s housing resources · HUD")
+                  : t("Find your state’s housing resources · HUD")}
               </External>
               <p className="small">
-                This federal directory is a separate starting point. Ask the provider which areas it
-                serves and whether it has openings.
+                {t(
+                  "This federal directory is a separate starting point. Ask the provider which areas it serves and whether it has openings.",
+                )}
               </p>
             </div>
           )}
@@ -118,20 +132,27 @@ export function Directory({ choices }: { choices: Choices }) {
           ) : !choices.places.data ? (
             <Status label="service areas" {...choices.places} />
           ) : records.data.some((r) => r.edition !== choices.places.data?.edition) ? (
-            <p role="alert">Location data changed. Reload before checking service coverage.</p>
+            <p role="alert">
+              {t("Location data changed. Reload before checking service coverage.")}
+            </p>
           ) : (
             <>
               <p role="status">
                 {records.data.length === 0
-                  ? "There are no verified listings in this directory yet. National links are available separately."
+                  ? t(
+                      "There are no verified listings in this directory yet. National links are available separately.",
+                    )
                   : results.length
-                    ? results.length + (results.length === 1 ? " listing found" : " listings found")
-                    : "No verified listings match these filters. Try removing a filter."}
+                    ? results.length +
+                      " " +
+                      (results.length === 1 ? t("listing found") : t("listings found"))
+                    : t("No verified listings match these filters. Try removing a filter.")}
               </p>
               {(access || language) && (
                 <p>
-                  Only confirmed options are shown. Other providers may offer support. Clear the
-                  filters to ask them directly.
+                  {t(
+                    "Only confirmed options are shown. Other providers may offer support. Clear the filters to ask them directly.",
+                  )}
                 </p>
               )}
               <button
@@ -144,7 +165,7 @@ export function Directory({ choices }: { choices: Choices }) {
                   choices.clearIssues()
                 }}
               >
-                Clear search and issue
+                {t("Clear search and issue")}
               </button>
               {results.map((r) => (
                 <Referral
@@ -182,14 +203,17 @@ function Facet({
   value: string
   change: (value: string) => void
 }) {
+  const { t } = useText()
   const options = Array.from(new Set(items)).sort()
   if (!options.length && !value) return null
   return (
     <label>
       {label}
       <select autoComplete="off" value={value} onChange={(e) => change(e.target.value)}>
-        <option value="">Any</option>
-        {value && !options.includes(value) && <option value={value}>No longer listed</option>}
+        <option value="">{t("Any")}</option>
+        {value && !options.includes(value) && (
+          <option value={value}>{t("No longer listed")}</option>
+        )}
         {options.map((item) => (
           <option key={item}>{item}</option>
         ))}

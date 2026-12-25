@@ -51,3 +51,20 @@ test("urgent help works in French even if public feeds fail", async ({ page }) =
   await expect(page.getByText("Appeler le 211")).toHaveAttribute("href", "tel:211")
   await expect(page.getByText(/Trouver une aide juridique/)).toBeVisible()
 })
+
+test("interface language does not change a chosen service language", async ({ page }) => {
+  const { item } = await import("./fixture")
+  await page.route("**/api/resources", (route) =>
+    route.fulfill({
+      json: [
+        { ...item, languages: ["Spanish"] },
+        { ...item, key: "other", languages: ["English"] },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  await page.getByRole("combobox", { name: "Language", exact: true }).selectOption("Spanish")
+  await page.locator(".language select").selectOption("fr")
+  await expect(page.getByRole("combobox", { name: "Langue", exact: true })).toHaveValue("Spanish")
+  await expect(page.getByRole("article")).toHaveCount(1)
+})

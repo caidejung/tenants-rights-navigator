@@ -321,5 +321,69 @@
     "Evitar el desalojo · USA.gov",
     "Éviter une expulsion · USA.gov",
     "避免被驱逐 · USA.gov"
+  ],
+  "Resource directory": ["Directorio de recursos", "Annuaire des aides", "援助资源目录"],
+  "Search by service or organization. Leave out names of individuals, addresses, and personal details.": [
+    "Busca por servicio u organización. No escribas nombres personales, direcciones ni datos privados.",
+    "Cherchez un service ou un organisme. Évitez les noms de personnes, les adresses et les données personnelles.",
+    "按服务或机构搜索。请勿输入个人姓名、地址或其他隐私信息。"
+  ],
+  "Search resources": ["Buscar recursos", "Rechercher une aide", "搜索援助资源"],
+  "All service areas": ["Todas las zonas", "Toutes les zones", "所有服务地区"],
+  "You’re browsing all locations. Choose the rental area to check service coverage.": [
+    "Elige la zona de la vivienda para comprobar la cobertura.",
+    "Sélectionnez le lieu du logement pour vérifier la zone desservie.",
+    "请选择出租屋所在地以查看服务范围。"
+  ],
+  "Find your state’s housing resources · HUD": [
+    "Buscar recursos de tu estado · HUD",
+    "Aides au logement par État · HUD",
+    "查找所在州的住房资源 · HUD"
+  ],
+  "This federal directory is a separate starting point. Ask the provider which areas it serves and whether it has openings.": [
+    "Este directorio federal es independiente. Confirma la zona y la disponibilidad con el proveedor.",
+    "Cet annuaire fédéral est indépendant. Demandez au service quelles zones il couvre et s’il reste des places.",
+    "这是独立的联邦目录。请向机构确认服务范围和名额。"
+  ],
+  "Location data changed. Reload before checking service coverage.": [
+    "Cambió la información geográfica. Recarga la página para comprobar la cobertura.",
+    "Les lieux ont changé. Actualisez la page pour vérifier les zones desservies.",
+    "地区数据已更改，请刷新页面后再查看服务范围。"
+  ],
+  "There are no verified listings in this directory yet. National links are available separately.": [
+    "Aún no hay servicios verificados en el directorio. Puedes usar los enlaces nacionales.",
+    "Cet annuaire ne contient encore aucun service vérifié. Consultez les liens nationaux.",
+    "目录中暂时没有已核实的服务。可查阅全国求助渠道。"
+  ],
+  "No verified listings match these filters. Try removing a filter.": [
+    "No hay servicios verificados con estos filtros. Prueba a quitar uno.",
+    "Aucun service vérifié ne correspond. Essayez de retirer un filtre.",
+    "没有符合条件的已核实服务。请尝试减少筛选条件。"
+  ],
+  "Only confirmed options are shown. Other providers may offer support. Clear the filters to ask them directly.": [
+    "Solo se muestran opciones confirmadas. Quita los filtros para preguntar a otros proveedores.",
+    "Seules les options confirmées sont affichées. Retirez les filtres pour contacter les autres organismes.",
+    "只显示已确认的选项。清除筛选后可直接向其他机构咨询。"
+  ],
+  "Clear search and issue": [
+    "Borrar búsqueda y problema",
+    "Effacer la recherche et le sujet",
+    "清除搜索和问题"
+  ],
+  "Any": ["Cualquiera", "Tous", "不限"],
+  "No longer listed": ["Ya no figura", "Indisponible", "已下架"],
+  "Service": ["Servicio", "Service", "服务"],
+  "Access option": ["Accesibilidad", "Accessibilité", "无障碍选项"],
+  "listing found": ["servicio encontrado", "service trouvé", "项匹配服务"],
+  "listings found": ["servicios encontrados", "services trouvés", "项匹配服务"],
+  "Sort equally relevant results by straight-line distance from the Census reference point for": [
+    "Ordenar los resultados igual de relevantes por distancia en línea recta desde el punto de referencia del censo de",
+    "À pertinence égale, trier par distance à vol d’oiseau depuis le point de référence du recensement pour",
+    "按距以下地区人口普查参考点的直线距离排列相关度相同的结果"
+  ],
+  "Travel distances vary.": [
+    "El recorrido real puede variar.",
+    "Les trajets réels peuvent varier.",
+    "实际路程可能不同。"
   ]
 }
