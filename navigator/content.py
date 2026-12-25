@@ -64,7 +64,7 @@ class Guidance(StrictText):
     def supported(self) -> Self:
         if self.sunset and self.effective >= self.sunset:
             raise ValueError("Invalid effective interval")
-        if self.area != "US" and not re.fullmatch(r"[0-9]{2}([0-9]{3})?", self.area):
+        if self.area != "US" and not re.fullmatch(r"[0-9]{2}([0-9]{3}([0-9]{2})?)?", self.area):
             raise ValueError("Unsupported area")
         authorities = {c.authority for c in self.sources}
         if "provider" in authorities or (self.claim == "binding" and "primary" not in authorities):

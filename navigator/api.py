@@ -4,6 +4,7 @@ from urllib.parse import urldefrag
 
 from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl
 from sqlalchemy import func, select, text
@@ -19,10 +20,12 @@ from .editorial import lock
 from .intake import Key
 from .models import (
     Area,
+    CountyPart,
     Issue,
     IssueGroup,
     IssueLink,
     IssueTerm,
+    Locality,
     Release,
     Signal,
 )
@@ -30,6 +33,7 @@ from .publication import visible
 from .references import HUD, INDEX, Reference
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
+app.add_middleware(GZipMiddleware, minimum_size=4096)
 DB = Annotated[Session, Depends(session)]
 
 
@@ -251,3 +255,42 @@ def sources(db: DB) -> list[SourcePage]:
             )
         )
     return result
+
+
+class Municipality(BaseModel):
+    code: str
+    name: str
+    counties: list[str]
+    latitude: float
+    longitude: float
+
+
+class Municipalities(BaseModel):
+    edition: str
+    places: list[Municipality]
+
+
+@app.get("/api/municipalities")
+def municipalities(db: DB) -> Municipalities:
+    edition = db.scalar(select(Release.edition).where(Release.active))
+    if not edition:
+        raise HTTPException(503)
+    query = (
+        select(Locality.code, Area.name, Locality.latitude, Locality.longitude, CountyPart.county)
+        .select_from(Locality)
+        .join(Area)
+        .join(
+            CountyPart,
+            (CountyPart.place == Locality.code) & (CountyPart.edition == Locality.edition),
+        )
+        .where(Locality.edition == edition)
+        .order_by(Area.name, Area.code, CountyPart.county)
+    )
+    places: dict[str, Municipality] = {}
+    for code, name, lat, lon, county in db.execute(query):
+        if code not in places:
+            places[code] = Municipality(
+                code=code, name=name, counties=[], latitude=lat, longitude=lon
+            )
+        places[code].counties.append(county)
+    return Municipalities(edition=edition, places=list(places.values()))

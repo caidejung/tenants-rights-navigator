@@ -40,3 +40,21 @@ def test_reference_to_api(db, client):
     assert areas["11001"]["state"] == "11"
     assert areas["09110"]["name"].endswith("Planning Region")
     assert client.get("/api/resources").json() == []
+
+
+def test_city_parts(db, client):
+    from navigator.municipal import load
+
+    if not (CACHE / "sub.csv").exists():
+        pytest.skip("Load Census place files")
+    install(
+        db,
+        parse((CACHE / "counties.zip").read_bytes(), (CACHE / "reference.csv").read_bytes()),
+        True,
+    )
+    assert load(db) == (19479, 20727)
+    rows = {r["code"]: r for r in client.get("/api/municipalities").json()["places"]}
+    assert len(rows) == 19479
+    assert rows["3451000"]["counties"] == ["34013"]
+    assert len(rows["3651000"]["counties"]) == 5
+    assert len(client.get("/api/locations").json()["areas"]) == 3195
