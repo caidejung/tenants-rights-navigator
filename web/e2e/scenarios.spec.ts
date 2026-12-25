@@ -152,3 +152,15 @@ test("J11 Preserve individual help when sublet guidance cannot load", async ({ p
   )
   await expect(page.getByText(/haven’t verified/)).toHaveCount(0)
 })
+
+test("J12 Print early termination questions with external links and an advice disclaimer", async ({
+  page,
+}) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I11")
+  await page.emulateMedia({ media: "print" })
+  await expect(page.getByText(/What options could reduce/)).toBeVisible()
+  await expect(page.getByText("Add “Someone else may take my place”")).toBeHidden()
+  await expect(page.locator("footer")).toContainText("General information only")
+  await expect(page.getByRole("link", { name: /Find legal aid/ })).toBeVisible()
+})
