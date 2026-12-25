@@ -3,10 +3,12 @@
 import argparse
 from datetime import UTC, datetime, timedelta
 
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from .db import engine
 from .dependencies import check_status, observations
+from .models import RegisterSnapshot
 from .monitor import URLS
 from .register import latest
 
@@ -16,6 +18,28 @@ def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
     messages = []
     if not latest(db, now).documents:
         messages.append("Check the HUD publication feed")
+    successful = select(RegisterSnapshot).where(RegisterSnapshot.documents.is_not(None))
+    before = db.scalar(
+        successful.where(RegisterSnapshot.observed < since)
+        .order_by(RegisterSnapshot.observed.desc())
+        .limit(1)
+    )
+    window = db.scalars(
+        successful.where(RegisterSnapshot.observed >= since).order_by(RegisterSnapshot.observed)
+    )
+    seen = {
+        doc["document_number"]: doc
+        for doc in (before.documents if before and before.documents else [])
+    }
+    baseline = before is not None
+    for snapshot in window:
+        for doc in snapshot.documents or []:
+            number = doc["document_number"]
+            if baseline and seen.get(number) != doc:
+                label = "revised" if number in seen else "new"
+                messages.append(f"{label} HUD {doc['type']} {number} {doc['pdf_url']}")
+            seen[number] = doc
+        baseline = True
     for url in URLS:
         row, change = checks.get(url, (None, None))
         status = check_status(row, now)

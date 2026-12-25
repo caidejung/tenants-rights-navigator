@@ -2,8 +2,8 @@
 
 from datetime import UTC, date, datetime, timedelta
 from http.client import HTTPException
-from typing import Literal
-from urllib.request import Request, build_opener
+from typing import Any, Literal
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import select
@@ -53,9 +53,12 @@ def parse(data: bytes, today: date) -> list[dict[str, str]]:
     return [row.model_dump(mode="json", exclude={"agencies"}) for row in items]
 
 
-def refresh() -> None:
-    from .monitor import NoRedirect
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
+        return None
 
+
+def refresh() -> None:
     docs = None
     try:
         with build_opener(NoRedirect()).open(

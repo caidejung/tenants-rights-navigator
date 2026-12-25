@@ -38,3 +38,16 @@ def test_reject_untrusted_feed(changes):
     now = datetime.now(UTC)
     with pytest.raises(ValueError):
         parse(json.dumps({"results": [payload(now) | changes]}).encode(), now.date())
+
+
+def test_report_compares_successful_snapshots_once(db):
+    from navigator.source_report import alerts
+
+    now = datetime.now(UTC)
+    docs = parse(json.dumps({"results": [payload(now)]}).encode(), now.date())
+    for offset, values in enumerate(
+        [docs, None, [docs[0] | {"title": "revision"}], [docs[0] | {"title": "revision"}]]
+    ):
+        db.add(RegisterSnapshot(observed=now + timedelta(seconds=offset), documents=values))
+    messages = alerts(db, now + timedelta(seconds=4), now + timedelta(seconds=1))
+    assert len([m for m in messages if m.startswith("revised HUD")]) == 1

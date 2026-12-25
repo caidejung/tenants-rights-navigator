@@ -7,9 +7,9 @@ import re
 import time
 from datetime import UTC, datetime
 from http.client import HTTPException
-from typing import Any, NamedTuple
+from typing import NamedTuple
 from urllib.parse import urldefrag
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import Request, build_opener
 
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from .db import engine
 from .models import SourceCheck
 from .references import INDEX
-from .register import refresh
+from .register import NoRedirect, refresh
 
 MAX_BYTES = 8 * 1024 * 1024
 URLS = sorted({urldefrag(r.url).url for r in INDEX})
@@ -28,11 +28,6 @@ class Snapshot(NamedTuple):
     digest: str
     currency: str | None
     credits: list[str] | None = None
-
-
-class NoRedirect(HTTPRedirectHandler):
-    def redirect_request(self, *args: Any, **kwargs: Any) -> None:
-        return None
 
 
 def observe(url: str) -> Snapshot:
