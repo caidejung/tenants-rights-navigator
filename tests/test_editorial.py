@@ -211,3 +211,27 @@ def test_cutoff(client, db, desk, monkeypatch):
     assert len(client.get("/api/guidance").json()) == 1
     monkeypatch.setattr("navigator.publication.publication_time", lambda db: check.due)
     assert client.get("/api/guidance").json() == []
+
+
+def test_lock_is_per_record_and_released_on_rollback():
+    from uuid import uuid4
+
+    from sqlalchemy import func, select
+    from sqlalchemy.orm import Session
+
+    from navigator.db import engine
+    from navigator.editorial import lock
+
+    key = uuid4().hex
+    with Session(engine()) as first, Session(engine()) as second:
+        lock(first, "guidance", key)
+
+        def available(kind):
+            return second.scalar(
+                select(func.pg_try_advisory_xact_lock(func.hashtext(kind + "/" + key)))
+            )
+
+        assert not available("guidance")
+        assert available("program")
+        first.rollback()
+        assert available("guidance")
