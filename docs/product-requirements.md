@@ -35,7 +35,7 @@ Keep identifiers stable when priorities change. Record implementation evidence a
 | R09 | Allow partial or missing locations | A tenant may know only the state | Initial | P0 | With a state alone, show only confirmed state and national matches. With no location, label national material and keep browsing available. | Partial |
 | R10 | Separate levels of legal coverage | Local material may have narrow scope | Initial | P0 | Label each applicable federal, state, county, or municipal source separately. Exclude neighboring material and omit inapplicable levels. | Partial |
 | R11 | Explain gaps in geographic coverage | Missing records can look like an absence of rights | Initial | P0 | For an unsupported place, name the gap, offer broader verified help where available, and allow location changes without implying no protections exist | Partial |
-| R12 | Match areas that cross boundaries | A city can span several counties | Later | P0 | For a city spanning 2 counties, retain citywide matches while awaiting county confirmation, then add only the selected county’s matches | Proposed |
+| R12 | Match areas that cross boundaries | A city can span several counties | Later | P0 | For a city spanning 2 counties, retain citywide matches while awaiting county confirmation, then add only the selected county’s matches | Local |
 
 ## Finding and comparing assistance
 
@@ -57,7 +57,7 @@ Keep identifiers stable when priorities change. Record implementation evidence a
 | R21 | Explain tentative screening results | Missing answers must not become denials | Later | P0 | For aligned, conflicting, and incomplete answers, show the relevant provider criterion, flag uncertainty, and keep contact options available in each case | Local |
 | R22 | Recognize common search terms | A tenant may describe symptoms instead of services | Initial | P1 | For each reviewed synonym pair, both terms return the designated relevant resource in the top 5 results of a fixed test set | Partial |
 | R23 | Rank by confirmed coverage and relevance | Nearby services can be out of scope | Initial | P0 | With otherwise equal records, a direct topic match precedes a general match, an out-of-area result is absent, and repeated queries preserve order | Partial |
-| R24 | Offer optional distance ordering | Travel affects in-person access | Later | P2 | Within equally relevant covered results, sort known distances from a selected locality center nearest first, label estimates, and place unknown distances last | Proposed |
+| R24 | Offer optional distance ordering | Travel affects in-person access | Later | P2 | Within equally relevant covered results, sort known distances from a selected Census place reference point nearest first, label estimates, and place unknown distances last | Local |
 
 ## Legal information and editorial review
 

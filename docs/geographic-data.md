@@ -11,7 +11,11 @@ The [parser](../navigator/census.py) joins the [2024 national county Gazetteer](
 - The [national test](../tests/test_nationwide.py) compares API output with the reference by code, name, and parent. The local run matched 51 state-level areas and 3,144 county-level areas. The figures describe this release only. Neither count is a hardcoded list of jurisdictions.
 - Before a vintage change, select compatible source files, independently review their digests and layouts, and document changes before updating the pins. Stage without activation and compare the candidate with the prior snapshot. Keep the prior release active if scope, compatibility, or provider impact is uncertain.
 
-This implementation handles names and codes only. It lacks polygons, successor review, production rollback controls, and independent sign-off. A development activation grants no publication authority.
+The [place loader](../navigator/municipal.py) compares [Gazetteer places](https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2024_Gazetteer/2024_Gaz_place_national.zip) with the [2024 subcounty estimates](https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024.csv). See the [file layout](https://www2.census.gov/programs-surveys/popest/technical-documentation/file-layouts/2020-2024/SUB-EST2024.pdf). It selects the 162 identities and joins 157 county parts, excluding place code 99990. The matched set contains 19,479 places and 20,727 county links. It excludes Gazetteer places outside that set. Do not infer that every community, court, or municipality is present.
+
+The state and county load precedes the separate place transaction in `make load`. If the place load fails, check both input hashes and restore the missing layer before using municipal results. A partial load cannot establish city coverage. The optional distance order uses a Gazetteer internal point and public office coordinates. It measures straight-line distance and never resolves a tenant's address.
+
+The implementation lacks polygons, successor review, production rollback controls, and independent sign-off. A development activation grants no publication authority.
 
 ## Identity across releases
 

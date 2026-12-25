@@ -6,7 +6,7 @@ Each row pairs related acceptance checks. Append A or B to the test ID to identi
 
 ## Dependencies and exceptional cases
 
-- Establish reviewed jurisdiction boundaries and service areas before matching. If a boundary is ambiguous, fall back to the confirmed level. Defer county matching in split cities until R12 is available.
+- Establish reviewed jurisdiction boundaries and service areas before matching. If a boundary is ambiguous, fall back to the confirmed level. Require explicit county confirmation in split cities.
 - Apply review status and geographic exclusions before ranking. Use a fixed, versioned query set with independently reviewed expected results. For R22, divide queries with a designated result in the top 5 by all evaluated queries. Count empty results as misses and report the query count alongside the rate.
 - Verify contact routes independently of topic coverage. If no verified route exists, explain the gap and offer another search. Never substitute an unchecked number, even in urgent help. Resolve gaps in urgent coverage before launching the affected path.
 - Keep browsing available if screening or distance data is unavailable. Require reviewed provider criteria before screening and a known locality center before estimating distance.
@@ -40,7 +40,7 @@ Each row pairs related acceptance checks. Append A or B to the test ID to identi
 | R21 | J02 | T21 | Use aligned answers and inspect the cited criterion and contact option | Repeat with conflicting and missing answers and check for uncertainty and continued access |
 | R22 | J07 | T22 | Run both terms of every reviewed pair and record the first relevant rank | Move the designated result to position 6 and verify the evaluation flags the miss |
 | R23 | J07, J25 | T23 | Repeat a mixed query and compare the ordered identifiers and topic ranks | Add an out-of-area exact match and verify exclusion |
-| R24 | J14 | T24 | Sort equally relevant offices and check estimates against locality center distances | Include an unknown distance and verify it appears last |
+| R24 | J14 | T24 | Sort equally relevant offices and check estimates against Census place reference distances | Include an unknown distance and verify it appears last |
 | R25 | J11, J15, J19, J21 | T25 | Inspect scope, limits, and referral on each guidance page | Check the print view for the same limits and absence of promises |
 | R26 | J08, J11, J15, J22 | T26 | Compare each citation with the claim and its geographic scope | Remove each required field in turn, then substitute a summary for primary authority and expect rejection |
 | R27 | J21 | T27 | Inspect guidance with consistent reviewed timing information against its source | Use absent and conflicting timing sources and verify no generated date and a contact where available |
@@ -140,7 +140,7 @@ The checks below exercise portions of the planned scenarios. Only the current pa
 
 | Journey or check | Evidence | Scope and open questions |
 | --- | --- | --- |
-| J04, J05, T01–T03, T07 | [Browser journeys](../web/e2e/journeys.spec.ts) and [catalog tests](../tests/test_catalog.py) | Enter each page, browse without disclosing a location, inspect issue examples, and independently change rental area and topic. City matching and reviewed action plans remain open. |
+| J04, J05, T01–T03, T07 | [Browser journeys](../web/e2e/journeys.spec.ts) and [catalog tests](../tests/test_catalog.py) | Enter each page, browse without disclosing a location, inspect issue examples, and independently change rental area and topic. Reviewed action plans remain open. |
 | J01, T35 | [Directory outage](../web/e2e/journeys.spec.ts) and [fetch tests](../web/src/data.test.ts) | Retain the search through a failed directory load and retry. National help links remain available. No claim of offline support. |
 | J13, J25, T09, T11, T43 | [Release tests](../tests/test_areas.py), [input checks](../tests/test_census.py), and [national API reconciliation](../tests/test_nationwide.py) | Check code preservation, complete dated sets, empty coverage, and parentage. Municipal ambiguity, mixed legal and service coverage, and release review remain open. |
 | J07, J23, J24, T13–T16, T22, T28–T29, T41 | [Private intake](../tests/test_intake.py), [API](../tests/test_api.py), and [filters](../web/src/filter.test.ts) | Check unsafe links, unreviewed and withdrawn submissions, phrase matching, and state versus county reach. No substantive verification or ranked benchmark. |
@@ -155,7 +155,16 @@ Each journey has a browser check for at least part of its path. Later journeys o
 | Requirement | Evidence and limits |
 | --- | --- |
 | R04–R06 | [Preparation coverage](../web/src/Preparation.test.ts), [overlap](../web/e2e/overlap.spec.ts), and [journey scenarios](../web/e2e/scenarios.spec.ts) exercise alternate questions, shared referrals, and urgent help. Preparation prompts contain no legal determinations. |
-| R08–R12 | [County search](../web/e2e/location.spec.ts) requires confirmation. [Guidance](../web/e2e/guidance.spec.ts) and [scope checks](../web/src/coverage.test.ts) exercise federal, state, and county layers. J13 uses statewide fallback. Municipal resolution is open. |
-| R13–R23 | [Directory checks](../web/e2e/directory.spec.ts), [search checks](../web/src/filter.test.ts), and J01, J02, J07, J10, J14, J18, and J20 in the journey scenarios cover contact methods, criteria, optional self-comparison, and confirmed filters. Only program-wide access features are supported. Independent relevance review and R24 remain open. |
+| R08–R12 | [County search](../web/e2e/location.spec.ts) requires confirmation. [Guidance](../web/e2e/guidance.spec.ts) and [scope checks](../web/src/coverage.test.ts) exercise federal, state, and county layers. J13 uses statewide fallback. See the place checks below for municipal selection. |
+| R13–R23 | [Directory checks](../web/e2e/directory.spec.ts), [search checks](../web/src/filter.test.ts), and J01, J02, J07, J10, J14, J18, and J20 in the journey scenarios cover contact methods, criteria, optional self-comparison, and confirmed filters. Only program-wide access features are supported. Independent relevance review remains open. |
 | R25–R30, R40–R41 | [Content validation](../tests/test_content.py), [editorial workflow](../tests/test_editorial.py), [staff scope](../tests/test_staff.py), and J23–J24 exercise authority types, precise cutoffs, replacement, stale links, and reports. Permissions use controlled identities. Human qualifications and claim accuracy cannot be inferred. |
 | R31–R39 | [Access](../web/e2e/access.spec.ts), [privacy](../web/e2e/privacy.spec.ts), and J02, J12, J17, and J19 cover reflow, print media, keyboard recovery, clearing, and browser requests. Screen readers, physical print output, and infrastructure logs still need review. |
+
+### Official documents and places
+
+| Tasks | Checks | Limits |
+| --- | --- | --- |
+| J13, J25, R08–R12, R43 | [Geographic reconciliation](../tests/test_nationwide.py) and [T12 county choices](../web/e2e/location.spec.ts) cover multiple county links, citywide results, and explicit county selection. | The Census subset supplies choices. Court districts and partial provider territories still require separate evidence. |
+| J14, R23–R24 | [T24 distance order](../web/e2e/directory.spec.ts) and [ranking](../web/src/filter.test.ts) exercise ties, unknown distances, and a nearby excluded office. | Controlled offices only. The reference point is independent of the tenant's location within the place. |
+| J03, J04, J15, R04, R10, R25–R29 | [Source search](../web/e2e/sources.spec.ts), [source checks](../tests/test_references.py), [HUD documents](../tests/test_register.py), and [editorial dependencies](../tests/test_editorial.py) cover issue routing, pinpoint links, failed scans, changed sources, and suppressed versions. | A source match or a publication date cannot decide eligibility, timing, or legal applicability. |
+| J12, J17, J19, R31–R36 | [Guide and source journeys](../web/e2e/sources.spec.ts) and [access checks](../web/e2e/access.spec.ts) exercise language changes, print styles, and narrow views. | Manual accessibility testing and independent translation review remain open. |
