@@ -199,3 +199,15 @@ def test_anonymous_report(client, db, desk):
         resolve(db, signal.id, "again")
     assert send().status_code == 204
     assert len(list(db.scalars(select(Signal)))) == 2
+
+
+def test_cutoff(client, db, desk, monkeypatch):
+    draft(db, "test", 0, Guidance.model_validate(guide), "test")
+    publish(db, desk)
+    _, _, check = next(visible(db, "guidance"))
+    monkeypatch.setattr(
+        "navigator.publication.publication_time", lambda db: check.due - timedelta(microseconds=1)
+    )
+    assert len(client.get("/api/guidance").json()) == 1
+    monkeypatch.setattr("navigator.publication.publication_time", lambda db: check.due)
+    assert client.get("/api/guidance").json() == []

@@ -11,6 +11,11 @@ from .editorial import check_scope, decode
 from .models import Decision, Edition
 
 
+def publication_time(db: Session) -> datetime:
+    instant: datetime = db.execute(select(func.clock_timestamp())).scalar_one()
+    return instant
+
+
 def visible(
     db: Session, kind: str, key: str | None = None
 ) -> Iterator[tuple[Edition, Content, Decision]]:
@@ -33,7 +38,7 @@ def visible(
     groups: dict[Edition, dict[str, Decision]] = {}
     for row, event in db.execute(rows):
         groups.setdefault(row, {})[event.action] = event
-    now: datetime = db.execute(select(func.clock_timestamp())).scalar_one()
+    now = publication_time(db)
     for row, events in groups.items():
         if set(events) != {"verify", "approve", "publish"}:
             continue
