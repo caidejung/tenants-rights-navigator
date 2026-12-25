@@ -19,6 +19,7 @@ from .db import engine
 from .models import SourceCheck
 from .references import INDEX
 
+MAX_BYTES = 8 * 1024 * 1024
 URLS = sorted({urldefrag(r.url).url for r in INDEX})
 
 
@@ -34,8 +35,8 @@ def observe(url: str) -> tuple[str, str | None]:
         Request(url, headers={"User-Agent": "TenantRightsNavigator/1.0 (public source review)"}),
         timeout=12,
     ) as response:
-        body = response.read(4_000_001)
-        if response.status != 200 or len(body) > 4_000_000 or len(body) < 512:
+        body = response.read(MAX_BYTES + 1)
+        if response.status != 200 or len(body) > MAX_BYTES or len(body) < 512:
             raise ValueError("Unexpected response")
     return fingerprint(url, body)
 

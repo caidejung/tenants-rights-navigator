@@ -53,3 +53,28 @@ def test_handbook_pages_share_a_monitor():
 
     assert len([url for url in URLS if url.endswith("/t_i_r.pdf")]) == 1
     assert any("I01" in ref.issues and ref.url.endswith("t_i_r.pdf#page=23") for ref in INDEX)
+
+
+def test_pdf_download_bound(monkeypatch):
+    from io import BytesIO
+
+    import pytest
+
+    from navigator import monitor
+
+    class Publisher:
+        size = 4024949
+
+        def open(self, request, timeout):
+            class Document(BytesIO):
+                status = 200
+
+            return Document(b"%PDF-".ljust(self.size))
+
+    publisher = Publisher()
+    monkeypatch.setattr(monitor, "build_opener", lambda *args: publisher)
+    url = next(u for u in monitor.URLS if u.endswith("/t_i_r.pdf"))
+    assert monitor.observe(url)[0]
+    publisher.size = monitor.MAX_BYTES + 1
+    with pytest.raises(ValueError):
+        monitor.observe(url)
