@@ -1,0 +1,9 @@
+{
+  "prepare": "Describe the location of the concern and how it affects use of the building. Avoid putting yourself at risk to collect details.",
+  "missing": "If you cannot see the source, report only what you noticed from a safe place.",
+  "questions": [
+    "Which local office handles urgent building concerns?",
+    "How can I ask about temporary arrangements if the unit cannot be used?"
+  ],
+  "followUp": { "if": "Would you like help finding an inspection?", "issue": "I28" }
+}
