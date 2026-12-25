@@ -1,0 +1,9 @@
+{
+  "prepare": "Compare the old and new payment amounts and look for the office named on the change notice.",
+  "missing": "If no letter arrived, describe the change you noticed and the last contact with the program.",
+  "questions": [
+    "How can I check the calculation and ask about review options promptly?",
+    "What should I ask about paying rent while the change is under review?"
+  ],
+  "followUp": { "if": "Do you need help covering the new amount?", "issue": "I02" }
+}
