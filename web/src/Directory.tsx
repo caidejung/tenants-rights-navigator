@@ -78,6 +78,9 @@ export function Directory({ choices }: { choices: Choices }) {
       <div className="columns">
         <section className="result">
           <h2>{choices.location ?? "All service areas"}</h2>
+          {available.length > 0 && !choices.location && (
+            <p>You’re browsing all locations. Choose the rental area to check service coverage.</p>
+          )}
           {!records.data ? (
             <Status label="the directory" {...records} />
           ) : (
@@ -86,7 +89,7 @@ export function Directory({ choices }: { choices: Choices }) {
                 {records.data.length === 0
                   ? "There are no verified listings in this directory yet. National links are available separately."
                   : results.length
-                    ? results.length + " listings found"
+                    ? results.length + (results.length === 1 ? " listing found" : " listings found")
                     : "No verified listings match these filters. Try removing a filter."}
               </p>
               {(access || language) && (
@@ -108,7 +111,13 @@ export function Directory({ choices }: { choices: Choices }) {
                 Clear search and issue
               </button>
               {results.map((r) => (
-                <Referral key={r.key + "/" + r.version} r={r} areas={areas} />
+                <Referral
+                  key={r.key + "/" + r.version}
+                  r={r}
+                  areas={areas}
+                  catalog={choices.topics.data ?? []}
+                  selected={choices.selected}
+                />
               ))}
             </>
           )}

@@ -1,8 +1,18 @@
 import { Eligibility } from "./Eligibility"
 import { Evidence } from "./Evidence"
 import { External } from "./ui"
-import type { Resource } from "./data"
-export function Referral({ r, areas }: { r: Resource; areas: Map<string, string> }) {
+import type { Resource, Topic } from "./data"
+export function Referral({
+  r,
+  areas,
+  catalog,
+  selected,
+}: {
+  r: Resource
+  areas: Map<string, string>
+  catalog: Topic[]
+  selected: string[]
+}) {
   return (
     <article>
       <h3>{r.title}</h3>
@@ -10,6 +20,15 @@ export function Referral({ r, areas }: { r: Resource; areas: Map<string, string>
         {r.organization} · {r.service}
       </p>
       <p>{r.description}</p>
+      <p>
+        {selected.length ? "Matching issues" : "Rental issues"} —{" "}
+        {catalog
+          .filter(
+            (t) => r.issues.includes(t.code) && (!selected.length || selected.includes(t.code)),
+          )
+          .map((t) => t.title)
+          .join(" · ") || "Check with the provider"}
+      </p>
       <p>
         Service area — {r.areas.map((code) => areas.get(code) ?? "Check with provider").join(" · ")}
       </p>
