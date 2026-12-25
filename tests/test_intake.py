@@ -16,7 +16,7 @@ def test_reject_unsafe_links(url):
 
 
 def test_unknown_withdrawal(db):
-    with pytest.raises(ValueError):
+    with pytest.raises(PermissionError):
         withdraw(db, "missing")
 
 
@@ -47,6 +47,18 @@ def test_unreviewed_input_is_never_a_result(client, db):
     submit(db, draft)
     assert db.get(Program, "test").withdrawn_at is None
     assert client.get("/api/resources").json() == []
+    from datetime import UTC, datetime, timedelta
+
+    from navigator.models import Permission
+    from navigator.staff import login
+
+    with pytest.raises(PermissionError):
+        withdraw(db, "test")
+    db.add(
+        Permission(
+            login=login(db), role="duty", scope="*", expires=datetime.now(UTC) + timedelta(hours=1)
+        )
+    )
     withdraw(db, "test")
     assert db.get(Program, "test").withdrawn_at is not None
     assert client.get("/api/resources").json() == []

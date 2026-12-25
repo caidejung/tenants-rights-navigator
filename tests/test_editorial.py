@@ -128,5 +128,6 @@ def test_directory(client, db, desk):
     assert row["areas"] == ["11"] and row["issues"] == ["I17"]
     assert row["eligibility"] is None and row["phone"] is None
     assert "private draft" not in response.text
+    desk("duty")
     withdraw(db, "test")
     assert client.get("/api/resources").json() == []

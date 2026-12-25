@@ -20,6 +20,7 @@ from sqlalchemy.orm import Session
 
 from .db import engine
 from .models import Area, Issue, Organization, Program, ProgramIssue, Release, ServiceArea
+from .staff import require
 
 Key = Annotated[str, StringConstraints(pattern=r"^[a-z0-9-]{1,80}$")]
 
@@ -82,9 +83,16 @@ def submit(db: Session, entry: Submission) -> None:
 
 
 def withdraw(db: Session, key: str) -> None:
+    from .editorial import decide, history, latest, lock
+
+    require(db, "duty", {"*"})
+    lock(db, "program", key)
     row = db.get(Program, key, with_for_update=True)
     if not row:
         raise ValueError("Unknown submission")
+    current = latest(db, "program", key)
+    if current and not {"withdraw", "dispute"}.intersection(history(db, current)):
+        decide(db, "program", key, current.version, "withdraw", "Permanent intake withdrawal")
     if row.withdrawn_at is None:
         row.withdrawn_at = datetime.now(UTC)
 
