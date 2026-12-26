@@ -5,5 +5,17 @@
     "How can I ask for a review of the way this policy was applied?",
     "What details would help an adviser assess possible discrimination?"
   ],
-  "followUp": { "if": "Is a new charge part of the problem?", "issue": "I04" }
+  "followUp": {
+    "if": "Is a new charge part of the problem?",
+    "issue": "I04"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Describe la diferencia en el trato y cuándo ocurrió, sin compartir datos privados de otros inquilinos.",
+      "questions": [
+        "¿Qué comparaciones pueden ayudar a explicar el trato desigual?",
+        "¿Dónde puedo consultar mis opciones de forma confidencial?"
+      ]
+    }
+  }
 }
