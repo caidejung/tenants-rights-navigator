@@ -16,6 +16,13 @@
         "¿Cómo verifico cuánto pueden pedirme como garantía?",
         "¿Cómo identifico qué pagos se pueden recuperar?"
       ]
+    },
+    "fr": {
+      "prepare": "Séparez les frais, le loyer payé à l’avance et le dépôt demandé. Gardez le détail écrit si possible.",
+      "questions": [
+        "Comment vérifier le montant du dépôt demandé ?",
+        "Quelles sommes pourrais-je récupérer à mon départ ?"
+      ]
     }
   }
 }
