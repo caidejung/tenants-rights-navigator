@@ -5,5 +5,17 @@
     "How can I ask for a payment history or correction?",
     "What other records might help show when I paid?"
   ],
-  "followUp": { "if": "Are you also being asked to pay a past balance?", "issue": "I03" }
+  "followUp": {
+    "if": "Are you also being asked to pay a past balance?",
+    "issue": "I03"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Compara la fecha del pago con el mes al que se aplicó. Si pagaste en efectivo sin recibo, recuerda quién estaba presente.",
+      "questions": [
+        "¿Cómo solicito una corrección del registro de pagos?",
+        "¿Qué puede demostrar que pagué en efectivo?"
+      ]
+    }
+  }
 }
