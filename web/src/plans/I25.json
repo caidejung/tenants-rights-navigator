@@ -16,6 +16,13 @@
         "¿A quién puedo acudir por ruido frecuente?",
         "¿Cómo solicito mediación sin confrontar a nadie?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez les heures, la durée du bruit et ses effets sur votre repos. Évitez de nommer vos voisins ici.",
+      "questions": [
+        "À qui signaler des nuisances répétées ?",
+        "Comment demander une médiation au sujet du bruit ?"
+      ]
     }
   }
 }
