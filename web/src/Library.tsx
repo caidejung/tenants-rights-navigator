@@ -14,7 +14,7 @@ export function Library({ choices }: { choices: Choices }) {
   const hints = suggestions(
     (data ?? []).filter((item) => !group || item.groupKey === group),
     query,
-  ).filter((item) => item.title !== query)
+  ).filter((item) => !topics.includes(item))
   const groups = [...new Map(data?.map((topic) => [topic.groupKey, topic.group])).entries()]
   const orderedGroups = new Set(topics.map((topic) => topic.groupKey))
   const labels = new Map(groups)

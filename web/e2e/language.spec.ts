@@ -74,7 +74,7 @@ test("the printable guide follows the site language", async ({ page }) => {
   for (const lang of ["en", "es", "fr", "zh-Hans"]) {
     await page.locator(".language select").selectOption(lang, { force: true })
     await expect(page.locator(".guide")).toHaveAttribute("lang", lang)
-    await expect(page.locator(".guide li")).toHaveCount(7)
+    await expect(page.locator(".guide li:visible")).toHaveCount(7)
     await expect(page.locator(".guide-languages")).toBeHidden()
   }
 })
@@ -185,4 +185,17 @@ test("misspelled searches offer a keyboard correction without selecting a plan",
     .press("Enter")
   await expect(input).toBeFocused()
   await expect(page.locator(".group summary").first()).toBeVisible()
+})
+
+test("only expanded translations and worksheets accompany the main print guide", async ({
+  page,
+}) => {
+  await page.goto("/#guide")
+  await page.getByText("العربية", { exact: true }).click()
+  await page.getByText("Rent payment record", { exact: true }).click()
+  await page.emulateMedia({ media: "print" })
+  await expect(page.locator(".orientation details:visible")).toHaveCount(1)
+  await expect(page.locator(".orientation details:visible")).toHaveAttribute("dir", "rtl")
+  await expect(page.locator(".sheets details:visible")).toHaveCount(1)
+  await expect(page.getByText("Month covered")).toBeVisible()
 })
