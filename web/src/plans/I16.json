@@ -16,6 +16,13 @@
         "¿Cómo averiguo quién tiene ahora el depósito?",
         "¿Qué constancia puedo pedir si cambió la administración?"
       ]
+    },
+    "fr": {
+      "prepare": "Rassemblez la preuve du versement et les avis de changement de propriétaire ou de gestionnaire.",
+      "questions": [
+        "Comment savoir qui conserve mon dépôt aujourd’hui ?",
+        "Comment demander une confirmation du transfert du dépôt ?"
+      ]
     }
   }
 }
