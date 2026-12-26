@@ -23,6 +23,10 @@
         "Comment confirmer la nature de ces documents auprès du tribunal ?",
         "Où vérifier les dates de réponse ou de comparution ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "找出法院名称和文件上的日期，尽快咨询法律专业人士。请勿在此填写案号。",
+      "questions": ["怎样向法院核实收到的文件类型？", "在哪里可以确认答复或出庭日期？"]
     }
   }
 }
