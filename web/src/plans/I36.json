@@ -23,6 +23,10 @@
         "Quels éléments peuvent aider à comparer les situations ?",
         "Où puis-je discuter de cette différence de traitement en privé ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "描述你受到的不同待遇和当时的情况，避免透露其他租户的私人资料。",
+      "questions": ["哪些情况可以用来比较所受待遇？", "在哪里可以保密咨询差别待遇问题？"]
     }
   }
 }
