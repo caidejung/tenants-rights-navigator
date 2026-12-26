@@ -23,6 +23,10 @@
         "Comment obtenir des précisions sur ce qui m’est reproché ?",
         "Comment vérifier si je dois répondre ou corriger la situation rapidement ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下对方提到的规定、具体行为和收到通知的日期。保留原通知。",
+      "questions": ["如何请对方说明我被指违反了哪项规定？", "怎样确认是否需要限期答复或改正？"]
     }
   }
 }
