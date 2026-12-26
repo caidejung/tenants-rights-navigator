@@ -5,5 +5,17 @@
     "What can I ask an assistance program about irregular earnings?",
     "How should I handle an upcoming payment while an application is pending?"
   ],
-  "followUp": { "if": "Is part of the rent already overdue?", "issue": "I03" }
+  "followUp": {
+    "if": "Is part of the rent already overdue?",
+    "issue": "I03"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Calcula cuánto te falta para cubrir el mes y anota si ya solicitaste ayuda. Deja los datos bancarios fuera de esta página.",
+      "questions": [
+        "¿Qué ayudas aceptan solicitudes en mi zona?",
+        "¿Qué puedo presentar si mis ingresos varían?"
+      ]
+    }
+  }
 }
