@@ -12,7 +12,7 @@ Follow the [setup and testing guide](docs/development.md) to configure the datab
 
 ## Try a tenant journey
 
-Read the [tenant guide](docs/tenant-guide.md), or select **Guide** in the site for printable instructions in English, Spanish, French, and Simplified Chinese. The **Sources** page provides official reference links, a citation search, and recent HUD publications. These materials have a separate status from reviewed explanations.
+Read the [tenant guide](docs/tenant-guide.md), or select **Guide** in the site for printable instructions in English, Spanish, French, and Simplified Chinese. Each rental issue has preparation notes and questions in all 4 languages. Some descriptions and source materials remain in English. Independent translation review is pending. The **Sources** page provides official reference links, a citation search, and recent HUD publications. These materials have a separate status from reviewed explanations.
 
 Use **Rental location** to enter a ZIP code, search by city or county, or choose a state manually. Confirm the area before relying on the results. ZIP suggestions use a dated Census comparison and stay separate from legal coverage. **Reading options** adjusts text size, contrast, and spacing without saving a profile.
 

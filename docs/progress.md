@@ -1,5 +1,13 @@
 # Development progress
 
+## Multilingual preparation
+
+All 56 rental issues have preparation notes and questions for an adviser in English, Spanish, French, and Simplified Chinese. Category prompts remain a fallback for new topics. Some descriptions, external publications, and provider details remain in English.
+
+At a64aad1, 92 backend tests, 77 frontend unit tests, and 98 Chromium tests passed. Formatting, linting, type checks, schema drift detection, and the production build passed. The existing Starlette test client warning remains. The [browser checks](../web/e2e/language.spec.ts) compare the displayed questions and prompts with the catalog across 168 translated plans. These checks establish rendering coverage. Independent language review and testing with tenants remain open.
+
+The weighted estimate remains about 60%. There are no approved local explanations or verified listings. The next release depends on qualified review of the pilot content, service verification, and a maintained deployment.
+
 ## Search and multi-issue plans
 
 The issue library now searches everyday Spanish, French, and Simplified Chinese phrases across the catalog. An exact alias ranks above a partial title or description within its group. The group with the highest ranked match appears first. Tenants can add issues from the library, jump between questions, and return to their plan from the directory. See the [acceptance checks](traceability.md).
@@ -12,7 +20,7 @@ At revision 7ec7948, 92 backend tests, 76 frontend unit tests, and 95 Chromium t
 
 Tenants can enter a ZIP+4 code, correct their ZIP without downloading the index again, or page through a city or county search. A complete ZIP triggers the first postal index request. Among otherwise equally relevant referrals, an explicitly selected county ranks ahead of a matching city, which ranks ahead of a statewide service. The directory still requires confirmed geographic reach. See the [tenant guide](tenant-guide.md).
 
-Spanish, French, and Simplified Chinese now include issue-specific preparation for returning a deposit, disputing deductions, heating failures, and water interruptions. Other issues can use category-level prompts. Independent language review remains open.
+Spanish, French, and Simplified Chinese now include issue-specific preparation for returning a deposit, disputing deductions, heating failures, and water interruptions. At this stage, other issues used category prompts. Independent language review remains open.
 
 The geographic importer promotes verified downloads atomically and rejects responses that exceed its size limit. [Monitoring reports](source-monitoring.md) respect the report cutoff when reading source observations, offer JSON output, and distinguish database failures from findings. These changes add no reviewed legal explanations or verified programs.
 
@@ -23,7 +31,7 @@ The local checks passed 72 frontend unit tests and 81 Chromium tests at revision
 The [tenant guide](tenant-guide.md) covers the new controls. The prior overall estimate remains about 60%. The updates deepen existing navigation, geography, and accessibility requirements. No new legal or provider coverage is claimed.
 
 - **Location** — The postal loader returned 33,642 distinct Census ZIP areas with suggestions on both initial import and replay. The [geographic notes](geographic-data.md) explain why postal suggestions require confirmation. A city or county name and state abbreviation can narrow manual choices.
-- **Language** — English, Spanish, French, and Simplified Chinese cover navigation, the 56 topic titles, search examples, urgent contacts, preparation tools, and printable instructions. The additional languages use category-level preparation prompts. Some detailed topic descriptions and publisher or provider text remain in English. No independent translation review has occurred.
+- **Language** — English, Spanish, French, and Simplified Chinese cover navigation, the 56 topic titles, search examples, urgent contacts, preparation tools, and printable instructions. At this stage, the additional languages used category-level preparation prompts. Some detailed topic descriptions and publisher or provider text remain in English. No independent translation review has occurred.
 - **Accessibility** — A compact menu, focusable plan sections, reading options, a temporary checklist, and a phone script support use on small or shared devices. The [test map](traceability.md) links these changes to tenant journeys.
 - **Validation** — Application revision e6ca16d passed 83 pytest, 71 Vitest, and 75 Chromium checks. Ruff, mypy, Alembic drift detection, ESLint, Prettier, TypeScript, and the build passed. The existing Starlette deprecation warning remains. Additional compiled-site checks covered 6 routes in 4 languages at 320 CSS pixels with all reading options enabled. No horizontal overflow or browser errors were observed. Chromium generated a Letter PDF of each guide.
 - **Next** — Prioritize independent language review, keyboard and screen reader checks on physical devices, and broader testing of ambiguous postal areas. Retain the earlier publication, deployment, and provider verification priorities.
