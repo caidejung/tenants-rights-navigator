@@ -5,5 +5,17 @@
     "Which office can review this concern, and what filing periods should I check?",
     "What language support and confidentiality options can I ask about?"
   ],
-  "followUp": { "if": "Did the concern arise while applying for a rental?", "issue": "I35" }
+  "followUp": {
+    "if": "Did the concern arise while applying for a rental?",
+    "issue": "I35"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Ordena los hechos por fecha y guarda los anuncios o mensajes que tengas. Evita poner datos personales aquí.",
+      "questions": [
+        "¿Qué entidad puede revisar mi queja de discriminación?",
+        "¿Cómo confirmo los plazos y pasos para presentarla?"
+      ]
+    }
+  }
 }
