@@ -36,15 +36,18 @@ def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
         doc["document_number"]: doc
         for doc in (before.documents if before and before.documents else [])
     }
-    baseline = before is not None
+    previous = set(seen)
     for snapshot in window:
+        current = {doc["document_number"] for doc in snapshot.documents or []}
+        if previous and current and current.isdisjoint(previous):
+            messages.append(f"Check HUD publication continuity at {snapshot.observed.isoformat()}")
         for doc in snapshot.documents or []:
             number = doc["document_number"]
-            if baseline and seen.get(number) != doc:
+            if previous and seen.get(number) != doc:
                 label = "revised" if number in seen else "new"
                 messages.append(f"{label} HUD {doc['type']} {number} {doc['pdf_url']}")
             seen[number] = doc
-        baseline = True
+        previous = current
     for url in URLS:
         row, change = checks.get(url, (None, None))
         status = check_status(row, now)

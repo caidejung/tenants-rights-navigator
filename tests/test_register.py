@@ -99,3 +99,20 @@ def test_report_json_records_window_and_preserves_exit_status(monkeypatch, capsy
     assert datetime.fromisoformat(payload["as_of"]) - datetime.fromisoformat(
         payload["since"]
     ) == timedelta(days=2)
+
+
+def test_report_flags_disjoint_publication_windows(db):
+    from navigator.source_report import alerts
+
+    now = datetime.now(UTC)
+    original = payload(now)
+    later = original | {
+        "document_number": "0000-0001",
+        "pdf_url": original["pdf_url"].replace("0000-0000.pdf", "0000-0001.pdf"),
+    }
+    for offset, row in enumerate([original, later, later]):
+        docs = parse(json.dumps({"results": [row]}).encode(), now.date())
+        db.add(RegisterSnapshot(observed=now + timedelta(seconds=offset), documents=docs))
+    report = alerts(db, now + timedelta(seconds=3), now + timedelta(seconds=1))
+    assert sum("continuity" in line for line in report) == 1
+    assert sum("new HUD" in line for line in report) == 1
