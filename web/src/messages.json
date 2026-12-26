@@ -815,5 +815,17 @@
     "Documentos opcionales. Guárdalos en privado.",
     "Documents utiles si disponibles. Gardez-les en privé.",
     "以下材料可供参考，请自行保管。"
-  ]
+  ],
+  "Compare": ["Comparar", "Comparer", "比较"],
+  "Compare saved services": [
+    "Comparar servicios guardados",
+    "Comparer les services retenus",
+    "比较已选服务"
+  ],
+  "Only current matches appear. Reloading clears this list.": [
+    "Solo se muestran coincidencias vigentes. Recargar borra la lista.",
+    "Seuls les résultats actuels apparaissent. Recharger efface la liste.",
+    "仅显示当前匹配项。刷新后清空列表。"
+  ],
+  "Clear comparison": ["Borrar comparación", "Effacer la comparaison", "清空比较"]
 }

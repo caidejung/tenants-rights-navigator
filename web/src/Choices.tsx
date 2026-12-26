@@ -22,6 +22,7 @@ export function useChoices() {
   const [state, setState] = useState("")
   const [county, setCounty] = useState("")
   const [selected, select] = useState<string[]>([])
+  const [saved, save] = useState<string[]>([])
   const [checks, mark] = useState<string[]>([])
   const issue = selected[0] ?? ""
   const setIssue = (id: string) =>
@@ -51,6 +52,8 @@ export function useChoices() {
     topic,
     setIssue,
     selected,
+    saved,
+    save,
     checks,
     mark,
     clearIssues: () => select([]),

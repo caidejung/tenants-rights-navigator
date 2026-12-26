@@ -270,3 +270,23 @@ test("source access dates are distinct from editorial review dates", async ({ pa
   await expect(page.locator(".evidence")).toContainText("Reviewed 2020-01-01")
   await expect(page.locator(".evidence a")).toContainText("Source accessed 2019-12-13 (UTC)")
 })
+
+test("comparison retains exact versions across pages and hides replaced services", async ({
+  page,
+}) => {
+  let version = 1
+  await page.route("**/api/resources", (r) => r.fulfill({ json: [{ ...item, version }] }))
+  await page.goto("/#resources")
+  await page.getByLabel(/Compare · TEST TITLE/).check()
+  await expect(page.locator(".compare")).toContainText("TEST COST")
+  await page.goto("/#guide")
+  await expect(page.locator(".guide")).toBeVisible()
+  await page.goto("/#resources")
+  await expect(page.locator(".compare")).toContainText("TEST COST")
+  version = 2
+  await page.evaluate(() => window.dispatchEvent(new Event("pageshow")))
+  await expect(page.locator(".compare")).toContainText("0 / 1")
+  await expect(page.locator(".compare")).not.toContainText("TEST COST")
+  await page.getByText("Clear comparison").click()
+  await expect(page.locator(".compare")).toHaveCount(0)
+})

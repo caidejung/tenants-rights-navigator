@@ -38,6 +38,8 @@ export function Directory({ choices }: { choices: Choices }) {
     access,
     contact,
   })
+  const { saved, save } = choices
+  const comparison = results.filter((row) => saved.includes(row.key + "/" + row.version))
   const statePage = choices.sources.data?.find(
     ({ reference }) =>
       reference.area === choices.state && reference.url.startsWith("https://www.hud.gov/states/"),
@@ -125,6 +127,43 @@ export function Directory({ choices }: { choices: Choices }) {
           {choices.locality.name}. {t("Travel distances vary.")}
         </label>
       )}
+      {saved.length > 0 &&
+        records.data &&
+        choices.places.data &&
+        !records.data.some((r) => r.edition !== choices.places.data?.edition) && (
+          <section className="controls compare">
+            <h2>{t("Compare saved services")}</h2>
+            <p role="status">
+              {comparison.length} / {saved.length} ·{" "}
+              {t("Only current matches appear. Reloading clears this list.")}
+            </p>
+            <div>
+              {comparison.map((row) => (
+                <section key={row.key}>
+                  <h3 lang="en">{row.title}</h3>
+                  <p>
+                    {t("Cost")} — <span lang="en">{row.cost}</span>
+                  </p>
+                  <p>
+                    {t("Languages")} — {row.languages.join(", ") || t("Check with the provider")}
+                  </p>
+                  <p>
+                    {t("Access options")} — {row.access.join(", ") || t("Check with the provider")}
+                  </p>
+                  <button
+                    className="text-link"
+                    onClick={() => document.getElementById("result-" + row.key)?.focus()}
+                  >
+                    {t("How to ask for help")} · {row.title}
+                  </button>
+                </section>
+              ))}
+            </div>
+            <button className="text-link" onClick={() => save([])}>
+              {t("Clear comparison")}
+            </button>
+          </section>
+        )}
       <div className="columns">
         <section className="result">
           <h2>{choices.location ?? t("All service areas")}</h2>
@@ -196,18 +235,36 @@ export function Directory({ choices }: { choices: Choices }) {
               >
                 {t("Clear search and issue")}
               </button>
-              {results.map((r) => (
-                <Referral
-                  key={r.key + "/" + r.version}
-                  r={r}
-                  distance={
-                    near && near === choices.city ? miles(choices.locality, r.office) : undefined
-                  }
-                  areas={areas}
-                  catalog={choices.topics.data ?? []}
-                  selected={choices.selected}
-                />
-              ))}
+              {results.map((r) => {
+                const id = r.key + "/" + r.version
+                const active = saved.includes(id)
+                return (
+                  <div key={id} id={"result-" + r.key} tabIndex={-1}>
+                    <label className="controls browse-all">
+                      <input
+                        type="checkbox"
+                        autoComplete="off"
+                        checked={active}
+                        onChange={() =>
+                          save(active ? saved.filter((key) => key !== id) : [...saved, id])
+                        }
+                      />
+                      {t("Compare")} · {r.title}
+                    </label>
+                    <Referral
+                      r={r}
+                      distance={
+                        near && near === choices.city
+                          ? miles(choices.locality, r.office)
+                          : undefined
+                      }
+                      areas={areas}
+                      catalog={choices.topics.data ?? []}
+                      selected={choices.selected}
+                    />
+                  </div>
+                )
+              })}
             </>
           )}
         </section>
