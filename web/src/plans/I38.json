@@ -23,6 +23,10 @@
         "À quel organisme adresser une plainte pour discrimination ?",
         "Comment vérifier les délais et les étapes du dépôt de plainte ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "按时间整理发生的事，保留已有的广告和消息。请勿在此填写当事人的个人资料。",
+      "questions": ["哪个机构可以受理我的住房歧视投诉？", "怎样核实投诉程序和提交期限？"]
     }
   }
 }
