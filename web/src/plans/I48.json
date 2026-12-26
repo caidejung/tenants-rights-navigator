@@ -23,6 +23,10 @@
         "Quel type d’avis ai-je reçu et comment vérifier les dates ?",
         "Comment savoir si une procédure est déjà en cours ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "保留通知的所有页面和信封，记下收到的时间。即使缺页，也请尽快寻求法律帮助。",
+      "questions": ["我收到的是哪种通知，怎样核实上面的日期？", "如何确认法院是否已经立案？"]
     }
   }
 }
