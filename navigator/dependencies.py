@@ -21,11 +21,11 @@ def check_status(latest: SourceCheck | None, now: datetime) -> str:
     return latest.outcome
 
 
-def observations(db: Session) -> dict[str, tuple[SourceCheck, datetime | None]]:
+def observations(db: Session, now: datetime) -> dict[str, tuple[SourceCheck, datetime | None]]:
     changes = dict(
         db.execute(
             select(SourceCheck.url, func.max(SourceCheck.observed))
-            .where(SourceCheck.outcome == "changed")
+            .where(SourceCheck.outcome == "changed", SourceCheck.observed <= now)
             .group_by(SourceCheck.url)
         )
         .tuples()
@@ -35,6 +35,7 @@ def observations(db: Session) -> dict[str, tuple[SourceCheck, datetime | None]]:
         row.url: (row, changes.get(row.url))
         for row in db.scalars(
             select(SourceCheck)
+            .where(SourceCheck.observed <= now)
             .distinct(SourceCheck.url)
             .order_by(SourceCheck.url, SourceCheck.observed.desc())
         )

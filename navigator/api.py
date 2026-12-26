@@ -254,7 +254,7 @@ class SourcePage(BaseModel):
 @app.get("/api/sources")
 def sources(db: DB) -> list[SourcePage]:
     now = datetime.now(UTC)
-    checks = observations(db)
+    checks = observations(db, now)
     result = []
     for ref in (*INDEX, *HUD):
         observation = checks.get(urldefrag(ref.url).url)

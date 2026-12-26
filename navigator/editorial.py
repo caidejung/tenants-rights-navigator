@@ -130,7 +130,7 @@ def decide(
         if row.author == actor:
             raise PermissionError("Independent decision required")
         check_scope(db, key, item)
-        validate_sources(item, observations(db), now)
+        validate_sources(item, observations(db, now), now)
         if due:
             if due.tzinfo is None:
                 raise ValueError("Missing time zone")

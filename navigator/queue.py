@@ -20,7 +20,7 @@ def register(db: Session, now: datetime) -> list[tuple[str, str, str, int, str]]
         .order_by(Edition.kind, Edition.key, Edition.version.desc())
     )
     result = []
-    checks = observations(db)
+    checks = observations(db, now)
     for row in rows:
         events = history(db, row)
         due = events["verify"].due if "verify" in events else None

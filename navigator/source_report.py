@@ -14,7 +14,7 @@ from .register import latest
 
 
 def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
-    checks = observations(db)
+    checks = observations(db, now)
     messages = []
     if not latest(db, now).documents:
         messages.append("Check the HUD publication feed")

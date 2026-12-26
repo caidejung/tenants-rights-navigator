@@ -120,3 +120,22 @@ def test_federal_credits_change_independently(db):
     url = INDEX[0].url.split("#")[0]
     assert record(db, url, Snapshot("body", None, ["test-a"])) == "initial"
     assert record(db, url, Snapshot("body", None, ["test-a", "test-b"])) == "changed"
+
+
+def test_future_change_keeps_the_prior_observation_visible(db):
+    from datetime import UTC, datetime, timedelta
+
+    from navigator.dependencies import observations
+    from navigator.models import SourceCheck
+
+    now = datetime.now(UTC)
+    url = INDEX[0].url
+    for delta, outcome in [(-1, "initial"), (1, "changed")]:
+        db.add(
+            SourceCheck(
+                url=url, observed=now + timedelta(hours=delta), outcome=outcome, digest=outcome
+            )
+        )
+    current, change = observations(db, now)[url]
+    assert current.outcome == "initial"
+    assert change is None

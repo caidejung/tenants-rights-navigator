@@ -40,7 +40,7 @@ def visible(
     for row, event in db.execute(rows):
         groups.setdefault(row, {})[event.action] = event
     now = publication_time(db)
-    checks = observations(db)
+    checks = observations(db, now)
     for row, events in groups.items():
         if set(events) != {"verify", "approve", "publish"}:
             continue
