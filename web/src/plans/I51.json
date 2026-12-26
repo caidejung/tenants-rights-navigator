@@ -5,5 +5,17 @@
     "How can I confirm who is authorized to collect rent?",
     "How might a sale affect the current term of my lease?"
   ],
-  "followUp": { "if": "Do you need to track a deposit transfer?", "issue": "I16" }
+  "followUp": {
+    "if": "Do you need to track a deposit transfer?",
+    "issue": "I16"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Reúne los avisos de venta y cualquier cambio en las instrucciones de pago. Evita enviar datos bancarios sin confirmar el contacto.",
+      "questions": [
+        "¿Cómo verifico quién está autorizado a recibir el alquiler?",
+        "¿Cómo afecta la venta a mi contrato actual?"
+      ]
+    }
+  }
 }
