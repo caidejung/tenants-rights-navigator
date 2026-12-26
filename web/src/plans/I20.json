@@ -5,5 +5,28 @@
     "Where can I ask about a water interruption affecting several homes?",
     "What options do I have while waiting for service to return?"
   ],
-  "followUp": { "if": "Do you suspect a deliberate shutoff?", "issue": "I33" }
+  "followUp": {
+    "if": "Do you suspect a deliberate shutoff?",
+    "issue": "I33"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Indica desde cuándo falta el agua, qué grifos están afectados y si sale agua fría o caliente. Si desconoces la causa, empieza por la última vez que el servicio funcionó con normalidad.",
+      "questions": [
+        "¿Dónde puedo consultar sobre un corte de agua que afecta a varias viviendas?",
+        "¿Qué opciones tengo mientras espero a que vuelva el agua?"
+      ]
+    },
+    "fr": {
+      "prepare": "Indiquez depuis quand l’eau manque, quels robinets sont touchés et si la coupure concerne l’eau froide ou l’eau chaude. Si la cause est inconnue, notez la dernière fois où tout fonctionnait.",
+      "questions": [
+        "À qui signaler une coupure d’eau qui touche plusieurs logements ?",
+        "Quelles solutions sont possibles en attendant le rétablissement de l’eau ?"
+      ]
+    },
+    "zh-Hans": {
+      "prepare": "记下停水时间，哪些水龙头受到影响，以及缺的是冷水、热水还是两者。如果原因不明，可以从上次正常用水的时间说起。",
+      "questions": ["如果好几户都停水，我可以向谁咨询？", "在恢复供水之前，我有哪些临时用水选择？"]
+    }
+  }
 }
