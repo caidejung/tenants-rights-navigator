@@ -23,6 +23,10 @@
         "Comment déterminer qui doit payer cette réparation ?",
         "Que dois-je vérifier avant de faire venir un professionnel ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "对照维修报价、同意进行的工作和最终账单，标出有疑问的项目。",
+      "questions": ["怎样确定这笔维修费由谁承担？", "自行联系维修人员前需要确认什么？"]
     }
   }
 }
