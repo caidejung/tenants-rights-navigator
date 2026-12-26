@@ -23,6 +23,10 @@
         "Comment transmettre une demande collective ?",
         "Qui peut conseiller un groupe de locataires ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "一起列出共同面临的问题和希望得到的解决办法。分享姓名或消息前请征得本人同意。",
+      "questions": ["怎样共同向管理方提出要求？", "哪里能了解租户组织方面的信息？"]
     }
   }
 }
