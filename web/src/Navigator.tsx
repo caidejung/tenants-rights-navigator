@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from "react"
 import { Checklist } from "./Checklist"
 import { PlanLinks, BackToTop } from "./PlanLinks"
 import { useText } from "./language"
@@ -13,6 +14,13 @@ import { NationalLinks } from "./ui"
 export function Navigator({ choices }: { choices: Choices }) {
   const { t, lang } = useText()
   const { topic, topics, location, selected } = choices
+  const previous = useRef(selected)
+  useLayoutEffect(() => {
+    if (selected.length > previous.current.length && previous.current.length > 0) {
+      document.getElementById("plan-" + selected.at(-1))?.focus()
+    }
+    previous.current = selected
+  }, [selected])
   const related = new Set(
     topics.data?.filter((item) => selected.includes(item.code)).flatMap((item) => item.related),
   )
@@ -46,8 +54,14 @@ export function Navigator({ choices }: { choices: Choices }) {
                 const current = topics.data?.find((t) => t.code === id)
                 return (
                   current && (
-                    <section className="result topic-plan" key={id}>
-                      <h2>{current.title}</h2>
+                    <section
+                      className="result topic-plan"
+                      key={id}
+                      id={"plan-" + id}
+                      tabIndex={-1}
+                      aria-labelledby={"title-" + id}
+                    >
+                      <h2 id={"title-" + id}>{current.title}</h2>
                       {lang === "en" && <p>{current.description}</p>}
                       <Guidance choices={choices} feed={feed} issue={id} />
                       <Preparation topic={current} choices={choices} />

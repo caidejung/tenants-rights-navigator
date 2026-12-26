@@ -48,3 +48,10 @@ test("a library search can add to the current plan", async ({ page }) => {
   await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
   await expect(page.locator(".topic-plan")).toHaveCount(2)
 })
+
+test("keyboard users land on the added issue after a suggestion disappears", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.locator(".related button").first().press("Enter")
+  await expect(page.locator(".topic-plan").last()).toBeFocused()
+})
