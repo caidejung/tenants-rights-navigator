@@ -23,6 +23,10 @@
         "Comment vérifier si le compteur dessert plusieurs logements ?",
         "À qui demander de revoir une facture anormale ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "对照以往账单，查看计费日期、用量和仪表读数。",
+      "questions": ["怎样确认是否有多户共用同一块表？", "读数异常时可以请谁复查账单？"]
     }
   }
 }
