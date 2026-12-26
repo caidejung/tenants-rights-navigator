@@ -1,282 +1,282 @@
 {
   "I01": [
     "Me subieron el alquiler/aumento de renta/me quieren cobrar más renta/subida de alquiler",
-    "Mon loyer augmente/hausse de loyer",
+    "Mon loyer augmente/hausse de loyer/le propriétaire augmente mon loyer/augmentation du loyer",
     "房租上涨/涨租"
   ],
   "I02": [
     "Necesito ayuda para pagar el alquiler/ayuda con la renta/no puedo pagar la renta/ayuda para el alquiler",
-    "Je cherche une aide pour payer le loyer/aide au logement",
+    "Je cherche une aide pour payer le loyer/aide au logement/je ne peux plus payer mon loyer/aide financière",
     "我需要房租援助/交不起房租"
   ],
   "I03": [
     "Debo alquiler/renta atrasada/me atrasé con la renta/debo varios meses",
-    "J’ai des loyers impayés/retard de paiement",
+    "J’ai des loyers impayés/retard de paiement/je dois plusieurs mois de loyer/dette de loyer",
     "我拖欠了房租/欠租"
   ],
   "I04": [
     "Me cobraron un cargo extra/cuota/multa por pagar tarde/cargo por demora",
-    "On me facture des frais supplémentaires",
+    "On me facture des frais supplémentaires/frais de retard/pénalité",
     "我被收取了额外费用"
   ],
   "I05": [
     "No aparece mi pago/recibo/ya pagué pero me siguen cobrando/pago en efectivo",
-    "Mon paiement est introuvable/quittance",
+    "Mon paiement est introuvable/quittance/j’ai déjà payé/paiement en espèces",
     "没有我的付款记录/收据"
   ],
   "I06": [
     "Mi factura de servicios parece incorrecta/luz gas/me cobran demasiada luz/factura de agua",
-    "Ma facture semble incorrecte/eau électricité gaz",
+    "Ma facture semble incorrecte/eau électricité gaz/facture d’eau trop élevée/erreur de compteur",
     "水电燃气账单有误"
   ],
   "I07": [
     "Necesito ayuda para evitar un corte de servicios/luz agua gas/me van a cortar la luz/ayuda con el gas",
-    "Je risque une coupure de service/électricité gaz eau",
+    "Je risque une coupure de service/électricité gaz eau/on va me couper le courant/aide pour le gaz",
     "我需要帮助避免停水停电/水电费"
   ],
   "I08": [
     "Necesito entender el contrato de alquiler/arrendamiento/no entiendo mi contrato/contrato de arrendamiento",
-    "Je veux comprendre mon bail/contrat de location",
+    "Je veux comprendre mon bail/contrat de location/je ne comprends pas mon bail",
     "我需要看懂租约/租房合同"
   ],
   "I09": [
     "Dicen que incumplí el contrato/violación/dicen que incumplí el contrato",
-    "On me reproche de ne pas respecter le bail",
+    "On me reproche de ne pas respecter le bail/on me reproche une infraction au bail",
     "房东说我违反了租约"
   ],
   "I10": [
     "Mi contrato está por terminar/renovación/no me renuevan el contrato/se vence el contrato",
-    "Mon bail arrive à échéance/renouvellement",
+    "Mon bail arrive à échéance/renouvellement/refus de renouvellement/fin du bail",
     "租约快到期了/续租"
   ],
   "I11": [
     "Necesito irme antes de tiempo/romper contrato/quiero romper el contrato/salir antes de tiempo",
-    "Je dois partir avant la fin du bail/résiliation",
+    "Je dois partir avant la fin du bail/résiliation/je dois partir avant la fin/résilier mon bail",
     "我需要提前退租"
   ],
   "I12": [
     "Quiero subalquilar o transferir mi contrato/subarrendar/quiero subarrendar/traspasar el alquiler",
-    "Je veux sous-louer ou céder mon bail",
+    "Je veux sous-louer ou céder mon bail/sous location/céder mon bail",
     "我想转租或转让租约"
   ],
   "I13": [
     "Tengo problemas con mi compañero de vivienda/piso/mi compañero no paga su parte/compañero de piso",
-    "J’ai un désaccord avec mon colocataire/colocation",
+    "J’ai un désaccord avec mon colocataire/colocation/mon colocataire ne paie pas",
     "我和室友有纠纷"
   ],
   "I14": [
     "Alguien se queda conmigo/invitados/puedo tener visitas/huésped",
-    "Quelqu’un loge chez moi/invité",
+    "Quelqu’un loge chez moi/invité/héberger un proche",
     "有人暂住在我家/访客"
   ],
   "I15": [
     "Me pidieron un depósito/garantía fianza/me piden una fianza/depósito de garantía",
-    "On me demande un dépôt de garantie/caution",
+    "On me demande un dépôt de garantie/caution/on me demande une caution/dépôt de garantie",
     "房东要求交押金"
   ],
   "I16": [
     "¿Quién guarda mi depósito?/dónde está mi depósito/cambio de administrador",
-    "Qui détient mon dépôt de garantie ?",
+    "Qui détient mon dépôt de garantie ?/où est mon dépôt/qui garde la caution",
     "谁保管我的押金？"
   ],
   "I17": [
     "No me han devuelto el depósito/devolución de fianza/no me devuelven la fianza/reembolso del depósito",
-    "Je n’ai pas récupéré mon dépôt de garantie/remboursement caution",
+    "Je n’ai pas récupéré mon dépôt de garantie/remboursement caution/on ne me rend pas la caution/remboursement du dépôt",
     "押金没退/退还押金"
   ],
   "I18": [
     "El propietario se quedó con parte del depósito/descuentos/me descontaron del depósito/cobro por daños",
-    "Le propriétaire a retenu une partie du dépôt",
+    "Le propriétaire a retenu une partie du dépôt/retenue sur la caution/frais de nettoyage",
     "房东扣了部分押金"
   ],
   "I19": [
     "No tengo calefacción/sin calefacción frío/no funciona la calefacción/hace frío",
-    "Je n’ai plus de chauffage/sans chauffage froid",
+    "Je n’ai plus de chauffage/sans chauffage froid/radiateur en panne/pas de chauffage",
     "家里没有暖气/供暖"
   ],
   "I20": [
     "No tengo agua corriente o caliente/sin agua/no tengo agua caliente/no sale agua",
-    "Je n’ai plus d’eau courante ou chaude/pas d’eau",
+    "Je n’ai plus d’eau courante ou chaude/pas d’eau/plus d’eau chaude/robinet à sec",
     "家里停水或没有热水"
   ],
   "I21": [
     "Entra agua en mi vivienda/goteras inundación/gotera/fuga de agua/se inunda",
-    "Il y a une infiltration d’eau/fuite inondation",
+    "Il y a une infiltration d’eau/fuite inondation/fuite au plafond/infiltration",
     "家里漏水/积水"
   ],
   "I22": [
     "Veo moho o huele a humedad/hongos/huele a humedad/hongos en la pared",
-    "Je constate des moisissures ou de l’humidité",
+    "Je constate des moisissures ou de l’humidité/ça sent le moisi/taches d’humidité",
     "屋里有霉斑或霉味/发霉"
   ],
   "I23": [
     "Hay plagas en casa/chinches cucarachas ratones/chinches/cucarachas/ratones/ratas",
-    "J’ai des nuisibles chez moi/punaises cafards souris",
+    "J’ai des nuisibles chez moi/punaises cafards souris/punaises de lit/cafards/souris/rats",
     "家里有害虫或老鼠/蟑螂臭虫"
   ],
   "I24": [
     "Mi edificio parece peligroso/seguridad/escalera rota/techo peligroso",
-    "Mon immeuble me semble dangereux/sécurité",
+    "Mon immeuble me semble dangereux/sécurité/escalier cassé/bâtiment dangereux",
     "楼房有安全隐患"
   ],
   "I25": [
     "El ruido me molesta/vecinos/vecinos ruidosos/música de noche",
-    "Je subis des nuisances sonores/bruit voisins",
+    "Je subis des nuisances sonores/bruit voisins/voisins bruyants/tapage nocturne",
     "噪音影响生活"
   ],
   "I26": [
     "Necesito una reparación/arreglos mantenimiento/necesito una reparación/algo está roto",
-    "J’ai besoin de réparations/entretien travaux",
+    "J’ai besoin de réparations/entretien travaux/demander des travaux/équipement cassé",
     "我需要报修/维修"
   ],
   "I27": [
     "Pedí una reparación y no la hicieron/no arreglan/no arreglan nada/ignoran mis mensajes",
-    "Les réparations demandées attendent toujours/travaux",
+    "Les réparations demandées attendent toujours/travaux/rien n’a été réparé/travaux en attente",
     "报修后一直没人修"
   ],
   "I28": [
     "Quiero una inspección de la vivienda/quiero una inspección/inspector de vivienda",
-    "Je demande une inspection de mon logement",
+    "Je demande une inspection de mon logement/faire inspecter le logement/visite de contrôle",
     "我想申请房屋检查"
   ],
   "I29": [
     "¿Quién paga la reparación?/me cobran el arreglo/factura de reparación",
-    "Qui paie les réparations ?",
+    "Qui paie les réparations ?/qui paie les travaux/facture de réparation",
     "谁支付维修费？"
   ],
   "I30": [
     "El propietario entra sin avisar/casero sin permiso/entra sin permiso/entra sin avisar",
-    "Le propriétaire entre sans prévenir/sans autorisation",
+    "Le propriétaire entre sans prévenir/sans autorisation/il entre sans prévenir/visite sans autorisation",
     "房东未经允许进入"
   ],
   "I31": [
     "El propietario me amenaza/acoso intimidación/me amenaza el casero/acoso del dueño",
-    "Le propriétaire me menace/harcèlement",
+    "Le propriétaire me menace/harcèlement/mon propriétaire me menace",
     "房东威胁我/骚扰"
   ],
   "I32": [
     "Creo que me vigilan/cámaras privacidad/hay cámaras/me vigilan",
-    "Je crains d’être surveillé/caméras vie privée",
+    "Je crains d’être surveillé/caméras vie privée/caméra de surveillance/on me surveille",
     "我担心被监视/摄像头"
   ],
   "I33": [
     "El propietario cortó un servicio/luz agua gas/el dueño me cortó la luz/me quitaron el agua",
-    "Le propriétaire a coupé un service/eau gaz électricité",
+    "Le propriétaire a coupé un service/eau gaz électricité/le propriétaire a coupé l’eau/coupure volontaire",
     "房东断水断电或停气"
   ],
   "I34": [
     "Movieron o se llevaron mis cosas/pertenencias/sacaron mis cosas/tiraron mis muebles",
-    "Mes affaires ont été déplacées ou enlevées",
+    "Mes affaires ont été déplacées ou enlevées/mes affaires ont disparu/meubles jetés",
     "我的物品被搬走或拿走了"
   ],
   "I35": [
     "Creo que rechazaron mi solicitud injustamente/discriminación/rechazaron mi solicitud/no me quieren alquilar",
-    "Ma demande semble avoir été refusée injustement/discrimination",
+    "Ma demande semble avoir été refusée injustement/discrimination/on a refusé mon dossier/refus de location",
     "申请被拒可能涉及歧视"
   ],
   "I36": [
     "Me tratan de manera diferente/discriminación/me tratan peor/trato desigual",
-    "On me traite différemment des autres locataires/discrimination",
+    "On me traite différemment des autres locataires/discrimination/traitement injuste/deux poids deux mesures",
     "我受到不同待遇/歧视"
   ],
   "I37": [
     "Rechazaron mi forma de pago/vale subsidio/no aceptan mi vale/subsidio rechazado",
-    "On refuse mon mode de paiement/aide bon logement",
+    "On refuse mon mode de paiement/aide bon logement/on refuse mon aide au logement/bon de logement",
     "我的付款方式被拒/住房券"
   ],
   "I38": [
     "Quiero denunciar discriminación en la vivienda/quiero denunciar discriminación/queja de vivienda",
-    "Je veux signaler une discrimination au logement",
+    "Je veux signaler une discrimination au logement/signaler une discrimination/déposer une plainte",
     "我想举报住房歧视"
   ],
   "I39": [
     "Necesito adaptar una norma por discapacidad/ajuste razonable/necesito una excepción por discapacidad",
-    "J’ai besoin d’une dérogation liée à un handicap/aménagement",
+    "J’ai besoin d’une dérogation liée à un handicap/aménagement/dérogation liée au handicap/aménagement raisonnable",
     "因残障需要调整规定/合理便利"
   ],
   "I40": [
     "Necesito adaptar mi vivienda/accesibilidad rampa/necesito una rampa/barras de apoyo",
-    "Je dois faire adapter mon logement/accessibilité rampe",
+    "Je dois faire adapter mon logement/accessibilité rampe/installer une rampe/barre d’appui",
     "我需要无障碍改造/坡道"
   ],
   "I41": [
     "Necesito un animal de asistencia/apoyo emocional/perro de asistencia/animal de apoyo emocional",
-    "J’ai besoin d’un animal d’assistance/soutien émotionnel",
+    "J’ai besoin d’un animal d’assistance/soutien émotionnel/chien d’assistance/animal de soutien",
     "我需要辅助动物/情感支持"
   ],
   "I42": [
     "Necesito información en otro formato/accesible/necesito letra grande/formato accesible",
-    "J’ai besoin d’informations dans un autre format/accessibilité",
+    "J’ai besoin d’informations dans un autre format/accessibilité/j’ai besoin de gros caractères/document accessible",
     "我需要其他格式的信息/无障碍"
   ],
   "I43": [
     "La situación empeoró tras mi queja/represalias/me castigan por quejarme",
-    "La situation a empiré après ma plainte/représailles",
+    "La situation a empiré après ma plainte/représailles/on me punit après ma plainte",
     "投诉后情况恶化/报复"
   ],
   "I44": [
     "¿Hay límites locales al alquiler?/control de renta/límite de alquiler",
-    "Le loyer est-il plafonné ici ?/encadrement des loyers",
+    "Le loyer est-il plafonné ici ?/encadrement des loyers/loyer plafonné",
     "当地是否限制租金？/租金管制"
   ],
   "I45": [
     "Queremos organizarnos como inquilinos/asociación/organizarnos con los vecinos/asociación de inquilinos",
-    "Nous voulons agir ensemble/association de locataires",
+    "Nous voulons agir ensemble/association de locataires/agir avec les voisins",
     "我们想组织租户共同反映问题"
   ],
   "I46": [
     "Mi ayuda de vivienda está cambiando/subsidio sección 8/me quitaron el subsidio/cambió mi ayuda",
-    "Mon aide au logement change/subvention",
+    "Mon aide au logement change/subvention/mon aide a diminué/subvention supprimée",
     "我的住房补助有变化"
   ],
   "I47": [
     "Alquilo el terreno de mi vivienda/casa móvil/alquiler del terreno",
-    "Je loue le terrain sous mon habitation/maison mobile",
+    "Je loue le terrain sous mon habitation/maison mobile/location du terrain",
     "我租用房屋下的土地/移动房屋"
   ],
   "I48": [
     "Recibí un aviso para irme/desalojo desahucio/aviso de desalojo/me quieren echar",
-    "J’ai reçu un avis de départ/expulsion",
+    "J’ai reçu un avis de départ/expulsion/avis d’expulsion/on me demande de partir",
     "我收到搬离通知/驱逐"
   ],
   "I49": [
     "No puedo entrar a mi vivienda/cambiaron cerraduras/cambiaron la cerradura/no puedo entrar",
-    "Je ne peux plus rentrer chez moi/serrure changée",
+    "Je ne peux plus rentrer chez moi/serrure changée/je suis à la porte",
     "我进不了家门/换锁"
   ],
   "I50": [
     "Necesito alojamiento urgente/refugio albergue/necesito refugio/dónde dormir esta noche",
-    "Je cherche un hébergement d’urgence/abri",
+    "Je cherche un hébergement d’urgence/abri/où dormir ce soir/hébergement d’urgence",
     "我需要紧急住所/庇护所"
   ],
   "I51": [
     "Van a vender mi edificio/ejecución hipotecaria/venden el edificio/nuevo propietario",
-    "Mon immeuble est en vente/saisie",
+    "Mon immeuble est en vente/saisie/immeuble à vendre/nouveau propriétaire",
     "我住的楼要出售/止赎"
   ],
   "I52": [
     "Recibí documentos del tribunal/citación corte/recibí una citación/papeles de la corte",
-    "J’ai reçu des documents du tribunal/convocation",
+    "J’ai reçu des documents du tribunal/convocation/convocation au tribunal/assignation",
     "我收到法院文件/传票"
   ],
   "I53": [
     "Tengo que responder a una demanda/formularios/contestar una demanda/responder al tribunal",
-    "Je dois répondre à une procédure/formulaires",
+    "Je dois répondre à une procédure/formulaires/répondre à une assignation/déposer une réponse",
     "我需要应诉/表格"
   ],
   "I54": [
     "Tengo una audiencia de vivienda/juicio/fecha de audiencia/ir al juzgado",
-    "Je dois assister à une audience/logement",
+    "Je dois assister à une audience/logement/date de mon audience/passer devant le juge",
     "我要参加住房案件听证会/开庭"
   ],
   "I55": [
     "Necesito ayuda para participar en el tribunal/intérprete accesibilidad/intérprete para la audiencia/acceso a la corte",
-    "J’ai besoin d’aide au tribunal/interprète accessibilité",
+    "J’ai besoin d’aide au tribunal/interprète accessibilité/interprète au tribunal/participer à distance",
     "我需要出庭协助/口译无障碍"
   ],
   "I56": [
     "Recibí una decisión del tribunal/sentencia/recibí una sentencia/orden del juez",
-    "J’ai reçu une décision du tribunal/jugement",
+    "J’ai reçu une décision du tribunal/jugement/jugement reçu/décision du juge",
     "我收到法院裁决/判决"
   ]
 }

@@ -50,3 +50,21 @@ it("finds everyday Spanish phrases even with the English interface", () => {
     expect(findTopics(catalog, query)[0]?.code).toBe(code)
   }
 })
+
+it("finds everyday French phrases even with the English interface", () => {
+  const catalog = Object.keys(names).map((code) =>
+    localTopic(
+      { code, title: code, description: "", terms: [], group: "", related: [], example: "" },
+      "en",
+    ),
+  )
+  for (const [query, code] of [
+    ["je ne peux plus payer mon loyer", "I02"],
+    ["ça sent le moisi", "I22"],
+    ["le propriétaire a coupé l’eau", "I33"],
+    ["j’ai besoin de gros caractères", "I42"],
+    ["interprète au tribunal", "I55"],
+  ]) {
+    expect(findTopics(catalog, query)[0]?.code).toBe(code)
+  }
+})
