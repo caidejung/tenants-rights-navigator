@@ -16,6 +16,13 @@
         "¿Qué partes de la decisión requieren que haga algo?",
         "¿Cómo verifico las opciones de revisión y sus plazos?"
       ]
+    },
+    "fr": {
+      "prepare": "Gardez la décision complète et notez la date de réception. Faites vérifier les dates rapidement par un juriste.",
+      "questions": [
+        "Quelles parties de cette décision demandent une action de ma part ?",
+        "Comment vérifier les recours possibles et leurs délais ?"
+      ]
     }
   }
 }
