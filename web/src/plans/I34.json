@@ -5,5 +5,17 @@
     "How can I find out where my belongings were taken?",
     "Can someone help me arrange a safe pickup or question a storage charge?"
   ],
-  "followUp": { "if": "Are you also unable to enter the rental?", "issue": "I49" }
+  "followUp": {
+    "if": "Are you also unable to enter the rental?",
+    "issue": "I49"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Haz una lista de lo que falta y cuándo lo viste por última vez. Guarda cualquier mensaje sobre su traslado.",
+      "questions": [
+        "¿Cómo averiguo dónde están mis pertenencias?",
+        "¿Qué opciones tengo para recuperarlas sin enfrentarme a nadie?"
+      ]
+    }
+  }
 }
