@@ -5,5 +5,17 @@
     "How can I request an assessment of the cause?",
     "What options are available if the dampness keeps coming back?"
   ],
-  "followUp": { "if": "Did your treatment change after you reported it?", "issue": "I43" }
+  "followUp": {
+    "if": "Did your treatment change after you reported it?",
+    "issue": "I43"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota las manchas, los olores y las zonas húmedas que reaparecen después de limpiar o reparar.",
+      "questions": [
+        "¿Quién puede revisar la causa de la humedad?",
+        "¿Cómo documento que el problema vuelve?"
+      ]
+    }
+  }
 }
