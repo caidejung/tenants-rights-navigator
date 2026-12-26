@@ -49,3 +49,34 @@ def test_directory_closed_to_public_writes(client):
     response = client.get("/api/resources")
     assert response.status_code == 200 and response.json() == []
     assert client.post("/api/resources", json={}).status_code == 405
+
+
+def test_release_requires_catalog_and_active_counties(client, db):
+    from navigator.catalog import CATALOG, load
+    from navigator.census import Location
+    from navigator.locations import install
+
+    assert client.get("/api/ready").status_code == 503
+    load(db, CATALOG.read_text())
+    assert client.get("/api/ready").status_code == 503
+    install(
+        db,
+        [
+            Location("11", "District of Columbia", "DC"),
+            Location("11001", "District of Columbia", "DC", "11"),
+        ],
+        True,
+    )
+    assert client.get("/api/ready").json()["status"] == "ready"
+
+
+def test_report_limits(client, monkeypatch):
+    from navigator.limits import ReportLimit
+
+    assert client.post("/api/reports", json={"key": "x" * 5000}).status_code == 413
+    assert client.post("/api/reports", content="plain").status_code == 415
+    limit = ReportLimit(1)
+    monkeypatch.setattr("navigator.limits.monotonic", lambda: 10)
+    assert limit.allow() and not limit.allow()
+    monkeypatch.setattr("navigator.limits.monotonic", lambda: 70)
+    assert limit.allow()

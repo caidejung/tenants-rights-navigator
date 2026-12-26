@@ -18,6 +18,7 @@ from .db import session
 from .dependencies import check_status, observations
 from .editorial import lock
 from .intake import Key
+from .limits import ReportLimit
 from .models import (
     Area,
     CountyPart,
@@ -36,6 +37,7 @@ from .register import Bulletin, latest
 
 app = FastAPI(title="Tenant Rights Navigator", docs_url=None, redoc_url=None)
 app.add_middleware(GZipMiddleware, minimum_size=4096)
+app.middleware("http")(ReportLimit())
 DB = Annotated[Session, Depends(session)]
 
 
@@ -66,6 +68,20 @@ async def unavailable(request: Request, error: SQLAlchemyError) -> JSONResponse:
 def health(db: DB) -> dict[str, str]:
     db.execute(text("SELECT 1"))
     return {"status": "ok"}
+
+
+@app.get("/api/ready")
+def ready(db: DB) -> dict[str, str]:
+    edition = db.scalar(select(Release.edition).where(Release.active))
+    if (
+        not edition
+        or not db.scalar(select(Issue.code).limit(1))
+        or not db.scalar(
+            select(Area.code).where(Area.edition == edition, func.length(Area.code) == 5).limit(1)
+        )
+    ):
+        raise HTTPException(503, detail="Catalog or geography unavailable.")
+    return {"status": "ready", "edition": edition}
 
 
 class Topic(BaseModel):
