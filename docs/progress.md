@@ -1,5 +1,15 @@
 # Development progress
 
+## Location search and source monitoring · 2026-12-25
+
+Tenants can enter a ZIP+4 code, correct their ZIP without downloading the index again, or page through a city or county search. A complete ZIP triggers the first postal index request. Among otherwise equally relevant referrals, an explicitly selected county ranks ahead of a matching city, which ranks ahead of a statewide service. The directory still requires confirmed geographic reach. See the [tenant guide](tenant-guide.md).
+
+Spanish, French, and Simplified Chinese now include issue-specific preparation for returning a deposit, disputing deductions, heating failures, and water interruptions. Other issues can use category-level prompts. Independent language review remains open.
+
+The geographic importer promotes verified downloads atomically and rejects responses that exceed its size limit. [Monitoring reports](source-monitoring.md) respect the report cutoff when reading source observations, offer JSON output, and distinguish database failures from findings. These changes add no reviewed legal explanations or verified programs.
+
+The local checks passed 72 frontend unit tests and 81 Chromium tests at revision 28a8175, including place pagination, postal privacy, and multi-county city selection. The backend suite passed 90 tests at a36c875 with the existing Starlette warning. Type checking, linting, schema drift detection, formatting checks, and the production build passed during this work. The weighted estimate remains about 60%. Independent content review, provider verification, deployment, and accessibility testing with tenants remain priorities.
+
 ## Accessible navigation · 2026-12-25
 
 The [tenant guide](tenant-guide.md) covers the new controls. The prior overall estimate remains about 60%. The updates deepen existing navigation, geography, and accessibility requirements. No new legal or provider coverage is claimed.
