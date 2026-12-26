@@ -16,6 +16,13 @@
         "¿Cómo consulto si mi edificio está sujeto a límites de renta?",
         "¿Dónde verifico si existe alguna excepción?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez la commune, le type de logement et les augmentations précédentes. Gardez votre adresse privée ici.",
+      "questions": [
+        "Comment vérifier si mon logement relève d’un plafonnement ?",
+        "Où trouver les exceptions éventuelles aux limites de loyer ?"
+      ]
     }
   }
 }
