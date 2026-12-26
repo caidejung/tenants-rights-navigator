@@ -16,6 +16,13 @@
         "¿Cómo solicito una corrección del registro de pagos?",
         "¿Qué puede demostrar que pagué en efectivo?"
       ]
+    },
+    "fr": {
+      "prepare": "Comparez la date du paiement et le mois indiqué sur le relevé. Pour un paiement en espèces, notez qui était présent.",
+      "questions": [
+        "Comment faire rectifier mon relevé de loyer ?",
+        "Comment montrer que j’ai payé sans reçu ?"
+      ]
     }
   }
 }
