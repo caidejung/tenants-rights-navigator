@@ -4,6 +4,10 @@ Open the [local site](http://127.0.0.1:8080) after a maintainer follows the [set
 
 If you need shelter or have received court papers, select **Urgent help** from any page. You can also open [emergency housing information](https://www.usa.gov/emergency-housing) or [find legal aid](https://www.lsc.gov/about-lsc/what-legal-aid/i-need-legal-help) directly. Seek individual legal help promptly. The site cannot tell you your deadline, determine your rights, submit an application, or contact a court for you.
 
+## Check whether a service covers your rental
+
+A program may serve only part of a city. If a listing says **Only within these counties**, check both the place and the county. When you choose a location, these listings appear only if both match. If you are unsure, clear the location to browse all listings and ask the provider about its service area. A shared link keeps the program’s limits visible without sharing your selections.
+
 ## Make the site easier to read
 
 Select **Reading options** for larger text, stronger contrast, or extra space between lines. Combine settings as needed. Select **Done** to return or **Reset display** to start over. On a phone, open **Menu** to move between pages. Urgent help stays outside the menu.
@@ -14,7 +18,7 @@ Use Tab to reach controls, Enter to follow links, and Escape to dismiss a dialog
 
 1. Open **Issue library** and search in your own words. Try “no heat” or “deposit refund.” Open a topic, read its description, and choose **Explore this issue**. You can also choose a topic in **Navigator**.
 2. Select **Rental location** for the home involved in the dispute. If you moved out, use the former rental. Enter the 5-digit ZIP code, including any leading zeros. You can also paste a ZIP+4 code. The search uses its first 5 digits. Select the matching area to confirm it. The ZIP stays in your browser. If you only know your state, use **Use state only**. If your ZIP has no match, search for a city or county by name or select the state manually. In a name search, try “Essex NJ” or “NJ Essex” to narrow the list. Use **Next places** and **Previous places** to browse longer lists.
-3. If a place crosses county lines, choose a county only if you know which part you rented in. Leave the county blank to keep citywide information without guessing. If the place is missing, keep the broader location. For manual choices, select **Apply location**. You can change it without starting over.
+3. If a place crosses county lines, choose a county only if you know which part you rented in. Leave the county blank to keep citywide information without guessing. If the place is missing, keep the broader location. For manual choices, check the full location below the county list before selecting **Apply location**. You can change it without starting over.
 4. Choose **Add another issue** for a separate concern, such as a problem after reporting a repair. You can also open a result in the issue library and choose **Add another issue** to keep your current plan. Select a topic name above the plan to jump to its questions. To replace your primary issue, use **Rental issue**. To drop a concern, choose **Remove** next to it. Review the questions under each issue and choose which ones to ask first. You can seek help even if you do not have every document.
 5. Use **My questions**, **Contacts**, **Citations**, or **Checklist** to jump directly to that part of the plan. **Before I call** lets you check off preparation steps. Open **What can I say when I call?** for a sample conversation. You can contact a service even if the checklist is empty.
 6. Choose **Print this summary** while connected. If the site reports a change, read the refreshed version before printing. Printed copies cannot receive updates.

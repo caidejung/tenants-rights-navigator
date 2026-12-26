@@ -1,5 +1,14 @@
 # Development progress
 
+## County restrictions, evidence alerts, and accessible selections
+
+At 989fb36, local validation passed 110 backend tests, 158 frontend unit tests, 110 Chromium scenarios, and 54 overlapping checks on the compiled site across Chromium, Firefox, and WebKit. Formatting, linting, type checks, schema drift detection, and compilation passed. The Starlette test client deprecation warning remains. An initial WebKit search returned the unfiltered list during startup. After waiting for the catalog and checking the exact result count, 5 repeats passed. Search during initial loading needs further observation.
+
+- The directory supports verified place and county intersections. Restricted matches require both selections. The coverage report separates them from whole-area counts. No territory or provider has been verified through this change.
+- The private audit identifies the affected citation and version for stale, missing, failed, changed, and expired evidence. Publishers must still investigate changes and approve revisions.
+- Enlarged selection checks cover 4 interface languages at 320 CSS pixels with 200% text and increased spacing. Independent screen reader, translation, and tenant evaluations remain outstanding.
+- A fresh report for the 2024 edition returned 51 state-level areas, 3,144 counties and equivalents, 19,479 places, 0 approved explanations, and 0 published services. The weighted estimate remains about 60%. Prioritize qualified review of the pilot sources and contact routes, then evaluate the resulting referrals with independently judged queries.
+
 ## Local release preparation
 
 Use [local release operations](local-release.md) for setup, API routes, and monitoring. The [tenant guide](tenant-guide.md) covers private downloads, optional checklists, and service comparisons. The [evidence map](traceability.md) links changes to requirements. This branch is a local development candidate.
@@ -12,7 +21,7 @@ Use [local release operations](local-release.md) for setup, API routes, and moni
 - A fresh PostgreSQL 17 Compose instance loaded the catalog and geographic data. A custom archive restored into a new database and passed migration, issue, active release, and postal presence checks. The temporary database, volume, and archive were removed. This rehearsal did not exercise live editorial history, production roles, or disaster recovery at a host.
 - The [pilot report](local-release.md) found no published services or approved guidance for I17 in New Jersey or Essex County. The [review desk](review-desk.md) now compares restricted revisions. The [search evaluation](quality.md) needs independent judgments before reporting relevance. Hosted CI, licensing, and deployment remain open.
 
-The prior weighted estimate remains about 60% pending independent evaluation. Prioritize qualified pilot review and provider verification, independent accessibility and translation checks, testing with tenants, monitored updates, and recovery drills. Full municipal boundary history, partial service territories, and independently assessed ranking remain open.
+The prior weighted estimate remains about 60% pending independent evaluation. Prioritize qualified pilot review and provider verification, independent accessibility and translation checks, testing with tenants, monitored updates, and recovery drills. Full municipal boundary history, subcounty boundaries beyond confirmed place intersections, and independently assessed ranking remain open.
 
 
 ## Multilingual preparation

@@ -194,3 +194,6 @@ For R04 and J05, [preparation tests](../web/src/Preparation.test.ts) check langu
 - R03, R12, J04, and J13 use [county correction checks](../web/e2e/sources.spec.ts) for explicit county choices and changing location on the Sources page. [Pilot tests](../tests/test_editorial.py) check scope, duplicate inputs, and removal of withdrawn guidance under R43.
 - R22 and J07 use [evaluation checks](../web/src/evaluation.test.ts) for rank 6, expired records, location exclusions, and empty denominators. T22A still needs an independently judged search set.
 - R30 and R40 use [revision checks](../tests/test_editorial.py) to verify nested evidence changes and denial of comparison when the reader lacks access to either version.
+- R12, R15, R23, and J13 use [directory journeys](../web/e2e/directory.spec.ts) and [publication checks](../tests/test_editorial.py) for place restrictions, conflicting counties, shared links, and missing intersections.
+- R28, R29, and J24 use [audit checks](../tests/test_editorial.py) for citation changes, failed checks, expired evidence, replacements, and withdrawals.
+- R31–R33, J17, and J19 use [magnification checks](../web/e2e/access.spec.ts) and [keyboard recovery](../web/e2e/scenarios.spec.ts) for wrapped selections, location corrections, and distinct search announcements.
