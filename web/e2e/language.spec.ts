@@ -158,3 +158,16 @@ for (const language of ["es", "fr", "zh-Hans"]) {
     },
   )
 }
+
+test("document checkmarks follow language and clear with the session", async ({ page }) => {
+  await page.goto("/#navigator")
+  const select = page.locator("#rental-issue")
+  await select.selectOption("I01")
+  await page.getByLabel("Previous rent statement").check()
+  await page.locator(".language select").selectOption("es")
+  await expect(page.getByLabel("Recibo anterior")).toBeChecked()
+  await page.getByText("Borrar mis selecciones", { exact: true }).click()
+  await select.selectOption("I01")
+  await page.locator(".actions a").click()
+  await expect(page.getByLabel("Recibo anterior")).not.toBeChecked()
+})

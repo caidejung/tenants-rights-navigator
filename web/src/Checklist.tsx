@@ -1,7 +1,8 @@
-import { useText } from "./language"
+import { column, useText } from "./language"
 import type { Choices } from "./Choices"
 import { ChevronDown } from "lucide-react"
 
+const records = import.meta.glob<string[][]>("./records/*.json", { eager: true, import: "default" })
 const steps = [
   "I wrote down what happened and the dates I remember.",
   "I found any notices, receipts, or messages I have.",
@@ -16,7 +17,7 @@ export function Checklist({ choices }: { choices: Choices }) {
       <div className="row">
         <h2 id="call-title">{t("Before I call")}</h2>
         <span role="status">
-          {checks.length}/{steps.length} {t("completed")}
+          {steps.filter((step) => checks.includes(step)).length}/{steps.length} {t("completed")}
         </span>
       </div>
       <p className="small">
@@ -37,6 +38,36 @@ export function Checklist({ choices }: { choices: Choices }) {
           {t(key)}
         </label>
       ))}
+      {choices.selected.map((code) => {
+        const items = records["./records/" + code + ".json"]
+        if (!items) return null
+        return (
+          <fieldset key={code}>
+            <legend>{choices.topics.data?.find((topic) => topic.code === code)?.title}</legend>
+            <p>{t("Optional records to look for. Keep them private.")}</p>
+            {items.map((labels, index) => {
+              const key = code + "-" + index
+              return (
+                <label key={key}>
+                  <input
+                    type="checkbox"
+                    autoComplete="off"
+                    checked={checks.includes(key)}
+                    onChange={(event) =>
+                      mark(
+                        event.target.checked
+                          ? [...checks, key]
+                          : checks.filter((item) => item !== key),
+                      )
+                    }
+                  />
+                  {labels[lang === "en" ? 0 : column[lang] + 1]}
+                </label>
+              )
+            })}
+          </fieldset>
+        )
+      })}
       <details>
         <summary>
           {t("What can I say when I call?")}

@@ -810,5 +810,10 @@
     "Effacer les filtres et garder mes sujets",
     "清除筛选条件并保留我的问题"
   ],
-  "Source accessed": ["Fuente consultada el", "Source consultée le", "资料查阅日期"]
+  "Source accessed": ["Fuente consultada el", "Source consultée le", "资料查阅日期"],
+  "Optional records to look for. Keep them private.": [
+    "Documentos opcionales. Guárdalos en privado.",
+    "Documents utiles si disponibles. Gardez-les en privé.",
+    "以下材料可供参考，请自行保管。"
+  ]
 }
