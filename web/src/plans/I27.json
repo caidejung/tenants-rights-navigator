@@ -16,6 +16,13 @@
         "¿A quién recurro si nadie responde al aviso?",
         "¿Cómo pido una fecha para terminar el trabajo?"
       ]
+    },
+    "fr": {
+      "prepare": "Classez les demandes, les réponses et les rendez-vous manqués. Pour les appels, indiquez les dates approximatives.",
+      "questions": [
+        "À qui m’adresser si mes demandes restent sans réponse ?",
+        "Comment demander une date de fin des travaux ?"
+      ]
     }
   }
 }
