@@ -23,6 +23,10 @@
         "Comment demander une explication du nouveau calcul ?",
         "Où vérifier le délai pour demander un réexamen ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "对比前后收到的补贴通知，标出变动金额和预计开始日期。",
+      "questions": ["如何要求说明新的补贴计算方式？", "在哪里可以确认申请复核的期限？"]
     }
   }
 }
