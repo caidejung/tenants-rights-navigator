@@ -16,6 +16,13 @@
         "¿Qué ayudas aceptan solicitudes en mi zona?",
         "¿Qué puedo presentar si mis ingresos varían?"
       ]
+    },
+    "fr": {
+      "prepare": "Estimez la somme qui vous manque et notez les démarches déjà faites. Gardez vos coordonnées bancaires privées.",
+      "questions": [
+        "Quelles aides au loyer acceptent des demandes actuellement ?",
+        "Comment expliquer des revenus irréguliers ?"
+      ]
     }
   }
 }
