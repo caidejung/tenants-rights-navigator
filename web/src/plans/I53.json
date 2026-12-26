@@ -16,6 +16,13 @@
         "¿Dónde verifico cómo y cuándo presentar mi respuesta?",
         "¿Cómo confirmo que el tribunal la recibió?"
       ]
+    },
+    "fr": {
+      "prepare": "Identifiez la demande et les points que vous contestez. Gardez les documents à portée de main pour une consultation rapide.",
+      "questions": [
+        "Où vérifier comment et quand transmettre ma réponse ?",
+        "Comment confirmer que le tribunal a reçu ma réponse ?"
+      ]
     }
   }
 }
