@@ -23,6 +23,10 @@
         "Comment demander une dérogation liée à mon handicap ?",
         "Quelles informations faut-il fournir pour expliquer ce besoin ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "说明哪项规定妨碍你使用住房，以及什么调整能提供帮助。请勿在此填写诊断结果。",
+      "questions": ["怎样申请因残疾而调整这项规定？", "需要哪些资料来说明调整的必要性？"]
     }
   }
 }
