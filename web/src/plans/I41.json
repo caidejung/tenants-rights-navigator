@@ -16,6 +16,13 @@
         "¿Cómo explico la ayuda que necesito del animal?",
         "¿Qué hago si me aplican un cargo por mascota?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez la règle sur les animaux et les réponses déjà reçues. Évitez de saisir des données médicales ici.",
+      "questions": [
+        "Comment expliquer mon besoin d’un animal d’assistance ?",
+        "Que faire si on me facture des frais pour un animal de compagnie ?"
+      ]
     }
   }
 }
