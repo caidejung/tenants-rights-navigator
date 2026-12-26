@@ -5,5 +5,17 @@
     "What follow-up options are available after a missed visit?",
     "How can I check my options before paying for work myself?"
   ],
-  "followUp": { "if": "Would an independent inspection help?", "issue": "I28" }
+  "followUp": {
+    "if": "Would an independent inspection help?",
+    "issue": "I28"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Ordena tus solicitudes y las visitas prometidas. Si llamaste por teléfono, anota las fechas aproximadas.",
+      "questions": [
+        "¿A quién recurro si nadie responde al aviso?",
+        "¿Cómo pido una fecha para terminar el trabajo?"
+      ]
+    }
+  }
 }
