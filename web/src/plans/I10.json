@@ -23,6 +23,10 @@
         "Que se passe-t-il si je ne reçois aucune offre de renouvellement ?",
         "Comment demander un délai pour examiner le nouveau bail ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "查看租约到期日，对比续租条件和现在的租金及其他条款。",
+      "questions": ["迟迟没有收到续租方案时可以怎么办？", "如何申请更多时间考虑新租约？"]
     }
   }
 }
