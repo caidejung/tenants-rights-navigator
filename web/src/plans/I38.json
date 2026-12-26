@@ -16,6 +16,13 @@
         "¿Qué entidad puede revisar mi queja de discriminación?",
         "¿Cómo confirmo los plazos y pasos para presentarla?"
       ]
+    },
+    "fr": {
+      "prepare": "Classez les faits par date et rassemblez les annonces ou les messages disponibles. Gardez les noms hors de cette page.",
+      "questions": [
+        "À quel organisme adresser une plainte pour discrimination ?",
+        "Comment vérifier les délais et les étapes du dépôt de plainte ?"
+      ]
     }
   }
 }
