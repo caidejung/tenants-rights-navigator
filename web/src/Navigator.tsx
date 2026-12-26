@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef } from "react"
 import { Checklist } from "./Checklist"
-import { PlanLinks, BackToTop } from "./PlanLinks"
+import { PlanLinks, BackToTop, jump } from "./PlanLinks"
 import { useText } from "./language"
 import { Sources } from "./Sources"
 import { Print } from "./Print"
@@ -41,6 +41,15 @@ export function Navigator({ choices }: { choices: Choices }) {
         <IssueChoice choices={choices} />
       </div>
       <MoreIssues choices={choices} />
+      {selected.length > 1 && (
+        <div className="controls examples" role="group" aria-label={t("My questions")}>
+          {selected.map((id) => (
+            <button key={id} onClick={() => jump("plan-" + id)}>
+              {topics.data?.find((item) => item.code === id)?.title}
+            </button>
+          ))}
+        </div>
+      )}
       <div className="columns">
         <section id="questions" tabIndex={-1} aria-label={t("My questions")} className="result">
           <p className="context" aria-live="polite">

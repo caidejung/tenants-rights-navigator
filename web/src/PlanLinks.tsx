@@ -2,7 +2,7 @@ import { ListChecks, Phone, ClipboardCheck, BookOpen, ArrowUp } from "lucide-rea
 import { useText } from "./language"
 import { type ReactNode } from "react"
 
-function jump(id: string) {
+export function jump(id: string) {
   const section = document.getElementById(id)
   section?.focus({ preventScroll: true })
   section?.scrollIntoView({ block: "start" })

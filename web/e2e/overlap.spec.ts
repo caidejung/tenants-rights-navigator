@@ -67,3 +67,11 @@ test("removing the last secondary topic leaves focus on the remaining issue", as
   await expect(page.getByLabel("Rental issue")).toBeFocused()
   await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
 })
+
+test("a long plan lets tenants return to the first concern without scrolling", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.getByLabel("Add another issue").selectOption("I17")
+  await page.getByRole("group", { name: "My questions" }).getByRole("button").first().click()
+  await expect(page.locator("#plan-I19")).toBeFocused()
+})
