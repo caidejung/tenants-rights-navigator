@@ -139,3 +139,22 @@ def test_future_change_keeps_the_prior_observation_visible(db):
     current, change = observations(db, now)[url]
     assert current.outcome == "initial"
     assert change is None
+
+
+def test_future_evidence_cannot_mask_a_change(db):
+    from datetime import UTC, datetime, timedelta
+
+    from navigator.models import SourceCheck
+    from navigator.monitor import Snapshot, record
+
+    url = INDEX[0].url
+    record(db, url, Snapshot("earlier", None))
+    db.add(
+        SourceCheck(
+            url=url,
+            observed=datetime.now(UTC) + timedelta(days=1),
+            outcome="changed",
+            digest="later",
+        )
+    )
+    assert record(db, url, Snapshot("later", None)) == "changed"

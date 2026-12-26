@@ -87,9 +87,14 @@ def fingerprint(url: str, body: bytes) -> Snapshot:
 
 
 def record(db: Session, url: str, result: Snapshot | None) -> str:
+    observed = datetime.now(UTC)
     prior = db.scalar(
         select(SourceCheck)
-        .where(SourceCheck.url == url, SourceCheck.digest.is_not(None))
+        .where(
+            SourceCheck.url == url,
+            SourceCheck.digest.is_not(None),
+            SourceCheck.observed <= observed,
+        )
         .order_by(SourceCheck.observed.desc())
         .limit(1)
     )
@@ -106,7 +111,7 @@ def record(db: Session, url: str, result: Snapshot | None) -> str:
     db.add(
         SourceCheck(
             url=url,
-            observed=datetime.now(UTC),
+            observed=observed,
             outcome=outcome,
             digest=digest,
             currency=currency,
