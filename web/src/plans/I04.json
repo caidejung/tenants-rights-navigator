@@ -23,6 +23,10 @@
         "Comment demander le motif de ces frais ?",
         "À qui signaler une facturation en double ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下费用名称、金额和收取日期。如果有租约，可以查找相关条款。",
+      "questions": ["如何要求对方说明收费依据？", "同一笔费用收了两次该向谁反映？"]
     }
   }
 }
