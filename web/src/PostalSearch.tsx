@@ -5,15 +5,21 @@ import type { Choices } from "./Choices"
 import { usePublicData } from "./data"
 import { Status } from "./ui"
 
+function postalArea(value: string) {
+  const entered = value.trim().normalize("NFKC")
+  return /^([0-9]{5})(?:-?[0-9]{4})?$/.exec(entered)?.[1]
+}
+
 export function PostalSearch({ choices, close }: { choices: Choices; close: () => void }) {
   const { t } = useText()
   const [value, type] = useState("")
   const id = useId()
   const entered = value.trim().normalize("NFKC")
-  const extended = /^([0-9]{5})-?[0-9]{4}$/.exec(entered)
-  const code = extended?.[1] ?? entered
-  const complete = /^[0-9]{5}$/.test(code)
-  const postal = usePublicData("postal", complete)
+  const matched = postalArea(value)
+  const code = matched ?? entered
+  const complete = matched !== undefined
+  const [requested, requestIndex] = useState(false)
+  const postal = usePublicData("postal", requested)
   const [touched, blur] = useState(false)
   const invalid = !!code && !complete && (touched || !/^[0-9]{1,4}$/.test(code))
   const mismatch = postal.data && postal.data.edition !== choices.places.data?.edition
@@ -62,6 +68,7 @@ export function PostalSearch({ choices, close }: { choices: Choices; close: () =
             onBlur={() => blur(true)}
             onChange={(e) => {
               blur(false)
+              if (postalArea(e.target.value)) requestIndex(true)
               type(e.target.value)
             }}
           />

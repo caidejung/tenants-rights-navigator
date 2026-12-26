@@ -164,3 +164,19 @@ test("incomplete postal input does not fetch the national ZIP index", async ({ p
   await expect(page.getByRole("button", { name: "Use state only · New Jersey" })).toBeVisible()
   expect(requests).toHaveLength(1)
 })
+
+test("editing a completed ZIP reuses the index inside the open location form", async ({ page }) => {
+  let loads = 0
+  page.on("request", (r) => {
+    if (r.url().endsWith("/api/postal")) loads++
+  })
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  const zip = page.getByLabel("ZIP code", { exact: true })
+  await zip.fill("07102")
+  await expect(page.getByRole("button", { name: "Use state only · New Jersey" })).toBeVisible()
+  await zip.fill("")
+  await zip.fill("42223")
+  await expect(page.locator(".postal li")).toContainText([/Kentucky/, /Tennessee/])
+  expect(loads).toBe(1)
+})
