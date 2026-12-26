@@ -191,3 +191,6 @@ For R04 and J05, [preparation tests](../web/src/Preparation.test.ts) check langu
 - R14, R18, R23, and R29 use [directory checks](../web/e2e/directory.spec.ts) for exact versions, matching filters, and withdrawals. Review J24 with a replacement version.
 - R28, R30, R40, and R41 use [review tests](../tests/test_editorial.py), [research reconciliation](../tests/test_leads.py), and [API checks](../tests/test_api.py). Test staff access and investigate reported items before publication.
 - R42 and R43 use [edition comparison](../tests/test_areas.py) and [national reconciliation](../tests/test_nationwide.py). Compare public coverage separately.
+- R03, R12, J04, and J13 use [county correction checks](../web/e2e/sources.spec.ts) for explicit county choices and changing location on the Sources page. [Pilot tests](../tests/test_editorial.py) check scope, duplicate inputs, and removal of withdrawn guidance under R43.
+- R22 and J07 use [evaluation checks](../web/src/evaluation.test.ts) for rank 6, expired records, location exclusions, and empty denominators. T22A still needs an independently judged search set.
+- R30 and R40 use [revision checks](../tests/test_editorial.py) to verify nested evidence changes and denial of comparison when the reader lacks access to either version.
