@@ -16,6 +16,13 @@
         "¿Qué reglas corresponden al alquiler del terreno?",
         "¿A quién pregunto por los cargos del parque?"
       ]
+    },
+    "fr": {
+      "prepare": "Séparez le contrat du terrain des documents relatifs à la maison. Relevez les services inclus dans le prix de l’emplacement.",
+      "questions": [
+        "Quelles règles concernent la location de mon emplacement ?",
+        "Qui peut expliquer les frais du parc résidentiel ?"
+      ]
     }
   }
 }
