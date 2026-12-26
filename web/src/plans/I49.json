@@ -16,6 +16,13 @@
         "¿Dónde puedo solicitar ayuda urgente para entrar de nuevo?",
         "¿Cómo pido acceso seguro a mis artículos esenciales?"
       ]
+    },
+    "fr": {
+      "prepare": "Depuis un lieu sûr, notez quand vous avez perdu l’accès et si des médicaments ou objets essentiels sont restés à l’intérieur.",
+      "questions": [
+        "Qui peut m’aider en urgence à retrouver l’accès au logement ?",
+        "Comment récupérer les objets indispensables sans danger ?"
+      ]
     }
   }
 }
