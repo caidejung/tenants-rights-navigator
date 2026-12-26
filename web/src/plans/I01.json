@@ -5,5 +5,17 @@
     "Does the timing of this change fit my rental agreement?",
     "Which parts of the new amount count as rent where I live?"
   ],
-  "followUp": { "if": "Are you also trying to check local rent limits?", "issue": "I44" }
+  "followUp": {
+    "if": "Are you also trying to check local rent limits?",
+    "issue": "I44"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Compara la renta anterior y la nueva, los servicios incluidos y la fecha del cambio. Si te avisaron de palabra, anota cuándo.",
+      "questions": [
+        "¿Cómo afecta mi contrato a esta subida?",
+        "¿Dónde consulto los límites locales?"
+      ]
+    }
+  }
 }
