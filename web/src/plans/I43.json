@@ -23,6 +23,10 @@
         "Comment évaluer un lien possible avec ma réclamation ?",
         "Comment continuer à signaler le problème en sécurité ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "分别记下提出投诉的日期以及此后租金、服务或房东态度发生的变化。",
+      "questions": ["怎么判断这些变化是否可能与投诉有关？", "怎样安全地继续反映原来的问题？"]
     }
   }
 }
