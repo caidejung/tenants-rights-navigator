@@ -23,6 +23,10 @@
         "Qui peut faciliter une discussion entre colocataires ?",
         "Quelles conséquences aurait le départ de mon colocataire ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "分开整理与房东签署的租约和室友间的约定，列出有争议的共同开支。",
+      "questions": ["谁能帮助调解室友之间的分歧？", "室友提前搬走会对我有什么影响？"]
     }
   }
 }
