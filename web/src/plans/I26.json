@@ -5,5 +5,17 @@
     "How should I send a repair request and keep a record?",
     "What should I ask about arranging access for repairs?"
   ],
-  "followUp": { "if": "Have you already asked for this repair?", "issue": "I27" }
+  "followUp": {
+    "if": "Have you already asked for this repair?",
+    "issue": "I27"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Describe qué dejó de funcionar y cómo afecta el uso de la vivienda. Anota cuándo empezó.",
+      "questions": [
+        "¿Por qué medio puedo pedir la reparación?",
+        "¿Cómo confirmo que recibieron mi solicitud?"
+      ]
+    }
+  }
 }
