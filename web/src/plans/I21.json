@@ -5,5 +5,17 @@
     "How can I ask for the source of the leak to be checked?",
     "Who can help with damage to my belongings?"
   ],
-  "followUp": { "if": "Does dampness remain after the leak?", "issue": "I22" }
+  "followUp": {
+    "if": "Does dampness remain after the leak?",
+    "issue": "I22"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Describe desde un lugar seguro dónde aparece el agua y si coincide con la lluvia o el uso de un grifo.",
+      "questions": [
+        "¿Cómo solicito que revisen el origen de la fuga?",
+        "¿A quién consulto por daños a mis cosas?"
+      ]
+    }
+  }
 }
