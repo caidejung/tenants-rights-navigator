@@ -23,6 +23,10 @@
         "Quelles règles locales concernent les visites du propriétaire ?",
         "Comment convenir des horaires des prochaines visites ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记录每次进屋的时间、对方说明的原因和提前通知的情况。",
+      "questions": ["本地对房东进入出租屋有哪些规定？", "怎样与房东约定今后的上门时间？"]
     }
   }
 }
