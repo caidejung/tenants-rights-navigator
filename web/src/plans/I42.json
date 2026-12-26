@@ -16,6 +16,13 @@
         "¿Cómo pido una versión accesible de este aviso?",
         "¿Cómo solicito más tiempo mientras espero ese formato?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez le document difficile à consulter et le format qui vous convient. Notez toute date de réponse indiquée.",
+      "questions": [
+        "Comment demander ce document dans un format accessible ?",
+        "Comment demander du temps en attendant la nouvelle version ?"
+      ]
     }
   }
 }
