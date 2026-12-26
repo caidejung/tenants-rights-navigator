@@ -1,0 +1,17 @@
+{
+  "state": "38",
+  "source": "https://www.hud.gov/states/north-dakota",
+  "retrieved": "2026-12-26",
+  "sha256": "fd10707ff9ea85480a552179aaec1f3021c4bfabd3092235f0c3d756cb3eac8c",
+  "status": "unverified",
+  "links": [
+    "https://attorneygeneral.nd.gov/consumer-resources/tenant-rights",
+    "https://lsnd.org/",
+    "https://www.highplainsfhc.org/"
+  ],
+  "review_question": "Which handbook provisions and fair housing contacts need independent confirmation?",
+  "issues": [
+    "I08",
+    "I38"
+  ]
+}

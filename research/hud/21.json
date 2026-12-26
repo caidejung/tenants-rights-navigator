@@ -1,0 +1,17 @@
+{
+  "state": "21",
+  "source": "https://www.hud.gov/states/kentucky",
+  "retrieved": "2026-12-26",
+  "sha256": "40e1f44b1f63c007eb0a13cae021a64f11fb92a149fa605b4a879f14d40b495b",
+  "status": "unverified",
+  "links": [
+    "https://www.ag.ky.gov/Resources/Consumer-Resources/Consumers/home/Pages/rental-housing.aspx",
+    "https://www.kyjustice.org/topics/housing/evictions",
+    "https://teamkyedp.ky.gov/"
+  ],
+  "review_question": "Does the prevention route remain open, and where are local case procedures published?",
+  "issues": [
+    "I03",
+    "I48"
+  ]
+}

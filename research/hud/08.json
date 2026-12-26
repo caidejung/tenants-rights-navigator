@@ -1,0 +1,16 @@
+{
+  "state": "08",
+  "source": "https://www.hud.gov/states/colorado",
+  "retrieved": "2026-12-26",
+  "sha256": "028b52681fd403558df7292956918ddda8aa215128fbe3cd070d56ca32b87b1f",
+  "status": "unverified",
+  "links": [
+    "https://doh.colorado.gov/emergency-rental-assistance",
+    "https://www.coloradolegalservices.org/"
+  ],
+  "review_question": "Is emergency intake open, and how can applicants check a pending request?",
+  "issues": [
+    "I02",
+    "I03"
+  ]
+}

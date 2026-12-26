@@ -1,0 +1,17 @@
+{
+  "state": "16",
+  "source": "https://www.hud.gov/states/idaho",
+  "retrieved": "2026-12-26",
+  "sha256": "44b263291606a7a6e0eef49ad6ba43250625cf72469e981b733be667ad521b46",
+  "status": "unverified",
+  "links": [
+    "https://www.idahohousing.com/get-help-free-housing-counseling/",
+    "https://www.idaholegalaid.org/",
+    "https://fairhousingforum.org/"
+  ],
+  "review_question": "Which counseling routes provide referrals for suspected housing discrimination?",
+  "issues": [
+    "I02",
+    "I38"
+  ]
+}

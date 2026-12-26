@@ -1,0 +1,16 @@
+{
+  "state": "06",
+  "source": "https://www.hud.gov/states/california",
+  "retrieved": "2026-12-26",
+  "sha256": "59547498669b0cbbbfc919b6922f894aa033fd1b264a51071492c50c8abbc897",
+  "status": "unverified",
+  "links": [
+    "https://selfhelp.courts.ca.gov/eviction-mediation",
+    "https://www.lawhelpca.org/"
+  ],
+  "review_question": "How can tenants check local mediation availability and whether they must still attend court?",
+  "issues": [
+    "I53",
+    "I54"
+  ]
+}

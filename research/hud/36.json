@@ -1,0 +1,16 @@
+{
+  "state": "36",
+  "source": "https://www.hud.gov/states/new-york",
+  "retrieved": "2026-12-26",
+  "sha256": "4a0f0bc9d7f5bad083371fea0f77bef9420cad724800273f2a93f104c619af21",
+  "status": "unverified",
+  "links": [
+    "https://www.nyc.gov/site/hra/help/rent-back-on-track.page",
+    "https://legalaidnyc.org/get-help/housing-problems/"
+  ],
+  "review_question": "Which arrears routes require New York City residency?",
+  "issues": [
+    "I02",
+    "I03"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "state": "45",
+  "source": "https://www.hud.gov/states/south-carolina",
+  "retrieved": "2026-12-26",
+  "sha256": "22d5538f488eee712030adf7864aae827a590fd99148761b1002a89e46acd974",
+  "status": "unverified",
+  "links": [
+    "https://neighborstogethersc.org/rent-and-utilities/",
+    "https://palmettocap.org/rental-assistance-affordable-housing/",
+    "https://www.scjustice.org/brochure/landlord-tenant-law-south-carolina/"
+  ],
+  "review_question": "Which counties and utility types are covered by each assistance route?",
+  "issues": [
+    "I02",
+    "I07"
+  ]
+}

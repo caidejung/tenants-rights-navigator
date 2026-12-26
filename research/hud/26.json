@@ -1,0 +1,17 @@
+{
+  "state": "26",
+  "source": "https://www.hud.gov/states/michigan",
+  "retrieved": "2026-12-26",
+  "sha256": "7096b4db3f6a711a9fded63f7ff09275f44b2ca6f7c45bf05d7d2131258d9a98",
+  "status": "unverified",
+  "links": [
+    "https://detroitmi.gov/departments/law-department/office-eviction-defense",
+    "https://michiganlegalhelp.org/resources/eviction",
+    "https://www.michigan.gov/consumerprotection/protect-yourself/renters-rights"
+  ],
+  "review_question": "Which procedures are specific to Detroit and which apply outside the city?",
+  "issues": [
+    "I48",
+    "I52"
+  ]
+}

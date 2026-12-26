@@ -1,0 +1,16 @@
+{
+  "state": "13",
+  "source": "https://www.hud.gov/states/georgia",
+  "retrieved": "2026-12-26",
+  "sha256": "cae63db0294351675cd9ebcf299b24fac9b2dd3c601b6200bdcaaad25d04e839",
+  "status": "unverified",
+  "links": [
+    "https://www.georgialegalaid.org/eviction",
+    "https://www.glsp.org/"
+  ],
+  "review_question": "Which regional offices handle urgent loss of access outside Atlanta?",
+  "issues": [
+    "I48",
+    "I49"
+  ]
+}

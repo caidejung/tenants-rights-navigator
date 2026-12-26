@@ -1,0 +1,17 @@
+{
+  "state": "50",
+  "source": "https://www.hud.gov/states/vermont",
+  "retrieved": "2026-12-26",
+  "sha256": "e693565946e90b2e074bb4c75753c8d813f9ca3389d169817f156e8b2c92ce5c",
+  "status": "unverified",
+  "links": [
+    "https://www.cvoeo.org/get-help/vermont-tenants-rights-and-resources",
+    "https://vtlawhelp.org/court-process-eviction",
+    "https://vtlawhelp.org/evictions"
+  ],
+  "review_question": "Which tenant support and court assistance routes handle unresolved repairs?",
+  "issues": [
+    "I26",
+    "I52"
+  ]
+}

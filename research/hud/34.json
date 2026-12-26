@@ -1,0 +1,16 @@
+{
+  "state": "34",
+  "source": "https://www.hud.gov/states/new-jersey",
+  "retrieved": "2026-12-26",
+  "sha256": "7098e15761bbe8c9b79d0327ea476d641a303e7a8457e98097d953c5f7c2ea10",
+  "status": "unverified",
+  "links": [
+    "https://www.njcourts.gov/self-help/landlord-tenant",
+    "https://www.lsnj.org/GetLegalHelp.aspx"
+  ],
+  "review_question": "Which hearing instructions and legal intake routes apply in Essex County?",
+  "issues": [
+    "I52",
+    "I54"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "state": "25",
+  "source": "https://www.hud.gov/states/massachusetts",
+  "retrieved": "2026-12-26",
+  "sha256": "d6a62286bdd5df1f83bb5bd372e30b1b2877ae2188281c9d41eb7513c16e68aa",
+  "status": "unverified",
+  "links": [
+    "https://www.mass.gov/how-to/apply-for-raft-emergency-help-for-housing-costs",
+    "https://www.mass.gov/emergency-housing-assistance"
+  ],
+  "review_question": "How do rent relief and emergency accommodation application routes differ?",
+  "issues": [
+    "I02",
+    "I50"
+  ]
+}

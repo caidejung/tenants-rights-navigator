@@ -1,0 +1,16 @@
+{
+  "state": "01",
+  "source": "https://www.hud.gov/states/alabama",
+  "retrieved": "2026-12-26",
+  "sha256": "847aed244ea48bdf5531de935086dbde1e69b5ea342a9575505210204d1203ac",
+  "status": "unverified",
+  "links": [
+    "https://www.alabamalegalhelp.org/resource/evictions",
+    "https://legalservicesalabama.org/contact-us/"
+  ],
+  "review_question": "Does the eviction guide match current court instructions, and which offices handle intake?",
+  "issues": [
+    "I48",
+    "I52"
+  ]
+}

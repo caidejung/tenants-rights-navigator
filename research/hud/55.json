@@ -1,0 +1,17 @@
+{
+  "state": "55",
+  "source": "https://www.hud.gov/states/wisconsin",
+  "retrieved": "2026-12-26",
+  "sha256": "6a9fcd18030e940922904b5a70f4efc974ba8832dbc4264f2a75d1f54da31822",
+  "status": "unverified",
+  "links": [
+    "https://datcp.wi.gov/Pages/Publications/LT-TenantsRights143.aspx",
+    "https://www.tenantresourcecenter.org/resources_for_tenants",
+    "https://www.fairhousingwisconsin.com/"
+  ],
+  "review_question": "Which state deposit materials and regional fair housing contacts are current?",
+  "issues": [
+    "I17",
+    "I38"
+  ]
+}

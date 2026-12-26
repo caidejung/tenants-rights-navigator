@@ -1,0 +1,16 @@
+{
+  "state": "17",
+  "source": "https://www.hud.gov/states/illinois",
+  "retrieved": "2026-12-26",
+  "sha256": "9ddd1530177d9b6844076d7ba3acd7f5b6ba363360dbee7a1b6668ba72ab8634",
+  "status": "unverified",
+  "links": [
+    "https://www.cookcountylegalaid.org/",
+    "https://evictionhelpillinois.org/"
+  ],
+  "review_question": "How does Cook County intake compare with routes for other counties?",
+  "issues": [
+    "I48",
+    "I52"
+  ]
+}

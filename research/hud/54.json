@@ -1,0 +1,15 @@
+{
+  "state": "54",
+  "source": "https://www.hud.gov/states/west-virginia",
+  "retrieved": "2026-12-26",
+  "sha256": "1fba2f99d6081ae66444beb18c3e7488f9cbb3a9951428737e497f18d8bcfa42",
+  "status": "unverified",
+  "links": [
+    "https://legalaidwv.org/"
+  ],
+  "review_question": "Which intake locations provide lease review or representation at housing hearings?",
+  "issues": [
+    "I08",
+    "I52"
+  ]
+}

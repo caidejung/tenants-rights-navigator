@@ -1,0 +1,16 @@
+{
+  "state": "48",
+  "source": "https://www.hud.gov/states/texas",
+  "retrieved": "2026-12-26",
+  "sha256": "f74e4ceb4781a8ccf970d971833ac754cc28811b8d8c130bd501e5cb06e6fadf",
+  "status": "unverified",
+  "links": [
+    "https://www.texasattorneygeneral.gov/consumer-protection/home-real-estate-and-travel/renters-rights",
+    "https://texaslawhelp.org/eviction-referral"
+  ],
+  "review_question": "Which state materials address landlord entry separately from eviction referrals?",
+  "issues": [
+    "I30",
+    "I48"
+  ]
+}

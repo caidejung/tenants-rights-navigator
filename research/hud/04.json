@@ -1,0 +1,17 @@
+{
+  "state": "04",
+  "source": "https://www.hud.gov/states/arizona",
+  "retrieved": "2026-12-26",
+  "sha256": "e2c30858132518f454c08b3bef3d19f56c47f202c16c7d6cb0c0df0cac13abd1",
+  "status": "unverified",
+  "links": [
+    "https://www.pima.gov/957/Emergency-Eviction-Legal-Services",
+    "https://housing.az.gov/general-public/rental-assistance-eviction-prevention-programs",
+    "https://des.az.gov/ARAP"
+  ],
+  "review_question": "Which routes are limited to Pima County, and which accept applications elsewhere?",
+  "issues": [
+    "I02",
+    "I48"
+  ]
+}

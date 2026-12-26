@@ -1,0 +1,16 @@
+{
+  "state": "05",
+  "source": "https://www.hud.gov/states/arkansas",
+  "retrieved": "2026-12-26",
+  "sha256": "466bdd703cc390d3f1883911ce28d8b604aae995c370df491ff7b81fffe4f684",
+  "status": "unverified",
+  "links": [
+    "https://arkansasag.gov/consumer-protection/home/landlord-and-tenant-rights/",
+    "https://arlegalaid.org/"
+  ],
+  "review_question": "Which lease and repair topics need updated statutory references from the state?",
+  "issues": [
+    "I08",
+    "I26"
+  ]
+}

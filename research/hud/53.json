@@ -1,0 +1,16 @@
+{
+  "state": "53",
+  "source": "https://www.hud.gov/states/washington",
+  "retrieved": "2026-12-26",
+  "sha256": "8d37f0c5cc22b6bd096d6488a31cdf1f58c619f7fae940c56bdc9831d3bcc66f",
+  "status": "unverified",
+  "links": [
+    "https://nwjustice.org/eviction-help",
+    "https://nwjustice.org/get-legal-help"
+  ],
+  "review_question": "Which legal help routes accept urgent requests and interpreter requests?",
+  "issues": [
+    "I48",
+    "I55"
+  ]
+}

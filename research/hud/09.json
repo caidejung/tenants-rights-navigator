@@ -1,0 +1,17 @@
+{
+  "state": "09",
+  "source": "https://www.hud.gov/states/connecticut",
+  "retrieved": "2026-12-26",
+  "sha256": "4d1e2b5e11c8cf2725efadcb02ac78eb47939c887bde2c06bb1e8be304826e49",
+  "status": "unverified",
+  "links": [
+    "https://jud.ct.gov/faq/landlord.html",
+    "https://ctlawhelp.org/self-help-guides/energy-assistance",
+    "https://ctfairhousing.org/what-we-do/self-help-resources-for-renters/"
+  ],
+  "review_question": "Which court questions and energy assistance routes remain current after geographic changes?",
+  "issues": [
+    "I07",
+    "I52"
+  ]
+}

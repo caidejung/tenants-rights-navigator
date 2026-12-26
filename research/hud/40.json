@@ -1,0 +1,17 @@
+{
+  "state": "40",
+  "source": "https://www.hud.gov/states/oklahoma",
+  "retrieved": "2026-12-26",
+  "sha256": "191cd37a4887e2b7bcff4645b5189fbe3a1151214e0c54218f69cb94bba4bfdd",
+  "status": "unverified",
+  "links": [
+    "https://www.housingsolutionstulsa.org/ltrc/",
+    "https://www.okbar.org/freelegalinfo/",
+    "https://legalaidok.org/"
+  ],
+  "review_question": "Which tenant services are local to Tulsa, and how can rural tenants obtain assistance?",
+  "issues": [
+    "I26",
+    "I48"
+  ]
+}

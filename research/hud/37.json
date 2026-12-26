@@ -1,0 +1,17 @@
+{
+  "state": "37",
+  "source": "https://www.hud.gov/states/north-carolina",
+  "retrieved": "2026-12-26",
+  "sha256": "89e5a9197ee4b4a4f47cf87a3f601cbc919b16ccc1aba2b9942e6ead747562ed",
+  "status": "unverified",
+  "links": [
+    "https://legalaidnc.org/clinic/tenant-rights-clinic/",
+    "https://legalaidnc.org/resource/eviction-appeals/",
+    "https://legalaidnc.org/offices/"
+  ],
+  "review_question": "What can the clinic handle after judgment, and which office covers each county?",
+  "issues": [
+    "I48",
+    "I56"
+  ]
+}

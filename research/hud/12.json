@@ -1,0 +1,15 @@
+{
+  "state": "12",
+  "source": "https://www.hud.gov/states/florida",
+  "retrieved": "2026-12-26",
+  "sha256": "9c4a90db3d7b588dd7ad3373a703996731d8c8d03155e79687131870efd8dfe1",
+  "status": "unverified",
+  "links": [
+    "https://www.floridabar.org/public/probono/"
+  ],
+  "review_question": "Which bar referrals handle housing matters and offer language access?",
+  "issues": [
+    "I52",
+    "I55"
+  ]
+}

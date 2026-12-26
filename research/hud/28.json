@@ -1,0 +1,15 @@
+{
+  "state": "28",
+  "source": "https://www.hud.gov/states/mississippi",
+  "retrieved": "2026-12-26",
+  "sha256": "f640c2fc0e2b618aae0b93e4a389c90ce4c7be5a2975a9852628be81a82b9788",
+  "status": "unverified",
+  "links": [
+    "https://www.mslegalservices.org/resource/landlord-tenant-law-in-mississippi"
+  ],
+  "review_question": "Which primary sources support the lease and repair discussion?",
+  "issues": [
+    "I08",
+    "I26"
+  ]
+}

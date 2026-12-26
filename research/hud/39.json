@@ -1,0 +1,16 @@
+{
+  "state": "39",
+  "source": "https://www.hud.gov/states/ohio",
+  "retrieved": "2026-12-26",
+  "sha256": "57b776b69d12a4466fe23b2054a8a5b99bf1830afb4aac9e0d4e45da5684494e",
+  "status": "unverified",
+  "links": [
+    "https://www.ohiolegalhelp.org/guide/housing",
+    "https://www.ohiolegalhelp.org/"
+  ],
+  "review_question": "Which current sources cover early departure and security deposit return?",
+  "issues": [
+    "I11",
+    "I17"
+  ]
+}

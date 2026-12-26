@@ -1,0 +1,17 @@
+{
+  "state": "30",
+  "source": "https://www.hud.gov/states/montana",
+  "retrieved": "2026-12-26",
+  "sha256": "6ab09ac33c026ee585a0bface677c8d11dbdd42b5e15bdafd55b21ed9e9460d7",
+  "status": "unverified",
+  "links": [
+    "https://courts.mt.gov/Forms/landlord",
+    "https://commerce.mt.gov/Housing/Rental-Assistance/",
+    "https://www.mtlsa.org/apply-for-services/"
+  ],
+  "review_question": "Which court forms are current, and which assistance programs still accept applications?",
+  "issues": [
+    "I02",
+    "I53"
+  ]
+}

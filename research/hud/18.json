@@ -1,0 +1,16 @@
+{
+  "state": "18",
+  "source": "https://www.hud.gov/states/indiana",
+  "retrieved": "2026-12-26",
+  "sha256": "5856d18a864d7c92142644f82aa613130560d6fdf358d3419838d8a098f2aa95",
+  "status": "unverified",
+  "links": [
+    "https://www.in.gov/ihcda/homeowners-and-renters/",
+    "https://indianalegalhelp.org/"
+  ],
+  "review_question": "Which rental programs are accepting new applications versus existing participants only?",
+  "issues": [
+    "I02",
+    "I46"
+  ]
+}

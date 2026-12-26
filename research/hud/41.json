@@ -1,0 +1,15 @@
+{
+  "state": "41",
+  "source": "https://www.hud.gov/states/oregon",
+  "retrieved": "2026-12-26",
+  "sha256": "c2e3d7a997208afeb0c8854127d0e176fafeb84ef6b8fb3c511d71c9f5c64786",
+  "status": "unverified",
+  "links": [
+    "https://lasoregon.org/"
+  ],
+  "review_question": "Which service territories and application methods cover tenants at risk of displacement?",
+  "issues": [
+    "I02",
+    "I48"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "state": "15",
+  "source": "https://www.hud.gov/states/hawaii",
+  "retrieved": "2026-12-26",
+  "sha256": "5dbecbfc446bb7aefcb68a29d4b5d4beb69607a2c16da0c75b71857994b6084c",
+  "status": "unverified",
+  "links": [
+    "https://cca.hawaii.gov/landlord-tenant-information-center/",
+    "https://legalnavigatorhawaii.org/topic/eviction-from-a-home/",
+    "https://www.legalaidhawaii.org/"
+  ],
+  "review_question": "Which state materials address upfront deposits, and how do island referral routes differ?",
+  "issues": [
+    "I15",
+    "I48"
+  ]
+}

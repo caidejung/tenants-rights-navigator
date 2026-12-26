@@ -1,0 +1,16 @@
+{
+  "state": "22",
+  "source": "https://www.hud.gov/states/louisiana",
+  "retrieved": "2026-12-26",
+  "sha256": "ec45ce3d7ae83a66197e9744f6177b422b3d7f6ad0829ec6a60c48d4b3cdbfd9",
+  "status": "unverified",
+  "links": [
+    "https://slls.org/",
+    "https://legalfaq.org/getHelp/la"
+  ],
+  "review_question": "Which parishes can use the regional intake route for urgent housing help?",
+  "issues": [
+    "I48",
+    "I50"
+  ]
+}

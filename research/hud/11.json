@@ -1,0 +1,17 @@
+{
+  "state": "11",
+  "source": "https://www.hud.gov/states/district-of-columbia",
+  "retrieved": "2026-12-26",
+  "sha256": "6b1db038fdd53f329feb4618df53c419cc6e89562cc31f8c45a15d135a67dfba",
+  "status": "unverified",
+  "links": [
+    "https://ota.dc.gov/page/guide-eviction",
+    "https://ota.dc.gov/service/ota-legal-representation",
+    "https://dhs.dc.gov/service/eviction-prevention-rental-assistance"
+  ],
+  "review_question": "How do district representation criteria differ from emergency prevention intake?",
+  "issues": [
+    "I48",
+    "I53"
+  ]
+}

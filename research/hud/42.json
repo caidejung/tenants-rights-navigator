@@ -1,0 +1,15 @@
+{
+  "state": "42",
+  "source": "https://www.hud.gov/states/pennsylvania",
+  "retrieved": "2026-12-26",
+  "sha256": "6ca12a7225d40201c7d00f2e16d99ed0419b2cc150e51264f5d43bd2d6ca3b3e",
+  "status": "unverified",
+  "links": [
+    "https://www.palawhelp.org/"
+  ],
+  "review_question": "Which county court resources supplement the statewide help directory?",
+  "issues": [
+    "I17",
+    "I52"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "state": "35",
+  "source": "https://www.hud.gov/states/new-mexico",
+  "retrieved": "2026-12-26",
+  "sha256": "634336e9c92ca47c46282dc2f77aece33b77a5e2c2eedfd224ffcea23d6a4908",
+  "status": "unverified",
+  "links": [
+    "https://newmexicolegalaid.org/housing/",
+    "https://www.cabq.gov/health-housing-homelessness/housing/eviction-prevention",
+    "https://www.nmpovertylaw.org/nmclp_resources/legal-help/"
+  ],
+  "review_question": "What inspection options exist outside Albuquerque city limits?",
+  "issues": [
+    "I26",
+    "I28"
+  ]
+}

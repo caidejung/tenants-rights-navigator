@@ -1,0 +1,17 @@
+{
+  "state": "46",
+  "source": "https://www.hud.gov/states/south-dakota",
+  "retrieved": "2026-12-26",
+  "sha256": "9d801ffd9932734ab23bdd1c6a89ab093755f952ff2c82018b7f30a64853c4d0",
+  "status": "unverified",
+  "links": [
+    "https://consumer.sd.gov/fastfacts/landlordtenant.aspx",
+    "https://erlservices.org/",
+    "https://www.dpls.org/"
+  ],
+  "review_question": "Which service boundaries and tribal jurisdiction questions need local confirmation?",
+  "issues": [
+    "I08",
+    "I26"
+  ]
+}

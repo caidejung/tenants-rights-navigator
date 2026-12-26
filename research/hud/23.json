@@ -1,0 +1,17 @@
+{
+  "state": "23",
+  "source": "https://www.hud.gov/states/maine",
+  "retrieved": "2026-12-26",
+  "sha256": "290c138a3701dab424070a6674fe2ae82f62387a08e1cfcb64cfa3ae0b6113a1",
+  "status": "unverified",
+  "links": [
+    "https://mainelse.org/handbook/rental-agreements-tenant-rights",
+    "https://www.mainehousing.org/programs-services/homeless/emergency-shelters",
+    "https://www.ptla.org/eviction"
+  ],
+  "review_question": "What age or household restrictions apply to the handbook and shelter routes?",
+  "issues": [
+    "I08",
+    "I50"
+  ]
+}

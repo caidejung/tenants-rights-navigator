@@ -1,0 +1,17 @@
+{
+  "state": "32",
+  "source": "https://www.hud.gov/states/nevada",
+  "retrieved": "2026-12-26",
+  "sha256": "0001e88c714847bad8e423d3e4fa000c3d896ce4a66dc167aac81b8f1a172f77",
+  "status": "unverified",
+  "links": [
+    "https://nevadalegalservices.org/what-we-do/tenants-rights-center/",
+    "https://washoecounty.gov/homeless/shelter_and_services/cares_campus/index.php",
+    "https://www.nnlegalaid.org/housing-consumer-protection/"
+  ],
+  "review_question": "Which services are limited to Washoe County or other local territories?",
+  "issues": [
+    "I48",
+    "I50"
+  ]
+}

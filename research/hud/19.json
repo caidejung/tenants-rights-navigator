@@ -1,0 +1,16 @@
+{
+  "state": "19",
+  "source": "https://www.hud.gov/states/iowa",
+  "retrieved": "2026-12-26",
+  "sha256": "726154a9130988baf754491e89aac24f79b1d93f0eb6f0ba3ff9a7806f598d2e",
+  "status": "unverified",
+  "links": [
+    "https://iowalegalaid.org/resource/landlord-and-tenant-law-questions-and-answers/",
+    "https://www.iowafinance.com/renter-programs/home-and-community-based-services-rent-subsidy-program/"
+  ],
+  "review_question": "Which lease materials apply to tenants receiving a subsidy?",
+  "issues": [
+    "I08",
+    "I46"
+  ]
+}

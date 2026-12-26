@@ -1,0 +1,16 @@
+{
+  "state": "51",
+  "source": "https://www.hud.gov/states/virginia",
+  "retrieved": "2026-12-26",
+  "sha256": "999ec2cc7eb3b3588cd1b569dbc304d3ed9673ee9a68da1b463371851c9bbb45",
+  "status": "unverified",
+  "links": [
+    "https://homeofva.org/get-help/eviction-diversion/",
+    "https://www.valegalaid.org/issues/housing/evictions"
+  ],
+  "review_question": "Where is diversion available, and what participation requirements apply?",
+  "issues": [
+    "I03",
+    "I48"
+  ]
+}

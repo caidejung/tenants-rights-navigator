@@ -1,0 +1,16 @@
+{
+  "state": "24",
+  "source": "https://www.hud.gov/states/maryland",
+  "retrieved": "2026-12-26",
+  "sha256": "5077d5a23341471d1794554d260072c72709a6d74b0b01114a2a32230f7de5ef",
+  "status": "unverified",
+  "links": [
+    "https://www.mdlab.org/get-help-services/",
+    "https://dhcd.maryland.gov/Residents/Documents/HousingCounselors.pdf"
+  ],
+  "review_question": "Which counseling contacts and legal intake routes serve renters facing court proceedings?",
+  "issues": [
+    "I02",
+    "I53"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "state": "31",
+  "source": "https://www.hud.gov/states/nebraska",
+  "retrieved": "2026-12-26",
+  "sha256": "43f0657d5a401226e2e413d72cc8d5de60503867d55246c9dfc55ec57bb6a10a",
+  "status": "unverified",
+  "links": [
+    "https://legalaidofnebraska.org/online-resources/landlord-tenant-responsibilities.html",
+    "https://www.legalaidofnebraska.org/how-we-help/call-for-help/"
+  ],
+  "review_question": "Is there a nonphone alternative for renters seeking lease advice?",
+  "issues": [
+    "I08",
+    "I55"
+  ]
+}

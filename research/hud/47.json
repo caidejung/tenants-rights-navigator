@@ -1,0 +1,18 @@
+{
+  "state": "47",
+  "source": "https://www.hud.gov/states/tennessee",
+  "retrieved": "2026-12-26",
+  "sha256": "44bcc974a60101be7780c386418680904e1d1564ee5c3bdcc57325947582aa6c",
+  "status": "unverified",
+  "links": [
+    "https://www.nashville-mdha.org/rental-assistance-voucher-program/",
+    "https://malsi.org/",
+    "https://www.laet.org/",
+    "https://www.wtls.org/"
+  ],
+  "review_question": "Which Nashville voucher contacts and regional legal contacts serve the rental area?",
+  "issues": [
+    "I46",
+    "I48"
+  ]
+}

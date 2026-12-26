@@ -1,0 +1,17 @@
+{
+  "state": "44",
+  "source": "https://www.hud.gov/states/rhode-island",
+  "retrieved": "2026-12-26",
+  "sha256": "1515a84ecdf899a72ebca0dce88cb9e53954c26e8adc76ded15b024cbaca1dd2",
+  "status": "unverified",
+  "links": [
+    "https://health.ri.gov/healthrisks/poisoning/lead/for/tenants/",
+    "https://homesri.org/tenantfaq/",
+    "https://southcoastfairhousing.org/"
+  ],
+  "review_question": "Which health and housing contacts address different parts of a lead hazard complaint?",
+  "issues": [
+    "I24",
+    "I38"
+  ]
+}

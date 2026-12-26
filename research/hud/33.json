@@ -1,0 +1,17 @@
+{
+  "state": "33",
+  "source": "https://www.hud.gov/states/new-hampshire",
+  "retrieved": "2026-12-26",
+  "sha256": "300dc2adcb22874099f4872178752442cbc4f6279d23db2b4a291c84b9d83d5e",
+  "status": "unverified",
+  "links": [
+    "https://www.603legalaid.org/apply",
+    "https://www.nhhfa.org/rental-assistance/resources-for-renters/",
+    "https://www.nhla.org/services"
+  ],
+  "review_question": "How do online applications and housing finance referrals handle overdue rent?",
+  "issues": [
+    "I02",
+    "I03"
+  ]
+}

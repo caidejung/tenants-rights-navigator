@@ -1,0 +1,16 @@
+{
+  "state": "20",
+  "source": "https://www.hud.gov/states/kansas",
+  "retrieved": "2026-12-26",
+  "sha256": "83bb0a53b39616ce2927f737dcce407a05c24c6ad09866a5eeb719109d80c21a",
+  "status": "unverified",
+  "links": [
+    "https://housingandcredit.org/what-we-do/counseling/tenant-landlord/tenants/",
+    "https://www.kansaslegalservices.org/"
+  ],
+  "review_question": "What areas and lease questions does the counseling route cover?",
+  "issues": [
+    "I03",
+    "I08"
+  ]
+}

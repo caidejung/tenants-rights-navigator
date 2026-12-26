@@ -1,0 +1,17 @@
+{
+  "state": "10",
+  "source": "https://www.hud.gov/states/delaware",
+  "retrieved": "2026-12-26",
+  "sha256": "f2f42adcd5646116b35cd44262e7233f5dbdb46affb0be24520731da4a3964e3",
+  "status": "unverified",
+  "links": [
+    "https://courts.delaware.gov/help/legalassistance.aspx",
+    "https://www.declasi.org/poverty-law-program/tenants-rights/",
+    "https://www.lscd.com/node/413/guide-evictions"
+  ],
+  "review_question": "Which court assistance routes include representation or interpreter support?",
+  "issues": [
+    "I48",
+    "I55"
+  ]
+}

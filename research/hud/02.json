@@ -1,0 +1,17 @@
+{
+  "state": "02",
+  "source": "https://www.hud.gov/states/alaska",
+  "retrieved": "2026-12-26",
+  "sha256": "b295315b974b3cd4813062e0c38eb3069037ef0395a433737b35fe6d7f176a50",
+  "status": "unverified",
+  "links": [
+    "https://courts.alaska.gov/shc/housing/edp.htm",
+    "https://law.alaska.gov/pdf/consumer/LandlordTenant_web.pdf",
+    "https://alaskalawhelp.org/resource/cash-or-rental-assistance-options-in-Alaska"
+  ],
+  "review_question": "Which courts participate in the process described, and where can tenants check rental support?",
+  "issues": [
+    "I02",
+    "I54"
+  ]
+}

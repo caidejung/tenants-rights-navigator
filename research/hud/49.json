@@ -1,0 +1,17 @@
+{
+  "state": "49",
+  "source": "https://www.hud.gov/states/utah",
+  "retrieved": "2026-12-26",
+  "sha256": "d148fad5fb8f9359e3e04c4219df9df3167a88f57b5a3f06668e684042617762",
+  "status": "unverified",
+  "links": [
+    "https://www.utahlegalservices.org/node/12/getting-eviction-notice",
+    "https://www.utahlegalservices.org/node/11/eviction-what-can-happen-me",
+    "https://www.utahlegalservices.org/contact"
+  ],
+  "review_question": "Which notice and court steps require current primary sources?",
+  "issues": [
+    "I48",
+    "I52"
+  ]
+}
