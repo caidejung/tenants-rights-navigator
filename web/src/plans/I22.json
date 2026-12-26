@@ -16,6 +16,13 @@
         "¿Quién puede revisar la causa de la humedad?",
         "¿Cómo documento que el problema vuelve?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez où les taches ou les odeurs apparaissent et si elles reviennent après les travaux.",
+      "questions": [
+        "Qui peut rechercher la cause de cette humidité ?",
+        "Comment montrer que la moisissure revient ?"
+      ]
     }
   }
 }
