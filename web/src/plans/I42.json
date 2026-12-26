@@ -23,6 +23,10 @@
         "Comment demander ce document dans un format accessible ?",
         "Comment demander du temps en attendant la nouvelle version ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下难以阅读的文件、适合你的格式和文件上注明的答复日期。",
+      "questions": ["怎样申请这份通知的无障碍版本？", "等候新版本期间怎样申请更多答复时间？"]
     }
   }
 }
