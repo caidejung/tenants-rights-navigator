@@ -23,6 +23,10 @@
         "Comment vérifier le montant du dépôt demandé ?",
         "Quelles sommes pourrais-je récupérer à mon départ ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "分别列出预付租金、其他费用和押金，保留已有的收费明细。",
+      "questions": ["怎样核实要求缴纳的押金金额是否合适？", "哪些款项在搬走时可能退还？"]
     }
   }
 }
