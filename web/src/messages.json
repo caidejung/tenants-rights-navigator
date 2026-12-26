@@ -5,6 +5,11 @@
     "无法加载最新的问题列表。您仍可搜索内置主题并准备要问的问题。"
   ],
   "Retry issue list": ["Volver a cargar los temas", "Recharger les sujets", "重新加载问题列表"],
+  "Printing stopped while the page refreshed. Review the page before printing again.": [
+    "La impresión se detuvo mientras se actualizaba la página. Revisa la página antes de volver a imprimir.",
+    "L’impression a été interrompue pendant l’actualisation. Vérifiez la page avant de relancer l’impression.",
+    "页面刷新时已停止打印。请检查页面后再打印。"
+  ],
   "Home": ["Inicio", "Accueil", "首页"],
   "Navigator": ["Orientación", "Parcours", "租房指引"],
   "Issue library": ["Temas", "Sujets", "常见问题"],

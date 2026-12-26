@@ -160,7 +160,10 @@ export function usePublicData<K extends keyof Endpoints>(key: K, enabled = true)
     let current = true
     read(key, request.signal)
       .then((result) => {
-        if (current) setData(result)
+        if (current) {
+          setFailed(false)
+          setData(result)
+        }
       })
       .catch(() => {
         if (current) {
@@ -181,6 +184,12 @@ export function usePublicData<K extends keyof Endpoints>(key: K, enabled = true)
     setVersion((v) => v + 1)
   }, [])
   const refresh = useCallback(() => setVersion((v) => v + 1), [])
+  useEffect(() => {
+    // Keep loaded reference data, but immediately hide publications pending a fresh decision.
+    if (!enabled || (data !== undefined && key !== "resources" && key !== "guidance")) return
+    window.addEventListener("online", retry)
+    return () => window.removeEventListener("online", retry)
+  }, [enabled, data, key, retry])
   return { data, failed, retry, refresh }
 }
 

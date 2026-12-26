@@ -1,5 +1,5 @@
 import { useText, type Message } from "./language"
-import { useState, useRef, useEffect } from "react"
+import { useState, useRef, useLayoutEffect } from "react"
 import { Printer } from "lucide-react"
 import { read, type Publication } from "./data"
 export function Print({
@@ -14,14 +14,14 @@ export function Print({
   const { t } = useText()
   const [message, set] = useState<Message | "">("")
   const pending = useRef<AbortController | null>(null)
-  useEffect(() => () => pending.current?.abort(), [])
+  useLayoutEffect(() => () => pending.current?.abort(), [rows])
   async function print() {
     set("Checking for changes…")
     const request = new AbortController()
     pending.current = request
     try {
       const latest = await read(feed, AbortSignal.any([request.signal, AbortSignal.timeout(10000)]))
-      if (request.signal.aborted) return
+      if (request.signal.aborted) throw request.signal.reason
       if (
         !rows ||
         JSON.stringify(latest) !== JSON.stringify(rows) ||
@@ -34,7 +34,13 @@ export function Print({
       set("")
       window.print()
     } catch {
-      set("Couldn’t check for changes. Try again when connected.")
+      set(
+        request.signal.aborted
+          ? "Printing stopped while the page refreshed. Review the page before printing again."
+          : "Couldn’t check for changes. Try again when connected.",
+      )
+    } finally {
+      if (pending.current === request) pending.current = null
     }
   }
   return (
