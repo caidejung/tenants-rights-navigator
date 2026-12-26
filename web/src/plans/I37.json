@@ -5,5 +5,17 @@
     "How can I check local protections for this form of payment?",
     "Who can clarify a disagreement about benefit paperwork?"
   ],
-  "followUp": { "if": "Has your housing assistance also changed?", "issue": "I46" }
+  "followUp": {
+    "if": "Has your housing assistance also changed?",
+    "issue": "I46"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota cómo pensabas pagar, qué método rechazaron y la explicación recibida. Guarda los avisos del programa si los hay.",
+      "questions": [
+        "¿Qué reglas se aplican a esta forma de pago en mi ciudad?",
+        "¿Con quién puedo hablar si rechazaron mi vale?"
+      ]
+    }
+  }
 }
