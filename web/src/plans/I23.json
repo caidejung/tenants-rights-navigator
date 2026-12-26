@@ -23,6 +23,10 @@
         "Comment demander une inspection des parties communes ?",
         "Que faut-il prévoir avant une intervention contre les nuisibles ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下发现虫鼠的房间、日期和已经做过的防治处理。",
+      "questions": ["怎样申请检查公共区域是否有虫鼠？", "灭虫人员上门前要了解哪些准备事项？"]
     }
   }
 }
