@@ -23,6 +23,10 @@
         "Comment confirmer si je dois me déplacer ou me connecter ?",
         "Comment présenter mes documents à l’audience ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "核对开庭日期、时间和参加方式，按事件顺序整理文件。",
+      "questions": ["怎样确认是现场出庭还是线上参加？", "庭审中提交材料需要遵循什么程序？"]
     }
   }
 }
