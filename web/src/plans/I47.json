@@ -23,6 +23,10 @@
         "Quelles règles concernent la location de mon emplacement ?",
         "Qui peut expliquer les frais du parc résidentiel ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "把地块租约与房屋本身的文件分开，列出场地租金所含的服务。",
+      "questions": ["租用房屋下方的地块有哪些适用规定？", "园区的额外收费可以向谁咨询？"]
     }
   }
 }
