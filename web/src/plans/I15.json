@@ -5,5 +5,17 @@
     "How can I tell which charges are deposits?",
     "What proof of payment should I ask for before handing over money?"
   ],
-  "followUp": { "if": "Is a separate fee unclear?", "issue": "I04" }
+  "followUp": {
+    "if": "Is a separate fee unclear?",
+    "issue": "I04"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Separa la renta adelantada, las cuotas y el depósito solicitado. Guarda el desglose si lo tienes.",
+      "questions": [
+        "¿Cómo verifico cuánto pueden pedirme como garantía?",
+        "¿Cómo identifico qué pagos se pueden recuperar?"
+      ]
+    }
+  }
 }
