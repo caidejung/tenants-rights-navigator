@@ -16,6 +16,13 @@
         "¿Cómo verifico el saldo atrasado?",
         "¿Quién puede revisar un acuerdo de pago antes de que lo firme?"
       ]
+    },
+    "fr": {
+      "prepare": "Dressez la liste des mois concernés, des versements partiels et des frais que vous contestez.",
+      "questions": [
+        "Comment obtenir le détail de ma dette locative ?",
+        "Qui peut examiner un échéancier avant que je le signe ?"
+      ]
     }
   }
 }
