@@ -23,6 +23,10 @@
         "À qui signaler un danger urgent dans l’immeuble ?",
         "Que puis-je faire si l’entrée est impraticable ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "从安全地点描述危险和受影响的出口。请勿为了拍照而靠近危险区域。",
+      "questions": ["大楼存在紧急危险时可以向谁反映？", "入口无法安全通行时有哪些选择？"]
     }
   }
 }
