@@ -46,3 +46,9 @@ Start with the [relational model](docs/database/model.md), [entity relationship 
 - [Traceability and acceptance planning](docs/traceability.md) — how to check whether the proposed experience meets tenant needs
 
 To follow a tenant's experience, start with J04 in the journeys. A former tenant looking for deposit help selects the wrong city. R03 describes how to correct the location without losing the topic, the catalog identifies the issue as I17, and T03B describes how to check that the previous city's results disappear.
+
+## Local release and participation
+
+![Navigator with a heating problem selected, location still optional, and shortcuts to questions, contacts, citations, and the checklist](docs/navigator.png)
+
+Run `make release-check` after loading the database. Read the [development and recovery guide](docs/development.md), [contribution process](CONTRIBUTING.md), [conduct policy](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), and [release history](CHANGELOG.md). Public participation and licensing decisions remain with the owner.
