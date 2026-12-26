@@ -5,5 +5,28 @@
     "How can I ask for the basis of each deduction?",
     "What could help distinguish wear from damage in this situation?"
   ],
-  "followUp": { "if": "Is there a separate repair bill?", "issue": "I29" }
+  "followUp": {
+    "if": "Is there a separate repair bill?",
+    "issue": "I29"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Relaciona cada descuento con una habitación o un artículo. Compara las notas de entrada y salida. Si no tienes fotos, recuerda a quién avisaste y quién vio el estado de la vivienda.",
+      "questions": [
+        "¿Cómo puedo pedir una explicación de cada descuento?",
+        "¿Qué información ayudaría a distinguir el desgaste habitual de los daños?"
+      ]
+    },
+    "fr": {
+      "prepare": "Pour chaque retenue, notez la pièce ou l’objet concerné. Comparez vos notes à l’entrée et au départ. Sans photos, indiquez qui avait vu le problème ou en avait été informé.",
+      "questions": [
+        "Comment demander le détail de chaque retenue sur le dépôt ?",
+        "Quels éléments peuvent aider à distinguer l’usure normale d’une dégradation ?"
+      ]
+    },
+    "zh-Hans": {
+      "prepare": "逐项记下押金扣款涉及的房间或物品，并对照入住和搬出时的记录。如果没有照片，可以回想谁见过当时的状况，以及你曾向谁反映过问题。",
+      "questions": ["我怎样要求对方逐项说明扣款依据？", "哪些材料有助于区分正常磨损和损坏？"]
+    }
+  }
 }
