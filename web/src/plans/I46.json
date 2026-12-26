@@ -16,6 +16,13 @@
         "¿Cómo solicito una explicación del nuevo cálculo?",
         "¿Dónde consulto el plazo para pedir una revisión?"
       ]
+    },
+    "fr": {
+      "prepare": "Comparez les avis successifs et relevez la date et le montant de la modification de votre aide.",
+      "questions": [
+        "Comment demander une explication du nouveau calcul ?",
+        "Où vérifier le délai pour demander un réexamen ?"
+      ]
     }
   }
 }
