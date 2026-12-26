@@ -50,3 +50,7 @@ sources:
 
 monitor:
 	$(PY)/python -m navigator.monitor --daily
+
+.PHONY: release-check
+release-check: check
+	$(PY)/python tools/release_check.py
