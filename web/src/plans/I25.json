@@ -5,5 +5,17 @@
     "What options exist for raising the problem in writing?",
     "Could mediation or a maintenance check help with this kind of disturbance?"
   ],
-  "followUp": { "if": "Does the sound seem to come from building equipment?", "issue": "I26" }
+  "followUp": {
+    "if": "Does the sound seem to come from building equipment?",
+    "issue": "I26"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Apunta los horarios, la duración y el efecto del ruido en tu descanso. Evita identificar aquí a tus vecinos.",
+      "questions": [
+        "¿A quién puedo acudir por ruido frecuente?",
+        "¿Cómo solicito mediación sin confrontar a nadie?"
+      ]
+    }
+  }
 }
