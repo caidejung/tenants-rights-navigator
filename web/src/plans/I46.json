@@ -5,5 +5,17 @@
     "How can I check the calculation and ask about review options promptly?",
     "What should I ask about paying rent while the change is under review?"
   ],
-  "followUp": { "if": "Do you need help covering the new amount?", "issue": "I02" }
+  "followUp": {
+    "if": "Do you need help covering the new amount?",
+    "issue": "I02"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Compara el aviso nuevo con el anterior. Señala qué monto cambió y cuándo se aplicaría.",
+      "questions": [
+        "¿Cómo solicito una explicación del nuevo cálculo?",
+        "¿Dónde consulto el plazo para pedir una revisión?"
+      ]
+    }
+  }
 }
