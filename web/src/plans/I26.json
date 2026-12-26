@@ -16,6 +16,13 @@
         "¿Por qué medio puedo pedir la reparación?",
         "¿Cómo confirmo que recibieron mi solicitud?"
       ]
+    },
+    "fr": {
+      "prepare": "Décrivez la panne, sa date de début et son effet sur votre vie quotidienne.",
+      "questions": [
+        "Comment transmettre une demande de réparation ?",
+        "Comment obtenir une confirmation de réception de ma demande ?"
+      ]
     }
   }
 }
