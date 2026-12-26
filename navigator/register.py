@@ -81,7 +81,12 @@ class Bulletin(BaseModel):
 
 
 def latest(db: Session, now: datetime) -> Bulletin:
-    row = db.scalar(select(RegisterSnapshot).order_by(RegisterSnapshot.observed.desc()).limit(1))
+    row = db.scalar(
+        select(RegisterSnapshot)
+        .where(RegisterSnapshot.observed <= now)
+        .order_by(RegisterSnapshot.observed.desc())
+        .limit(1)
+    )
     if not row:
         return Bulletin(observed=None, documents=None)
     if now - row.observed > timedelta(hours=48) or not row.documents:

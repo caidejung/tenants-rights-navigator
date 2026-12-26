@@ -51,3 +51,19 @@ def test_report_compares_successful_snapshots_once(db):
         db.add(RegisterSnapshot(observed=now + timedelta(seconds=offset), documents=values))
     messages = alerts(db, now + timedelta(seconds=4), now + timedelta(seconds=1))
     assert len([m for m in messages if m.startswith("revised HUD")]) == 1
+
+
+def test_future_register_snapshots_do_not_replace_current_feed_or_trigger_alerts(db):
+    from navigator.source_report import alerts
+
+    now = datetime.now(UTC)
+    documents = parse(json.dumps({"results": [payload(now)]}).encode(), now.date())
+    db.add(RegisterSnapshot(observed=now, documents=documents))
+    db.add(
+        RegisterSnapshot(
+            observed=now + timedelta(days=1), documents=[documents[0] | {"title": "future"}]
+        )
+    )
+    current = latest(db, now)
+    assert current.documents and current.documents[0].title == "TEST"
+    assert not any(message.startswith("revised HUD") for message in alerts(db, now, now))

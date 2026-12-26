@@ -18,7 +18,9 @@ def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
     messages = []
     if not latest(db, now).documents:
         messages.append("Check the HUD publication feed")
-    successful = select(RegisterSnapshot).where(RegisterSnapshot.documents.is_not(None))
+    successful = select(RegisterSnapshot).where(
+        RegisterSnapshot.documents.is_not(None), RegisterSnapshot.observed <= now
+    )
     before = db.scalar(
         successful.where(RegisterSnapshot.observed < since)
         .order_by(RegisterSnapshot.observed.desc())
@@ -45,7 +47,7 @@ def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
         status = check_status(row, now)
         if status in {"stale", "pending", "unavailable"}:
             messages.append(f"{status} {url}")
-        if change and change >= since:
+        if change and since <= change <= now:
             messages.append(f"changed {change.isoformat()} {url}")
     return messages
 
