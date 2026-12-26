@@ -16,6 +16,13 @@
         "¿Qué comparaciones pueden ayudar a explicar el trato desigual?",
         "¿Dónde puedo consultar mis opciones de forma confidencial?"
       ]
+    },
+    "fr": {
+      "prepare": "Décrivez la différence de traitement et les circonstances sans révéler les données privées des autres locataires.",
+      "questions": [
+        "Quels éléments peuvent aider à comparer les situations ?",
+        "Où puis-je discuter de cette différence de traitement en privé ?"
+      ]
     }
   }
 }
