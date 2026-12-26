@@ -23,6 +23,10 @@
         "Quelles aides au loyer acceptent des demandes actuellement ?",
         "Comment expliquer des revenus irréguliers ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "估算本月房租还差多少，并记下已经申请过的援助。请勿在此填写银行资料。",
+      "questions": ["本地哪些租金援助项目还在接受申请？", "收入不固定时可以怎样说明情况？"]
     }
   }
 }
