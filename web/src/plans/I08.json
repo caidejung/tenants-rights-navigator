@@ -16,6 +16,13 @@
         "¿Cómo consigo una copia del contrato vigente?",
         "¿Qué significa esta cláusula en mi situación?"
       ]
+    },
+    "fr": {
+      "prepare": "Relevez les mots du bail qui vous posent problème et rassemblez les annexes disponibles.",
+      "questions": [
+        "Comment retrouver la version du bail qui me concerne ?",
+        "Quel effet cette clause peut-elle avoir sur ma location ?"
+      ]
     }
   }
 }
