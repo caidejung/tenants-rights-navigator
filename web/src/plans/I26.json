@@ -23,6 +23,10 @@
         "Comment transmettre une demande de réparation ?",
         "Comment obtenir une confirmation de réception de ma demande ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "描述哪里坏了、何时开始以及怎样影响日常生活。",
+      "questions": ["可以通过哪些渠道提交维修请求？", "如何确认管理方收到了报修通知？"]
     }
   }
 }
