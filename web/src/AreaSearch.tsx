@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useLayoutEffect, useMemo, useRef, useState } from "react"
 import { useText } from "./language"
 import { normalize } from "./filter"
 import type { City, Place } from "./data"
@@ -15,7 +15,22 @@ export function AreaSearch({
   const { t } = useText()
   const [query, setQuery] = useState("")
   const [offset, setOffset] = useState(0)
+  const firstResult = useRef<HTMLButtonElement>(null)
+  const paging = useRef(false)
   const pageSize = 12
+
+  function changePage(nextOffset: number) {
+    paging.current = true
+    setOffset(nextOffset)
+  }
+
+  useLayoutEffect(() => {
+    if (paging.current) {
+      firstResult.current?.focus()
+      paging.current = false
+    }
+  }, [offset])
+
   const phrase = normalize(query)
   const index = useMemo(() => {
     const states = new Map(areas.filter((a) => !a.state).map((a) => [a.code, a]))
@@ -82,9 +97,10 @@ export function AreaSearch({
       </p>
       {matches.length > 0 && (
         <ul>
-          {matches.slice(offset, offset + pageSize).map(({ code, label }) => (
+          {matches.slice(offset, offset + pageSize).map(({ code, label }, index) => (
             <li key={code}>
               <button
+                ref={index === 0 ? firstResult : undefined}
                 className="text-link"
                 lang="en"
                 onClick={(e) => {
@@ -111,14 +127,14 @@ export function AreaSearch({
           <button
             type="button"
             disabled={offset === 0}
-            onClick={() => setOffset(offset - pageSize)}
+            onClick={() => changePage(offset - pageSize)}
           >
             {t("Previous places")}
           </button>
           <button
             type="button"
             disabled={offset + pageSize >= matches.length}
-            onClick={() => setOffset(offset + pageSize)}
+            onClick={() => changePage(offset + pageSize)}
           >
             {t("Next places")}
           </button>
