@@ -5,5 +5,17 @@
     "Which office can confirm whether local rent rules cover this unit?",
     "How can I check for exceptions or ask for a rent history?"
   ],
-  "followUp": { "if": "Have you received a proposed increase?", "issue": "I01" }
+  "followUp": {
+    "if": "Have you received a proposed increase?",
+    "issue": "I01"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Busca la ubicación del inmueble, el tipo de vivienda y el historial de aumentos sin poner la dirección aquí.",
+      "questions": [
+        "¿Cómo consulto si mi edificio está sujeto a límites de renta?",
+        "¿Dónde verifico si existe alguna excepción?"
+      ]
+    }
+  }
 }
