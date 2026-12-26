@@ -23,6 +23,10 @@
         "Qui peut m’aider en urgence à retrouver l’accès au logement ?",
         "Comment récupérer les objets indispensables sans danger ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "在安全的地点记下何时开始无法进屋，以及是否有药物等必需品留在屋内。",
+      "questions": ["哪里可以紧急求助以恢复住房出入？", "怎样安全取回急需的物品？"]
     }
   }
 }
