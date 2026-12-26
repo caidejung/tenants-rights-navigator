@@ -16,6 +16,13 @@
         "¿Quién recibe avisos urgentes sobre el edificio?",
         "¿Qué opciones tengo si no puedo usar la entrada?"
       ]
+    },
+    "fr": {
+      "prepare": "Décrivez le danger depuis un lieu sûr et précisez si une sortie est bloquée. Évitez de vous exposer pour prendre des photos.",
+      "questions": [
+        "À qui signaler un danger urgent dans l’immeuble ?",
+        "Que puis-je faire si l’entrée est impraticable ?"
+      ]
     }
   }
 }
