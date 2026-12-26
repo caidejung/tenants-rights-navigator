@@ -5,5 +5,17 @@
     "How can I request treatment that includes shared areas?",
     "What if I need help preparing the unit for a visit?"
   ],
-  "followUp": { "if": "Has an earlier repair request gone unanswered?", "issue": "I27" }
+  "followUp": {
+    "if": "Has an earlier repair request gone unanswered?",
+    "issue": "I27"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota dónde y cuándo viste insectos o roedores y si ya hubo algún tratamiento.",
+      "questions": [
+        "¿Cómo pido una revisión de las zonas comunes?",
+        "¿Qué debo preguntar antes de una visita de control de plagas?"
+      ]
+    }
+  }
 }
