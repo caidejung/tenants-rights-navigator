@@ -71,3 +71,32 @@ def test_download_rejects_trailing_bytes_beyond_limit(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="size limit"):
         locations.read(cache, source.as_uri(), sha256(b"1234").hexdigest())
     assert not cache.exists()
+
+
+def test_coverage_diff_never_promotes_recognition_to_verified_help(db):
+    from navigator.census import Location
+    from navigator.coverage_report import report
+    from navigator.locations import install
+
+    db.add(Release(edition="old", digest="", reference_digest="", source_url="", reference_url=""))
+    db.flush()
+    db.add(Area(edition="old", code="11", name="Previous", abbreviation="DC"))
+    db.flush()
+    install(
+        db,
+        [
+            Location("11", "District of Columbia", "DC"),
+            Location("11001", "District of Columbia", "DC", "11"),
+        ],
+        True,
+    )
+    result = report(db, "old")
+    assert result["approved_guidance"] == result["published_services"] == 0
+    assert result["changes"] == {
+        "previous": "old",
+        "added": ["11001"],
+        "removed": [],
+        "changed": ["11"],
+    }
+    with pytest.raises(ValueError):
+        report(db, "missing")
