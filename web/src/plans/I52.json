@@ -5,5 +5,17 @@
     "How can I confirm the current status of the case?",
     "Which dates, appearances, or responses should I check immediately?"
   ],
-  "followUp": { "if": "Do you need help finding response information?", "issue": "I53" }
+  "followUp": {
+    "if": "Do you need help finding response information?",
+    "issue": "I53"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Busca el nombre del tribunal y las fechas impresas. Pide ayuda jurídica pronto y conserva el número de caso en privado.",
+      "questions": [
+        "¿Cómo confirmo con el tribunal qué documentos recibí?",
+        "¿Dónde verifico si tengo que responder o comparecer?"
+      ]
+    }
+  }
 }
