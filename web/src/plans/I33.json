@@ -16,6 +16,13 @@
         "¿A quién aviso para pedir una revisión urgente del corte?",
         "¿Cómo solicito que se restablezca el servicio?"
       ]
+    },
+    "fr": {
+      "prepare": "Distinguez les propos du propriétaire de la réponse du fournisseur. Notez le début de la coupure.",
+      "questions": [
+        "Qui peut vérifier cette interruption en urgence ?",
+        "Comment demander le rétablissement du service ?"
+      ]
     }
   }
 }
