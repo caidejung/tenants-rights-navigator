@@ -254,3 +254,19 @@ test("the directory returns to the selected plan even without local services", a
   await page.getByRole("link", { name: /My questions/ }).click()
   await expect(page.locator(".topic-plan")).toHaveCount(2)
 })
+
+test("source access dates are distinct from editorial review dates", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: [
+        {
+          ...item,
+          sources: [{ ...item.sources[0], retrieved: "2019-12-12T23:30:00-05:00" }],
+        },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  await expect(page.locator(".evidence")).toContainText("Reviewed 2020-01-01")
+  await expect(page.locator(".evidence a")).toContainText("Source accessed 2019-12-13 (UTC)")
+})

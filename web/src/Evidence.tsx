@@ -17,6 +17,12 @@ export function Evidence({ record }: { record: Publication }) {
           <span lang="en">
             {source.issuer} — {source.title}, {source.pinpoint}
           </span>
+          {Number.isFinite(Date.parse(source.retrieved)) && (
+            <span>
+              {" "}
+              · {t("Source accessed")} {utcDate(source.retrieved)} (UTC)
+            </span>
+          )}
         </External>
       ))}
     </div>
