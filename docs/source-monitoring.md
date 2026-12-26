@@ -19,6 +19,8 @@ The local worker stops with the process. For recurring operation across restarts
 15 6 * * * cd /srv/tenant-rights-navigator && .venv/bin/python -m navigator.monitor && .venv/bin/python -m navigator.source_report --days 2
 ```
 
+For a machine-readable report, add `--json` to the report command. The output includes the UTC start and end of the reporting window and the list of findings. Both formats use the same exit codes.
+
 The schedule uses the host's time zone. Run the report independently if a scan fails. Monitor the scheduler itself for missed runs. No hosted job, restart service, or notification destination ships enabled.
 
 ## What refreshes

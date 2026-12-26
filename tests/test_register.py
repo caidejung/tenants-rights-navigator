@@ -83,3 +83,19 @@ def test_report_exit_status_distinguishes_database_failure(monkeypatch, capsys):
     assert output.out == ""
     assert "connectivity" in output.err
     assert "private connection detail" not in output.err
+
+
+@pytest.mark.parametrize("findings", [[], ["pending test source"]])
+def test_report_json_records_window_and_preserves_exit_status(monkeypatch, capsys, findings):
+    import json
+
+    from navigator import source_report
+
+    monkeypatch.setattr(source_report, "engine", lambda: None)
+    monkeypatch.setattr(source_report, "alerts", lambda db, now, since: findings)
+    assert source_report.main(["--json", "--days", "2"]) == int(bool(findings))
+    payload = json.loads(capsys.readouterr().out)
+    assert payload["findings"] == findings
+    assert datetime.fromisoformat(payload["as_of"]) - datetime.fromisoformat(
+        payload["since"]
+    ) == timedelta(days=2)

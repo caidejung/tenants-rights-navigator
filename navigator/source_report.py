@@ -1,6 +1,7 @@
 """Inspect monitoring gaps and recent changes without reading tenant or editorial data."""
 
 import argparse
+import json
 import sys
 from datetime import UTC, datetime, timedelta
 
@@ -57,19 +58,28 @@ def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--days", type=int, default=7, choices=range(1, 366), metavar="1–365")
+    parser.add_argument(
+        "--json", action="store_true", help="Write a JSON report to standard output"
+    )
     args = parser.parse_args(argv)
     now = datetime.now(UTC)
+    since = now - timedelta(days=args.days)
     try:
         with Session(engine()) as db:
-            findings = alerts(db, now, now - timedelta(days=args.days))
+            findings = alerts(db, now, since)
     except SQLAlchemyError:
         print(
             "Could not read monitoring records. Check database connectivity and migrations.",
             file=sys.stderr,
         )
         return 2
-    for finding in findings:
-        print(finding)
+    if args.json:
+        print(
+            json.dumps({"since": since.isoformat(), "as_of": now.isoformat(), "findings": findings})
+        )
+    else:
+        for finding in findings:
+            print(finding)
     return 1 if findings else 0
 
 
