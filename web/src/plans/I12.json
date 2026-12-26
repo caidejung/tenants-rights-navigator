@@ -16,6 +16,13 @@
         "¿Qué diferencia hay entre subarrendar y ceder mi contrato?",
         "¿Cómo confirmo si sigo siendo responsable del pago?"
       ]
+    },
+    "fr": {
+      "prepare": "Précisez si vous comptez revenir ou quitter définitivement le logement. Repérez toute mention de sous-location.",
+      "questions": [
+        "Quelle différence y a-t-il entre céder mon bail et sous-louer ?",
+        "Comment savoir si je resterai responsable du loyer ?"
+      ]
     }
   }
 }
