@@ -16,6 +16,13 @@
         "¿Cómo se determina quién debe pagar la reparación?",
         "¿Qué conviene aclarar antes de contratar a alguien?"
       ]
+    },
+    "fr": {
+      "prepare": "Comparez le devis, les travaux autorisés et la facture. Repérez les montants contestés.",
+      "questions": [
+        "Comment déterminer qui doit payer cette réparation ?",
+        "Que dois-je vérifier avant de faire venir un professionnel ?"
+      ]
     }
   }
 }
