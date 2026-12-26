@@ -23,6 +23,10 @@
         "Comment vérifier si la hausse respecte mon bail ?",
         "Où consulter les limites éventuelles dans ma commune ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "对照新旧租金、所含服务和拟调整日期。如果只有口头通知，记下谈话时间和内容。",
+      "questions": ["这次涨租与我的租约有什么关系？", "在哪里可以查询当地的涨租限制？"]
     }
   }
 }
