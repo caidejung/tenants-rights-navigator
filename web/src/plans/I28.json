@@ -23,6 +23,10 @@
         "Quel service inspecte ce type de logement ?",
         "Comment obtenir une copie du rapport d’inspection ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "按房间列出需要检查的问题和曾经尝试过的维修措施。",
+      "questions": ["哪个部门可以检查我租住的这类房屋？", "如何取得房屋检查报告副本？"]
     }
   }
 }
