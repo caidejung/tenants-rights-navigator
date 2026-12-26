@@ -5,5 +5,17 @@
     "How do guest rules affect this visit?",
     "What should we check before asking to add a household member?"
   ],
-  "followUp": { "if": "Has the landlord raised a lease complaint?", "issue": "I09" }
+  "followUp": {
+    "if": "Has the landlord raised a lease complaint?",
+    "issue": "I09"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota cuánto durará la visita y qué regla te señalaron. No incluyas aquí datos de tus invitados.",
+      "questions": [
+        "¿Cómo distingue mi contrato entre visita y ocupante?",
+        "¿Cómo solicito una estancia más larga?"
+      ]
+    }
+  }
 }
