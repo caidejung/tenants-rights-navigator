@@ -5,5 +5,17 @@
     "Which expenses depend on who signed the lease?",
     "Could a mediator help us agree on a payment arrangement?"
   ],
-  "followUp": { "if": "Is the dispute about a utility bill?", "issue": "I06" }
+  "followUp": {
+    "if": "Is the dispute about a utility bill?",
+    "issue": "I06"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Distingue lo firmado con el propietario de lo que acordaste con tu compañero. Anota los gastos compartidos en disputa.",
+      "questions": [
+        "¿Quién puede ayudar a mediar en el desacuerdo?",
+        "¿Cómo me afecta que mi compañero se vaya?"
+      ]
+    }
+  }
 }
