@@ -16,6 +16,13 @@
         "¿Quién puede ayudar a mediar en el desacuerdo?",
         "¿Cómo me afecta que mi compañero se vaya?"
       ]
+    },
+    "fr": {
+      "prepare": "Distinguez les engagements du bail des accords entre colocataires. Listez les dépenses qui posent problème.",
+      "questions": [
+        "Qui peut faciliter une discussion entre colocataires ?",
+        "Quelles conséquences aurait le départ de mon colocataire ?"
+      ]
     }
   }
 }
