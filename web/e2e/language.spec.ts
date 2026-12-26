@@ -171,3 +171,18 @@ test("document checkmarks follow language and clear with the session", async ({ 
   await page.locator(".actions a").click()
   await expect(page.getByLabel("Recibo anterior")).not.toBeChecked()
 })
+
+test("misspelled searches offer a keyboard correction without selecting a plan", async ({
+  page,
+}) => {
+  await page.goto("/#issues")
+  const input = page.getByLabel("Search issues")
+  await input.fill("deopsit")
+  await page
+    .getByRole("group", { name: "Suggested issues" })
+    .getByRole("button")
+    .first()
+    .press("Enter")
+  await expect(input).toBeFocused()
+  await expect(page.locator(".group summary").first()).toBeVisible()
+})

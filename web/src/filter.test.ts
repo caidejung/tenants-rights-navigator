@@ -1,6 +1,6 @@
 import { it, expect } from "vitest"
 import type { Resource, Topic } from "./data"
-import { findTopics, findResources } from "./filter"
+import { suggestions, findTopics, findResources } from "./filter"
 
 it("matches rental phrases regardless of accents, order, and punctuation", () => {
   const topics: Topic[] = [
@@ -133,4 +133,12 @@ it("puts exact multilingual aliases before partial titles and descriptions", () 
   ] as Topic[]
   expect(findTopics(topics, "SIN CALOR")).toEqual([...topics].reverse())
   expect(findTopics(topics, "")).toEqual(topics)
+})
+
+it("offers close spellings without changing search matches or guessing short acronyms", () => {
+  const rows = [{ title: "Deposit refund", terms: ["fianza", "dépôt"] }] as Topic[]
+  for (const q of ["depo", "deopsit", "depoosit", "deposi", "deposut", "fianxa", "deppt"])
+    expect(suggestions(rows, q)).toEqual(rows)
+  expect(suggestions(rows, "dog")).toEqual([])
+  expect(findTopics(rows, "deopsit")).toEqual([])
 })

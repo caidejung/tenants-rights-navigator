@@ -827,5 +827,6 @@
     "Seuls les résultats actuels apparaissent. Recharger efface la liste.",
     "仅显示当前匹配项。刷新后清空列表。"
   ],
-  "Clear comparison": ["Borrar comparación", "Effacer la comparaison", "清空比较"]
+  "Clear comparison": ["Borrar comparación", "Effacer la comparaison", "清空比较"],
+  "Suggested issues": ["Temas sugeridos", "Sujets suggérés", "建议的问题"]
 }

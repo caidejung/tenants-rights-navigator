@@ -2,7 +2,7 @@ import { useText } from "./language"
 import { useState } from "react"
 import { ChevronDown, Search } from "lucide-react"
 import type { Choices } from "./Choices"
-import { findTopics } from "./filter"
+import { findTopics, suggestions } from "./filter"
 import { Status } from "./ui"
 
 export function Library({ choices }: { choices: Choices }) {
@@ -11,6 +11,10 @@ export function Library({ choices }: { choices: Choices }) {
   const [query, search] = useState(""),
     [group, filter] = useState("")
   const topics = findTopics(data ?? [], query).filter((t) => !group || t.groupKey === group)
+  const hints = suggestions(
+    (data ?? []).filter((item) => !group || item.groupKey === group),
+    query,
+  ).filter((item) => item.title !== query)
   const groups = [...new Map(data?.map((topic) => [topic.groupKey, topic.group])).entries()]
   const orderedGroups = new Set(topics.map((topic) => topic.groupKey))
   const labels = new Map(groups)
@@ -29,6 +33,7 @@ export function Library({ choices }: { choices: Choices }) {
             <Search aria-hidden="true" />
             <input
               type="search"
+              id="issue-search"
               autoComplete="off"
               value={query}
               onChange={(e) => search(e.target.value)}
@@ -47,6 +52,22 @@ export function Library({ choices }: { choices: Choices }) {
           </select>
         </label>
       </div>
+      {hints.length > 0 && (
+        <div className="examples" role="group" aria-label={t("Suggested issues")}>
+          <span>{t("Suggested issues")}</span>
+          {hints.map((item) => (
+            <button
+              key={item.code}
+              onClick={() => {
+                search(item.title)
+                document.getElementById("issue-search")?.focus()
+              }}
+            >
+              {item.title}
+            </button>
+          ))}
+        </div>
+      )}
       {!query && !group && (
         <div className="examples">
           {[t("no heat"), t("rent increase"), t("mold"), t("deposit refund")].map((phrase) => (
