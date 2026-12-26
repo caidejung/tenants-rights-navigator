@@ -1,8 +1,17 @@
 # Development progress
 
+## Search and recovery on unreliable connections
+
+At 056519c, the site can search the included issue catalog and display preparation questions while the issue API is slow or unavailable. A delayed-response test starts the search before releasing the API request. It checks the result count, retained phrase, keyboard focus, and transition to the plan. The earlier intermittent WebKit failure was not conclusively attributed to a specific browser event.
+
+- The catalog comparison and release checks passed with 112 backend tests. The frontend passed 159 unit tests and 117 Chromium scenarios. The compiled preview passed 25 selected scenarios in each of Chromium, Firefox, and WebKit. These overlap with the Chromium suite. The Starlette test client warning remains.
+- Reconnection retries failed public reads and rechecks open guidance and referrals. Browser tests simulate the online event and delayed responses. A refresh interrupts pending print checks. On the running loopback preview, 7 targeted WebKit checks passed.
+- The work covers an already loaded page. First visits still need connectivity. Test with tenants, assistive technology, and intermittent mobile service before relying on these behaviors in a public pilot.
+- The local report still returned 0 approved explanations and 0 published services. The weighted estimate remains about 60%. Qualified review of pilot material and provider contact routes remains the priority.
+
 ## County restrictions, evidence alerts, and accessible selections
 
-At 989fb36, local validation passed 110 backend tests, 158 frontend unit tests, 110 Chromium scenarios, and 54 overlapping checks on the compiled site across Chromium, Firefox, and WebKit. Formatting, linting, type checks, schema drift detection, and compilation passed. The Starlette test client deprecation warning remains. An initial WebKit search returned the unfiltered list during startup. After waiting for the catalog and checking the exact result count, 5 repeats passed. Search during initial loading needs further observation.
+At 989fb36, local validation passed 110 backend tests, 158 frontend unit tests, 110 Chromium scenarios, and 54 overlapping checks on the compiled site across Chromium, Firefox, and WebKit. Formatting, linting, type checks, schema drift detection, and compilation passed. The Starlette test client deprecation warning remains. An initial WebKit search returned the unfiltered list during startup. After waiting for the catalog and checking the exact result count, 5 repeats passed. See the later delayed-response checks above.
 
 - The directory supports verified place and county intersections. Restricted matches require both selections. The coverage report separates them from whole-area counts. No territory or provider has been verified through this change.
 - The private audit identifies the affected citation and version for stale, missing, failed, changed, and expired evidence. Publishers must still investigate changes and approve revisions.

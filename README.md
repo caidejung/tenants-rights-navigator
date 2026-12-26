@@ -18,6 +18,8 @@ Use **Rental location** to enter a ZIP code, search by city or county, or choose
 
 Open the navigator and choose “I see mold or smell dampness.” Use the follow-up prompt to add a concern about treatment after a complaint. The page keeps the questions separate. Open the directory to check both topics together. Clearing choices removes the selections from the current session.
 
+After the site loads, you can search the included topics and prepare questions even if the issue list fails to refresh. See the [connection recovery guide](docs/tenant-guide.md#if-your-connection-drops) for retry and printing instructions.
+
 The [preparation guides](web/src/plans) are editorial prompts. They do not establish legal protections. A recognized location can have no reviewed guidance or listings. The national starting points remain available when there is no local coverage. Browser tests use temporary responses to exercise populated referrals, eligibility comparisons, and reports.
 
 ## Nationwide objective

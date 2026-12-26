@@ -16,7 +16,9 @@ Use Tab to reach controls, Enter to follow links, and Escape to dismiss a dialog
 
 ## If your connection drops
 
-Once the page opens, you can search the included issues and read preparation questions while the latest topic list loads. If it fails, select **Retry issue list** when you reconnect. Your search stays in the box. Keep the page open until you have saved any notes you need. Location suggestions, current guidance, and service listings depend on separate requests.
+Once the page opens, you can search the included issues and read preparation questions while the latest topic list loads. When your browser reports that the connection is back, the site retries failed requests. If the issue list still fails, select **Retry issue list**. Your search stays in the box. Keep the page open until you have saved any notes you need. Location suggestions, current guidance, and service listings depend on separate requests.
+
+When you reconnect, the site temporarily hides guidance and service listings while checking for updates. If a refresh interrupts **Print this summary**, review the page and select the button again. Check any earlier printouts against the updated page.
 
 ## Start with the rental problem
 
