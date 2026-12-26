@@ -16,6 +16,13 @@
         "¿Dónde puedo hablar de las amenazas de forma confidencial?",
         "¿Cómo puedo comunicarme sin reunirme a solas con el dueño?"
       ]
+    },
+    "fr": {
+      "prepare": "Choisissez un moyen sûr de demander de l’aide. Si possible, notez les paroles menaçantes et les dates.",
+      "questions": [
+        "Où parler des menaces en toute confidentialité ?",
+        "Comment éviter une rencontre en tête à tête avec le propriétaire ?"
+      ]
     }
   }
 }
