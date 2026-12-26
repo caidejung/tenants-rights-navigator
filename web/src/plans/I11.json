@@ -5,5 +5,17 @@
     "What options could reduce the cost of leaving early?",
     "What should a written agreement about ending the lease cover?"
   ],
-  "followUp": { "if": "Could someone else take your place?", "issue": "I12" }
+  "followUp": {
+    "if": "Could someone else take your place?",
+    "issue": "I12"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota cuándo necesitas salir, cuánto falta para el final y qué dice el contrato sobre la salida.",
+      "questions": [
+        "¿Qué alternativas tengo para terminar antes?",
+        "¿Cómo confirmo por escrito los gastos y la entrega de llaves?"
+      ]
+    }
+  }
 }
