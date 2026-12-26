@@ -12,6 +12,8 @@ export function Library({ choices }: { choices: Choices }) {
     [group, filter] = useState("")
   const topics = findTopics(data ?? [], query).filter((t) => !group || t.groupKey === group)
   const groups = [...new Map(data?.map((topic) => [topic.groupKey, topic.group])).entries()]
+  const orderedGroups = new Set(topics.map((topic) => topic.groupKey))
+  const labels = new Map(groups)
   return (
     <div className="wrap page">
       <h1>{t("Issue library")}</h1>
@@ -73,8 +75,9 @@ export function Library({ choices }: { choices: Choices }) {
             </button>
           </div>
           {!topics.length && <p>{t("Try a different word or choose all categories.")}</p>}
-          {groups.map(([key, g]) => {
-            const matches = topics.filter((t) => t.group === g)
+          {Array.from(orderedGroups).map((key) => {
+            const g = labels.get(key)
+            const matches = topics.filter((t) => t.groupKey === key)
             return (
               matches.length > 0 && (
                 <section key={key} className="group">

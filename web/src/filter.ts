@@ -15,9 +15,18 @@ function matches(query: string, fields: string[]) {
     .every((word) => haystack.includes(word))
 }
 export function findTopics(topics: Topic[], query: string) {
-  return topics.filter((t) =>
-    matches(query, [t.title, t.example, t.group, t.description, ...t.terms]),
-  )
+  const phrase = normalize(query)
+  if (!phrase) return topics.slice()
+  const ranked = topics.flatMap((topic) => {
+    const labels = [topic.title, topic.example, ...topic.terms].filter(Boolean)
+    if (!matches(phrase, [...labels, topic.group, topic.description])) return []
+    const aliases = labels.flatMap((label) => label.split("/").map(normalize))
+    const priority = aliases.includes(phrase)
+      ? 2
+      : Number(aliases.some((alias) => alias.includes(phrase)))
+    return [{ topic, priority }]
+  })
+  return ranked.sort((a, b) => b.priority - a.priority).map(({ topic }) => topic)
 }
 export function findResources(
   records: Resource[],

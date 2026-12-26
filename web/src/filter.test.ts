@@ -124,3 +124,13 @@ it("prioritizes explicitly matched municipal and county services among equally r
     "34",
   ])
 })
+
+it("puts exact multilingual aliases before partial titles and descriptions", () => {
+  const topics = [
+    { title: "Other", description: "sin calor", terms: ["otro"] },
+    { title: "Sigo sin calor", terms: ["frío"] },
+    { title: "Heating", terms: ["sin calefacción/sin calor"] },
+  ] as Topic[]
+  expect(findTopics(topics, "SIN CALOR")).toEqual([...topics].reverse())
+  expect(findTopics(topics, "")).toEqual(topics)
+})
