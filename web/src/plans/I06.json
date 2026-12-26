@@ -5,5 +5,17 @@
     "How can I find out which units this bill covers?",
     "Who can explain how my share was calculated?"
   ],
-  "followUp": { "if": "Do you need help keeping service on?", "issue": "I07" }
+  "followUp": {
+    "if": "Do you need help keeping service on?",
+    "issue": "I07"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Compara el período facturado, el consumo y las lecturas del medidor con facturas anteriores.",
+      "questions": [
+        "¿Cómo averiguo si comparto el medidor?",
+        "¿A quién pido que revise una lectura incorrecta?"
+      ]
+    }
+  }
 }
