@@ -209,3 +209,23 @@ test("R24 uses the place point for ties without admitting a closer out-of-area o
   await expect(names).toHaveText(["C", "B", "A"])
   await expect(page.getByText("Distance unavailable")).toBeVisible()
 })
+
+test("tenants can limit referrals to phone or in-person contact", async ({ page }) => {
+  await page.route("**/api/resources", (r) =>
+    r.fulfill({
+      json: [
+        item,
+        { ...item, key: "phone", phone: "+10000000000" },
+        { ...item, key: "visit", visit: "TEST LOCATION" },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  const contact = page.getByLabel("Contact method")
+  await contact.selectOption("phone")
+  await expect(page.getByRole("article")).toContainText("+10000000000")
+  await contact.selectOption("visit")
+  await expect(page.getByRole("article")).toContainText("TEST LOCATION")
+  await page.getByText("Clear search and issue").click()
+  await expect(page.getByRole("article")).toHaveCount(3)
+})

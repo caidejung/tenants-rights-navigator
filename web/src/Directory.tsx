@@ -16,6 +16,7 @@ export function Directory({ choices }: { choices: Choices }) {
   const [query, setQuery] = useState("")
   const [service, setService] = useState("")
   const [language, setLanguage] = useState("")
+  const [contact, setContact] = useState("")
   const [access, setAccess] = useState("")
   const available = (records.data ?? []).filter(
     (r) => r.edition === choices.places.data?.edition && Date.parse(r.expires_at) > Date.now(),
@@ -28,6 +29,7 @@ export function Directory({ choices }: { choices: Choices }) {
     service,
     language,
     access,
+    contact,
   })
   const statePage = choices.sources.data?.find(
     ({ reference }) =>
@@ -76,6 +78,18 @@ export function Directory({ choices }: { choices: Choices }) {
               value={language}
               change={setLanguage}
             />
+            <label>
+              {t("Contact method")}
+              <select
+                autoComplete="off"
+                value={contact}
+                onChange={(event) => setContact(event.target.value)}
+              >
+                <option value="">{t("Any")}</option>
+                <option value="phone">{t("Call")}</option>
+                <option value="visit">{t("In person")}</option>
+              </select>
+            </label>
             <Facet
               label={t("Access option")}
               items={available.flatMap((r) => r.access)}
@@ -148,7 +162,7 @@ export function Directory({ choices }: { choices: Choices }) {
                       (results.length === 1 ? t("listing found") : t("listings found"))
                     : t("No verified listings match these filters. Try removing a filter.")}
               </p>
-              {(access || language) && (
+              {(access || language || contact) && (
                 <p>
                   {t(
                     "Only confirmed options are shown. Other providers may offer support. Clear the filters to ask them directly.",
@@ -161,6 +175,7 @@ export function Directory({ choices }: { choices: Choices }) {
                   setQuery("")
                   setService("")
                   setAccess("")
+                  setContact("")
                   setLanguage("")
                   choices.clearIssues()
                 }}

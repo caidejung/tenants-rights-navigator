@@ -41,6 +41,7 @@ export function findResources(
     county: string
     service: string
     language?: string
+    contact?: string
     access?: string
   },
 ) {
@@ -72,6 +73,8 @@ export function findResources(
         (!issue || (filters.selected ?? [issue]).some((code) => r.issues.includes(code))) &&
         (!service || service === r.service) &&
         (!filters.language || r.languages.includes(filters.language)) &&
+        (filters.contact !== "phone" || !!r.phone) &&
+        (filters.contact !== "visit" || !!r.visit) &&
         (!filters.access || r.access.includes(filters.access)) &&
         (!state ||
           (!!filters.city && r.areas.includes(filters.city)) ||
