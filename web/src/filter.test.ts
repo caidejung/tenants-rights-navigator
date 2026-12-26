@@ -102,3 +102,25 @@ it("keeps unknown distances last and excludes closer out-of-area offices", () =>
   })
   expect(ordered.map((r) => r.key)).toEqual(["2", "1", "0"])
 })
+
+it("prioritizes explicitly matched municipal and county services among equally relevant referrals", () => {
+  const rows = ["34", "34013", "3451000", "36"].map((area) => ({
+    key: area,
+    title: area,
+    issues: ["I17"],
+    areas: [area],
+  })) as Resource[]
+  const filters = {
+    query: "",
+    issue: "",
+    state: "34",
+    county: "34013",
+    city: "3451000",
+    service: "",
+  }
+  expect(findResources(rows, filters).map((r) => r.key)).toEqual(["3451000", "34013", "34"])
+  expect(findResources(rows, { ...filters, county: "" }).map((r) => r.key)).toEqual([
+    "3451000",
+    "34",
+  ])
+})

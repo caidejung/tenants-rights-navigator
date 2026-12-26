@@ -49,10 +49,12 @@ export function findResources(
       )
     const linked = row.issues.some((id) => topicMatches.has(id))
     return (
-      8 * direct +
-      4 * Number(exact) +
-      2 * Number(linked) +
-      Number(!!county && row.areas.includes(county))
+      16 * direct +
+      8 * Number(exact) +
+      4 * Number(linked) +
+      (filters.city && row.areas.includes(filters.city)
+        ? 2
+        : Number(!!county && row.areas.includes(county)))
     )
   }
   return records
