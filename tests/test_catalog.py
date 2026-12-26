@@ -28,3 +28,24 @@ def test_reload_and_reject_broken_reference(db):
     with pytest.raises(ValueError), db.begin_nested():
         load(db, text.replace("I10, I44", "I10, I999"))
     assert db.get(IssueLink, ("I01", "I44"))
+
+
+def test_bundle_matches_loaded_api_catalog(db, client):
+    from navigator.catalog import CATALOG, load
+    from navigator.catalog_source import bundled_topics
+
+    text = CATALOG.read_text()
+    load(db, text)
+    rows = client.get("/api/issues").json()
+    for row in rows:
+        row["terms"].sort()
+    assert rows == bundled_topics(text)
+
+
+def test_bundle_refuses_broken_catalog():
+    from navigator.catalog_source import CATALOG, bundled_topics
+
+    with pytest.raises(ValueError, match="Empty catalog"):
+        bundled_topics("")
+    with pytest.raises(ValueError, match="related issue"):
+        bundled_topics(CATALOG.read_text().replace("I10, I44", "I10, I999"))

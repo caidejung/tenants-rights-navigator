@@ -14,6 +14,10 @@ Select **Reading options** for larger text, stronger contrast, or extra space be
 
 Use Tab to reach controls, Enter to follow links, and Escape to dismiss a dialog. The first keyboard link skips to the main content. Changing the language keeps your selections. Reloading resets the session, including language and reading settings.
 
+## If your connection drops
+
+Once the page opens, you can search the included issues and read preparation questions while the latest topic list loads. If it fails, select **Retry issue list** when you reconnect. Your search stays in the box. Keep the page open until you have saved any notes you need. Location suggestions, current guidance, and service listings depend on separate requests.
+
 ## Start with the rental problem
 
 1. Open **Issue library** and search in your own words. Try “no heat” or “deposit refund.” Open a topic, read its description, and choose **Explore this issue**. You can also choose a topic in **Navigator**.

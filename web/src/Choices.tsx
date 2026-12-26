@@ -3,16 +3,24 @@ import { useText } from "./language"
 import { PostalSearch } from "./PostalSearch"
 import { AreaSearch } from "./AreaSearch"
 import "./choices.css"
-import { useState } from "react"
+import { useMemo, useState } from "react"
 import { ChevronDown, MapPin, ClipboardList } from "lucide-react"
 import { usePublicData, type Place, type Topic } from "./data"
 import { Dialog, Status } from "./ui"
+
+declare const __ISSUE_INDEX__: Topic[]
 
 export function useChoices() {
   const places = usePublicData("locations")
   const { lang } = useText()
   const issues = usePublicData("issues")
-  const topics = { ...issues, data: issues.data?.map((topic) => localTopic(topic, lang)) }
+  const topics = {
+    ...issues,
+    data: useMemo(
+      () => (issues.data ?? __ISSUE_INDEX__).map((topic) => localTopic(topic, lang)),
+      [issues.data, lang],
+    ),
+  }
   const sources = usePublicData("sources")
   const [loadCities, startCities] = useState(false)
   const cities = usePublicData("municipalities", loadCities)
@@ -248,42 +256,63 @@ export function LocationChoice({ choices }: { choices: Choices }) {
   )
 }
 
+export function CatalogNotice({ choices, focusId }: { choices: Choices; focusId: string }) {
+  const { t } = useText()
+  if (!choices.topics.failed) return null
+  return (
+    <div className="status">
+      <p role="status">
+        {t(
+          "The latest issue list couldn’t load. You can still search the included topics and prepare questions.",
+        )}
+      </p>
+      <button
+        type="button"
+        className="text-link"
+        onClick={() => {
+          choices.topics.retry()
+          document.getElementById(focusId)?.focus()
+        }}
+      >
+        {t("Retry issue list")}
+      </button>
+    </div>
+  )
+}
+
 export function IssueChoice({ choices }: { choices: Choices }) {
   const { t } = useText()
   const { topics, issue, setIssue } = choices
   return (
     <div className="choice">
       <label htmlFor="rental-issue">{t("Rental issue")}</label>
-      {topics.data ? (
-        <span className="select-icon">
-          <ClipboardList aria-hidden="true" />
-          <span className="issue-value" aria-hidden="true">
-            {choices.topic?.title ?? t("Choose an issue")}
-          </span>
-          <select
-            id="rental-issue"
-            value={issue}
-            autoComplete="off"
-            onChange={(e) => setIssue(e.target.value)}
-          >
-            <option value="">{t("Choose an issue")}</option>
-            {Array.from(new Set(topics.data.map((t) => t.group))).map((g) => (
-              <optgroup key={g} label={g}>
-                {topics.data
-                  ?.filter((t: Topic) => t.group === g)
-                  .map((t) => (
-                    <option value={t.code} key={t.code}>
-                      {t.title}
-                    </option>
-                  ))}
-              </optgroup>
-            ))}
-          </select>
-          <ChevronDown aria-hidden="true" />
+      <span className="select-icon">
+        <ClipboardList aria-hidden="true" />
+        <span className="issue-value" aria-hidden="true">
+          {choices.topic?.title ?? t("Choose an issue")}
         </span>
-      ) : (
-        <Status label="issues" {...topics} />
-      )}
+        <select
+          id="rental-issue"
+          value={issue}
+          autoComplete="off"
+          onChange={(e) => setIssue(e.target.value)}
+        >
+          <option value="">{t("Choose an issue")}</option>
+          {Array.from(new Set(topics.data.map((t) => t.group))).map((g) => (
+            <optgroup key={g} label={g}>
+              {topics.data
+                .filter((t: Topic) => t.group === g)
+                .map((t) => (
+                  <option value={t.code} key={t.code}>
+                    {t.title}
+                  </option>
+                ))}
+            </optgroup>
+          ))}
+        </select>
+        <ChevronDown aria-hidden="true" />
+      </span>
+      <CatalogNotice choices={choices} focusId="rental-issue" />
     </div>
   )
 }
@@ -291,7 +320,7 @@ export function IssueChoice({ choices }: { choices: Choices }) {
 export function MoreIssues({ choices }: { choices: Choices }) {
   const { t } = useText()
   const { topics, selected, remove, add } = choices
-  if (!selected.length || !topics.data) return null
+  if (!selected.length) return null
   return (
     <div className="more-issues controls">
       <label>

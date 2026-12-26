@@ -18,6 +18,12 @@ Compose binds the database to loopback on port 55432. The default database and u
 
 For a checkout from before ZIP lookup, run `make load` again. It applies the postal migration, reconciles county and place inputs, and runs `.venv/bin/python -m navigator.postal`. The postal step downloads 2 pinned [Census relationship files](geographic-data.md) and can safely repeat with unchanged inputs. Check that `/api/postal` returns the active edition and the national index with no query parameters. A missing index should leave manual selection usable.
 
+## Build the issue list
+
+Vite runs `python3` at startup to read the [issue taxonomy](rental-issues.md) through the same [parser](../navigator/catalog_source.py) used by database intake. The parser uses the Python standard library. Make sure `python3` is on the build machine’s PATH. After changing the taxonomy, reload the database catalog with `.venv/bin/python -m navigator.catalog`, restart Vite, and rebuild the site. The [catalog comparison](../tests/test_catalog.py) checks the bundled fields against a freshly loaded API response.
+
+The interface starts with the bundled topics and replaces them when the issue API returns a valid catalog. A failed request, an empty list, or malformed entries trigger a retry notice. The bundle contains no approved guidance, service listings, or tenant selections. A working site connection is still required for initial page delivery.
+
 ## Run the site
 
 For the compiled site, run `make sources` to collect public metadata and `make serve` to build and serve the app on [port 8080](http://127.0.0.1:8080). Test [health](http://127.0.0.1:8080/api/health), [sources](http://127.0.0.1:8080/api/sources), and [publications](http://127.0.0.1:8080/api/publications). Restart the preview after code changes. The compiled site uses a single origin and disables device location access. See [source monitoring](source-monitoring.md) for daily updates and failed checks.

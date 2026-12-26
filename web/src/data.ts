@@ -112,6 +112,27 @@ interface Endpoints {
   locations: Locations
   resources: Resource[]
 }
+function usableCatalog(rows: unknown): rows is Topic[] {
+  if (!Array.isArray(rows) || !rows.length) return false
+  const codes = new Set<string>()
+  for (const row of rows) {
+    if (!row || typeof row.code !== "string" || !/^I[0-9]+$/.test(row.code) || codes.has(row.code))
+      return false
+    if (
+      ![row.group, row.title, row.example, row.description].every(
+        (value) => typeof value === "string" && value.trim(),
+      )
+    )
+      return false
+    for (const list of [row.related, row.terms]) {
+      if (!Array.isArray(list) || list.some((value) => typeof value !== "string" || !value.trim()))
+        return false
+    }
+    codes.add(row.code)
+  }
+  return rows.every((row) => row.related.every((code: string) => codes.has(code)))
+}
+
 export async function read<K extends keyof Endpoints>(
   key: K,
   signal: AbortSignal,
@@ -123,7 +144,9 @@ export async function read<K extends keyof Endpoints>(
     referrerPolicy: "no-referrer",
   })
   if (!response.ok) throw new Error("Request unavailable")
-  return response.json()
+  const result: Endpoints[K] = await response.json()
+  if (key === "issues" && !usableCatalog(result)) throw new Error("Invalid issue catalog")
+  return result
 }
 
 export function usePublicData<K extends keyof Endpoints>(key: K, enabled = true) {

@@ -1,4 +1,10 @@
 {
+  "The latest issue list couldn’t load. You can still search the included topics and prepare questions.": [
+    "No se pudo cargar la lista actualizada. Puedes buscar en los temas incluidos y preparar preguntas.",
+    "La liste à jour est indisponible. Vous pouvez consulter les sujets inclus et préparer des questions.",
+    "无法加载最新的问题列表。您仍可搜索内置主题并准备要问的问题。"
+  ],
+  "Retry issue list": ["Volver a cargar los temas", "Recharger les sujets", "重新加载问题列表"],
   "Home": ["Inicio", "Accueil", "首页"],
   "Navigator": ["Orientación", "Parcours", "租房指引"],
   "Issue library": ["Temas", "Sujets", "常见问题"],

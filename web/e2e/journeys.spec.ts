@@ -85,3 +85,75 @@ test("T03 and T11 retain a county and disclose missing guidance on a topic chang
   await expect(page.getByText(/haven’t verified local legal guidance/)).toBeVisible()
   await expect(page.getByRole("link", { name: /Find legal aid/ })).toBeVisible()
 })
+
+test("R35 keeps early search and focus when the live catalog arrives", async ({ page }) => {
+  let resume!: () => void
+  const gate = new Promise<void>((resolve) => {
+    resume = resolve
+  })
+  await page.route("**/api/issues", async (route) => {
+    await gate
+    await route.continue()
+  })
+  await page.goto("/#issues")
+  const search = page.getByRole("searchbox")
+  const results = page.getByRole("status")
+  try {
+    await search.fill("deposit refund")
+    await expect(results).toHaveText("1 issue found")
+    await expect(search).toBeFocused()
+    const response = page.waitForResponse("**/api/issues")
+    resume()
+    await response
+    await expect(search).toHaveValue("deposit refund")
+    await expect(search).toBeFocused()
+    await expect(results).toHaveText("1 issue found")
+    await page.locator("summary").click()
+    await page.getByText("Explore this issue").click()
+    await expect(page.getByLabel("Rental issue")).toHaveValue("I17")
+  } finally {
+    resume()
+  }
+})
+
+test("R35 keeps the current search across a catalog outage and retry", async ({ page }) => {
+  await page.route("**/api/issues", (route) => route.abort())
+  await page.goto("/#issues")
+  const retry = page.getByRole("button", { name: "Retry issue list" })
+  await expect(retry).toBeVisible()
+  const search = page.getByRole("searchbox")
+  await search.fill("deposit refund")
+  await expect(page.locator("summary")).toHaveCount(1)
+  await page.unroute("**/api/issues")
+  const updated = page.waitForResponse("**/api/issues")
+  await retry.click()
+  await updated
+  await expect(search).toBeFocused()
+  await expect(search).toHaveValue("deposit refund")
+  await expect(page.getByRole("status")).toHaveText("1 issue found")
+  await expect(retry).toHaveCount(0)
+})
+
+test("J06 a catalog outage still allows preparation without implying live guidance", async ({
+  page,
+}) => {
+  await page.route("**/api/**", (route) => route.abort())
+  await page.goto("/")
+  await page.getByRole("link", { name: "Security deposits" }).click()
+  await expect(page.locator(".topic-plan h2")).toContainText("deposit")
+  await expect(page.getByText("Questions to ask a legal adviser")).toBeVisible()
+  await expect(page.getByText(/couldn’t load.*guidance/)).toBeVisible()
+  await page.locator(".language select").selectOption("es")
+  await expect(page.getByText(/No se pudo cargar la lista/)).toBeVisible()
+  await expect(page.locator("#rental-issue")).toHaveValue("I17")
+})
+
+test("R35 a malformed catalog cannot replace the bundled topic names", async ({ page }) => {
+  await page.route("**/api/issues", (route) =>
+    route.fulfill({ json: [{ code: "I17", title: "Incomplete" }] }),
+  )
+  await page.goto("/#issues")
+  await expect(page.getByText(/latest issue list couldn’t load/)).toBeVisible()
+  await page.getByRole("searchbox").fill("deposit refund")
+  await expect(page.locator("summary")).toHaveText("I haven't received my deposit")
+})

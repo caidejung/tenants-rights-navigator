@@ -1,37 +1,16 @@
 """Load the maintained issue catalog in a single transaction."""
 
-import re
-from pathlib import Path
-
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from .catalog_source import CATALOG, parse
 from .db import engine
 from .models import Issue, IssueGroup, IssueLink, IssueTerm
 
-CATALOG = Path(__file__).resolve().parents[1] / "docs/rental-issues.md"
-
 
 def load(db: Session, text: str) -> int:
-    groups: dict[str, str] = {}
-    entries: dict[str, tuple[str, list[str]]] = {}
-    parent = ""
-    for line in text.splitlines():
-        fields = [field.strip() for field in line.strip("|").split("|")]
-        if re.match(r"^\| G\d", line):
-            code, label, _ = fields
-            if code in groups:
-                raise ValueError("Repeated group")
-            groups[code] = label
-        elif line.startswith("## G"):
-            _, parent, title = line.split(" ", 2)
-            if groups.get(parent) != title:
-                raise ValueError("Unknown group")
-        elif re.match(r"^\| I\d", line):
-            if not parent or len(fields) != 10 or not all(fields) or fields[0] in entries:
-                raise ValueError("Invalid issue row")
-            entries[fields[0]] = (parent, fields)
-    if not entries or set(db.scalars(select(Issue.code))) - entries.keys():
+    groups, entries = parse(text)
+    if set(db.scalars(select(Issue.code))) - entries.keys():
         raise ValueError("Missing topics require a retirement review")
     for code, label in groups.items():
         db.merge(IssueGroup(code=code, title=label))
@@ -58,8 +37,6 @@ def load(db: Session, text: str) -> int:
         for term in row[5].split(", "):
             db.add(IssueTerm(issue=code, term=term))
         for target in row[6].split(", "):
-            if target not in entries or target == code:
-                raise ValueError("Invalid related issue")
             db.add(IssueLink(origin=code, target=target))
     db.flush()
     return len(entries)
