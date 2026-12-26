@@ -58,3 +58,7 @@ release-check: check
 .PHONY: engines
 engines:
 	npm run e2e --prefix web -- --browser=all journeys.spec.ts privacy.spec.ts
+
+.PHONY: recovery-check
+recovery-check:
+	sh tools/recovery.sh

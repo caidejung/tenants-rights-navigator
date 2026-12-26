@@ -49,3 +49,9 @@ Global readers use `.venv/bin/python -m navigator.intake --list` to inspect subm
 | eligibility | Optional published criteria, omitted when unknown |
 
 Use a distinct key per offering. This milestone supports only whole-area scope, a single operator per submission, and a web intake method. Do not submit partial territories or other services the current schema cannot represent accurately. Submission never publishes a record. Follow the [review desk](review-desk.md) for separate editorial actions. Permanent withdrawal requires global duty permission. Never insert approval rows manually.
+
+## Local recovery rehearsal
+
+For the dedicated Compose database after loading the geographic catalog, run `make recovery-check`. The script saves a private custom-format archive under `.local/backups`, restores it into a new database, checks the migration, issues, active release, and postal data, and removes the rehearsal database. A completed archive remains available for recovery even if validation fails. Never attach archives to issue reports. Store retained copies on encrypted storage with restricted access. Remove local copies after testing unless the operator has an approved retention plan.
+
+For recovery, stop writers, preserve the failed database, restore a trusted archive into a fresh database with matching PostgreSQL tools, and review staff grants before allowing access. Check the migration head, catalog totals, editorial decisions, and correction queue against the backup record. Run the local release checks before redirecting the application. If verification fails, keep publication disabled and investigate using the original database and a separate copy of the archive.
