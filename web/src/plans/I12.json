@@ -5,5 +5,17 @@
     "What is the difference between a sublet and a transfer for my rental?",
     "What permission might I need, and who would remain responsible for payment?"
   ],
-  "followUp": { "if": "Are you hoping to end your own lease early?", "issue": "I11" }
+  "followUp": {
+    "if": "Are you hoping to end your own lease early?",
+    "issue": "I11"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Aclara si quieres volver a la vivienda o cederla definitivamente. Revisa las condiciones sobre otras personas.",
+      "questions": [
+        "¿Qué diferencia hay entre subarrendar y ceder mi contrato?",
+        "¿Cómo confirmo si sigo siendo responsable del pago?"
+      ]
+    }
+  }
 }
