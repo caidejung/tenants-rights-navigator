@@ -28,18 +28,26 @@ export function AreaSearch({
       }
     })
   }, [areas, cities])
-  const words = phrase.split(" ")
   const matches =
     phrase.length < 2
       ? []
-      : index.filter(
-          (row) =>
-            row.name.includes(words[0]) &&
-            words.every(
-              (word) =>
-                row.name.includes(word) || row.state.split(" ").includes(word) || word === row.abbr,
-            ),
-        )
+      : index.filter((row) => {
+          // Strip only an explicit state qualifier so city words also found in the state
+          // name still have to match the place itself.
+          const qualifiers = [row.abbr ?? "", row.state].filter(Boolean)
+          let place = phrase
+          for (const state of qualifiers) {
+            if (phrase.endsWith(" " + state)) {
+              place = phrase.slice(0, -(state.length + 1))
+              break
+            }
+            if (phrase.startsWith(state + " ")) {
+              place = phrase.slice(state.length + 1)
+              break
+            }
+          }
+          return place.split(" ").every((word) => row.name.includes(word))
+        })
   return (
     <details className="lookup">
       <summary>{t("Find a city or county by name")}</summary>

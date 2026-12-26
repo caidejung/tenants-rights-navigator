@@ -101,3 +101,15 @@ test("a tenant can use just the state from a ZIP without assuming a county", asy
   await page.getByRole("button", { name: /Rental location/ }).click()
   await expect(page.getByLabel("County or equivalent")).toHaveValue("")
 })
+
+test("place search accepts the state before the county", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByText("Find a city or county by name").click()
+  const search = page.getByRole("searchbox")
+  for (const query of ["NJ, Essex", "New Jersey Essex County"]) {
+    await search.fill(query)
+    await expect(page.getByRole("button", { name: "Essex County, New Jersey" })).toBeVisible()
+    await expect(page.getByRole("button", { name: "Essex County, Massachusetts" })).toHaveCount(0)
+  }
+})
