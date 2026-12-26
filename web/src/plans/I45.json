@@ -5,5 +5,17 @@
     "How can a group raise a maintenance concern while protecting individual privacy?",
     "What should we know before choosing someone to speak for the group?"
   ],
-  "followUp": { "if": "Have earlier requests for work gone unanswered?", "issue": "I27" }
+  "followUp": {
+    "if": "Have earlier requests for work gone unanswered?",
+    "issue": "I27"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Acuerden qué problema comparten y qué solución buscan. Pidan permiso antes de compartir nombres o mensajes.",
+      "questions": [
+        "¿Cómo podemos presentar una solicitud conjunta?",
+        "¿Quién puede orientarnos sobre la organización de inquilinos?"
+      ]
+    }
+  }
 }
