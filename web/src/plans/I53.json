@@ -23,6 +23,10 @@
         "Où vérifier comment et quand transmettre ma réponse ?",
         "Comment confirmer que le tribunal a reçu ma réponse ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "列出对方的请求和自己有异议的部分，准备好现有文件并尽快咨询。",
+      "questions": ["如何确认提交答辩的方式和期限？", "怎样确认法院收到了我的答辩？"]
     }
   }
 }
