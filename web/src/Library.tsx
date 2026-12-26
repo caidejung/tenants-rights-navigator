@@ -108,7 +108,9 @@ export function Library({ choices }: { choices: Choices }) {
                       <a
                         href="#navigator"
                         className="text-link"
-                        onClick={() => choices.setIssue(topic.code)}
+                        onClick={() => {
+                          if (!choices.selected.includes(topic.code)) choices.setIssue(topic.code)
+                        }}
                       >
                         {t("Explore this issue")} →
                       </a>

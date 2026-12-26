@@ -75,3 +75,15 @@ test("a long plan lets tenants return to the first concern without scrolling", a
   await page.getByRole("group", { name: "My questions" }).getByRole("button").first().click()
   await expect(page.locator("#plan-I19")).toBeFocused()
 })
+
+test("reopening a selected secondary issue does not remove the primary issue", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.getByLabel("Add another issue").selectOption("I17")
+  await page.getByRole("link", { name: "Issue library", exact: true }).first().click()
+  await page.getByLabel("Search issues").fill("deposit refund")
+  await page.locator(".group summary").first().click()
+  await page.getByRole("link", { name: /Explore this issue/ }).click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
+  await expect(page.locator("#plan-I17")).toBeVisible()
+})
