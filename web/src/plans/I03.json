@@ -5,5 +5,17 @@
     "How can I check the balance before agreeing to a plan?",
     "What happens if I cannot keep up with a proposed installment?"
   ],
-  "followUp": { "if": "Is a payment missing from the balance?", "issue": "I05" }
+  "followUp": {
+    "if": "Is a payment missing from the balance?",
+    "issue": "I05"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Separa los meses pendientes de los pagos parciales y otros cargos. Señala los importes que no reconoces.",
+      "questions": [
+        "¿Cómo verifico el saldo atrasado?",
+        "¿Quién puede revisar un acuerdo de pago antes de que lo firme?"
+      ]
+    }
+  }
 }
