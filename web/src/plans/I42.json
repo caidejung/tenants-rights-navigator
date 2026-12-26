@@ -5,5 +5,17 @@
     "How can I request an accessible copy and a usable reply method?",
     "What if the original message asks for a response before a new copy arrives?"
   ],
-  "followUp": { "if": "Is this about taking part in a court case?", "issue": "I55" }
+  "followUp": {
+    "if": "Is this about taking part in a court case?",
+    "issue": "I55"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Identifica el documento que no puedes usar y el formato que prefieres. Anota si tienes que responder pronto.",
+      "questions": [
+        "¿Cómo pido una versión accesible de este aviso?",
+        "¿Cómo solicito más tiempo mientras espero ese formato?"
+      ]
+    }
+  }
 }
