@@ -1,0 +1,11 @@
+{
+  "title": "Rent payment record",
+  "intro": "Fill this in privately after printing. Keep account numbers off the sheet.",
+  "fields": [
+    "Month covered",
+    "Amount due",
+    "Amount paid and date",
+    "Receipt or confirmation",
+    "Difference to ask about"
+  ]
+}

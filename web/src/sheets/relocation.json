@@ -1,0 +1,11 @@
+{
+  "title": "Temporary housing call sheet",
+  "intro": "Confirm available space before travelling and protect location details on shared devices.",
+  "fields": [
+    "Household and access needs",
+    "Availability tonight",
+    "Check-in instructions",
+    "Transport options",
+    "Alternative if full"
+  ]
+}

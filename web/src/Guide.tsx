@@ -1,3 +1,4 @@
+import { Sheets } from "./Sheets"
 import { useText, languages, type Language } from "./language"
 import { Printer } from "lucide-react"
 
@@ -153,6 +154,7 @@ export function Guide({ changeLanguage }: { changeLanguage: (lang: Language) => 
           </li>
         ))}
       </ol>
+      <Sheets />
       <div className="row">
         <a className="primary" href="#navigator">
           {t("Open the navigator")} →

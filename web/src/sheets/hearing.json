@@ -1,0 +1,12 @@
+{
+  "title": "Housing hearing planner",
+  "intro": "Check the hearing notice and confirm arrangements directly with the court.",
+  "fields": [
+    "Date, time, and time zone",
+    "Courtroom or connection instructions",
+    "Interpreter or access arrangements",
+    "Main points and supporting records",
+    "Questions for counsel",
+    "Next steps after the hearing"
+  ]
+}

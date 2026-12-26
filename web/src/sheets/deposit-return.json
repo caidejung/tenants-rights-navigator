@@ -1,0 +1,10 @@
+{
+  "title": "Deposit return inquiry",
+  "intro": "Use this draft to request information. Confirm any local notice requirements separately.",
+  "fields": [
+    "I moved out on",
+    "I returned the keys by",
+    "Please confirm the status of my deposit and explain any deductions",
+    "Please send your response by this safe contact method"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "title": "Assistance application tracker",
+  "intro": "Use a separate sheet for each application. Avoid writing passwords or identification numbers.",
+  "fields": [
+    "Program and official contact",
+    "Application date and channel",
+    "Items requested",
+    "Current status",
+    "Next contact date"
+  ]
+}

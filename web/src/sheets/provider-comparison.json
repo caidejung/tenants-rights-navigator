@@ -1,0 +1,12 @@
+{
+  "title": "Compare assistance providers",
+  "intro": "Ask each provider the same questions before choosing where to apply.",
+  "fields": [
+    "Programs compared",
+    "Service boundaries and intake hours",
+    "Eligibility and exclusions",
+    "Fees and current availability",
+    "Language and access options",
+    "Follow-up choice"
+  ]
+}

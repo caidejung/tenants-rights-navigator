@@ -1,0 +1,11 @@
+{
+  "title": "Incident record",
+  "intro": "Describe what you observed. Leave out speculation and keep private details secure.",
+  "fields": [
+    "Approximate date and time",
+    "What happened and where",
+    "What I saw or heard directly",
+    "Existing messages or photos",
+    "Follow-up and response"
+  ]
+}

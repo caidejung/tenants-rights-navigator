@@ -1,0 +1,11 @@
+{
+  "title": "Move-in and move-out comparison",
+  "intro": "Use a separate copy per room. Record only what you can observe safely.",
+  "fields": [
+    "Room and item",
+    "Condition at move-in",
+    "Condition at move-out",
+    "Changes reported and when",
+    "Photo or report reference"
+  ]
+}

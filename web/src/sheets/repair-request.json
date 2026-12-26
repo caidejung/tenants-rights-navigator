@@ -1,0 +1,11 @@
+{
+  "title": "Repair request draft",
+  "intro": "Use these prompts to draft a message. Ask a local adviser whether a specific form or delivery method is needed.",
+  "fields": [
+    "I am writing about this problem",
+    "I first noticed it on",
+    "It affects my use of the home in these ways",
+    "Please confirm receipt and suggest a time to inspect or repair it",
+    "I can be reached safely by"
+  ]
+}

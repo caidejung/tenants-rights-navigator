@@ -672,3 +672,18 @@ nav {
     display: none;
   }
 }
+@media print {
+  .sheets:not(:has(details[open])),
+  .sheets details:not([open]) {
+    display: none;
+  }
+  .sheets details[open] {
+    break-before: page;
+    display: block;
+  }
+  .sheets details p + p {
+    padding-bottom: 3rem;
+    border-bottom: 1px solid;
+    break-inside: avoid;
+  }
+}
