@@ -23,6 +23,10 @@
         "À qui signaler des nuisances répétées ?",
         "Comment demander une médiation au sujet du bruit ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记录噪音出现的时段、持续时间和对休息的影响。请勿在此填写邻居姓名。",
+      "questions": ["反复出现的噪音可以向谁反映？", "怎样申请调解噪音纠纷？"]
     }
   }
 }
