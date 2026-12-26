@@ -41,3 +41,32 @@ test("clearing during a pending print check cancels printing", async ({ page }) 
   await failed
   await expect(page).toHaveTitle(/Home/)
 })
+
+test("changing a topic cancels the previous print check", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.print = () => {
+      document.title = "UNEXPECTED PRINT"
+    }
+  })
+  await page.goto("/#navigator")
+  const issue = page.getByLabel("Rental issue")
+  await issue.selectOption("I17")
+  const print = page.getByText("Print this summary")
+  await expect(print).toBeEnabled()
+  let release!: () => void
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route("**/api/guidance", async (route) => {
+    await hold
+    await route.fulfill({ json: [] })
+  })
+  const cancelled = page.waitForEvent("requestfailed", (r) => r.url().endsWith("/api/guidance"))
+  await print.click()
+  await expect(page.getByText("Checking for changes…")).toBeVisible()
+  await issue.selectOption("I19")
+  release()
+  await cancelled
+  await expect(print).toBeEnabled()
+  await expect(page).not.toHaveTitle("UNEXPECTED PRINT")
+})

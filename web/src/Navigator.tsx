@@ -33,7 +33,12 @@ export function Navigator({ choices }: { choices: Choices }) {
       <p>{t("Choose an issue and where the rental is or was. Change either choice as you go.")}</p>
       {topic && (
         <PlanLinks>
-          <Print feed="guidance" rows={feed.data} retry={feed.retry} />
+          <Print
+            key={JSON.stringify([selected, choices.state, choices.county, choices.city, lang])}
+            feed="guidance"
+            rows={feed.data}
+            retry={feed.retry}
+          />
         </PlanLinks>
       )}
       <div className="fields controls">
