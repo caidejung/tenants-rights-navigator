@@ -30,6 +30,7 @@ it("covers every active issue with distinct preparation material", () => {
 it("keeps localized plans complete and specific to the selected issue", () => {
   const seen = new Set<string>()
   for (const plan of Object.values(plans)) {
+    expect(Object.keys(plan.localized ?? {}).sort()).toEqual(["es", "fr", "zh-Hans"])
     for (const [language, copy] of Object.entries(plan.localized ?? {})) {
       expect(["es", "fr", "zh-Hans"]).toContain(language)
       expect(copy.prepare).toMatch(/^.{8,400}[.。]$/)

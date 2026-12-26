@@ -130,3 +130,31 @@ test("former tenants see deposit return questions in their selected language", a
     await expect(page.locator(".topic-plan")).toContainText(phrase)
   }
 })
+
+for (const language of ["es", "fr", "zh-Hans"]) {
+  test(
+    language + " shows the matching preparation and questions for every issue",
+    async ({ page }) => {
+      test.setTimeout(90000)
+      const { readFileSync } = await import("node:fs")
+      await page.goto("/#navigator")
+      const select = page.locator("#rental-issue")
+      await page.locator(".language select").selectOption(language)
+      await expect(select).toBeVisible()
+      const codes = await select
+        .locator("optgroup option")
+        .evaluateAll((options) => options.map((o) => o.getAttribute("value")))
+      expect(codes.length).toBeGreaterThanOrEqual(56)
+      const plan = page.locator(".topic-plan")
+      for (const code of codes) {
+        if (!code || !/^I[0-9]+$/.test(code)) throw new Error("Invalid issue identifier")
+        const expected = JSON.parse(readFileSync("src/plans/" + code + ".json", "utf8")).localized[
+          language
+        ]
+        await select.selectOption(code)
+        await expect(plan).toContainText(expected.prepare)
+        await expect(plan.locator("ul li")).toHaveText(expected.questions)
+      }
+    },
+  )
+}
