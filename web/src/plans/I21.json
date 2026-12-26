@@ -23,6 +23,10 @@
         "Comment faire vérifier la cause de la fuite ?",
         "À qui signaler les dégâts sur mes affaires ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "在安全的位置观察漏水地点，记下是否在下雨或用水后出现。",
+      "questions": ["如何要求检查漏水原因？", "物品被水浸坏可以向谁咨询？"]
     }
   }
 }
