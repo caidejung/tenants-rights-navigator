@@ -828,5 +828,15 @@
     "仅显示当前匹配项。刷新后清空列表。"
   ],
   "Clear comparison": ["Borrar comparación", "Effacer la comparaison", "清空比较"],
-  "Suggested issues": ["Temas sugeridos", "Sujets suggérés", "建议的问题"]
+  "Suggested issues": ["Temas sugeridos", "Sujets suggérés", "建议的问题"],
+  "Download my questions and document list": [
+    "Descargar preguntas y lista de documentos",
+    "Télécharger mes questions et la liste des documents",
+    "下载问题和材料清单"
+  ],
+  "This file includes your topics. Clearing the session leaves downloaded files on this device.": [
+    "El archivo incluye tus temas. Borrar la sesión no elimina las descargas.",
+    "Ce fichier contient vos sujets. Effacer la session laisse les fichiers téléchargés sur cet appareil.",
+    "文件包含所选问题。清除会话不会删除已下载的文件。"
+  ]
 }

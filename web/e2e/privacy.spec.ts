@@ -95,3 +95,20 @@ test("filtering referrals cancels printing the original result set", async ({ pa
   await expect(page.getByRole("article")).toHaveCount(1)
   await expect(page.getByText("Print this summary")).toBeEnabled()
 })
+
+test("offline preparation download omits location and checkmarks", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I01")
+  await page.getByLabel("Previous rent statement").check()
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("34")
+  await page.getByText("Apply location").click()
+  await page.context().setOffline(true)
+  const pending = page.waitForEvent("download")
+  await page.getByText("Download my questions and document list").click()
+  const file = await pending
+  const fs = await import("node:fs")
+  const text = fs.readFileSync(await file.path(), "utf8")
+  expect(text).toContain("□ Previous rent statement")
+  expect(text).not.toContain("New Jersey")
+})

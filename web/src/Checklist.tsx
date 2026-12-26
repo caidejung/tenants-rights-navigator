@@ -1,3 +1,4 @@
+import { plans } from "./Preparation"
 import { column, useText } from "./language"
 import type { Choices } from "./Choices"
 import { ChevronDown } from "lucide-react"
@@ -12,6 +13,32 @@ const steps = [
 export function Checklist({ choices }: { choices: Choices }) {
   const { t, lang } = useText()
   const { checks, mark } = choices
+  function download() {
+    const lines = [
+      t("My questions"),
+      t(
+        "General information only. For advice about your situation, speak with a qualified legal professional.",
+      ),
+    ]
+    for (const code of choices.selected) {
+      const topic = choices.topics.data?.find((item) => item.code === code)
+      const plan = plans["./plans/" + code + ".json"]
+      if (!topic || !plan) continue
+      const copy = lang === "en" ? plan : plan.localized?.[lang]
+      if (!copy) continue
+      lines.push("", topic.title, copy.prepare, ...copy.questions.map((q) => "• " + q))
+      for (const labels of records["./records/" + code + ".json"] ?? []) {
+        lines.push("□ " + labels[lang === "en" ? 0 : column[lang] + 1])
+      }
+    }
+    const link = document.createElement("a")
+    link.href = URL.createObjectURL(
+      new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" }),
+    )
+    link.download = "questions.txt"
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000)
+  }
   return (
     <section className="checklist" tabIndex={-1} id="checklist" aria-labelledby="call-title">
       <div className="row">
@@ -68,6 +95,16 @@ export function Checklist({ choices }: { choices: Choices }) {
           </fieldset>
         )
       })}
+      <div className="controls">
+        <button className="text-link" onClick={download}>
+          {t("Download my questions and document list")}
+        </button>
+        <p className="small">
+          {t(
+            "This file includes your topics. Clearing the session leaves downloaded files on this device.",
+          )}
+        </p>
+      </div>
       <details>
         <summary>
           {t("What can I say when I call?")}
