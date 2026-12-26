@@ -55,3 +55,15 @@ test("keyboard users land on the added issue after a suggestion disappears", asy
   await page.locator(".related button").first().press("Enter")
   await expect(page.locator(".topic-plan").last()).toBeFocused()
 })
+
+test("removing the last secondary topic leaves focus on the remaining issue", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.getByLabel("Add another issue").selectOption("I17")
+  await page
+    .getByRole("button", { name: /^Remove/ })
+    .last()
+    .press("Enter")
+  await expect(page.getByLabel("Rental issue")).toBeFocused()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
+})

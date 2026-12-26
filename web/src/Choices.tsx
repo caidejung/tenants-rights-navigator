@@ -295,7 +295,10 @@ export function MoreIssues({ choices }: { choices: Choices }) {
                 <button
                   className="text-link"
                   aria-label={t("Remove") + " " + title}
-                  onClick={() => remove(id)}
+                  onClick={() => {
+                    remove(id)
+                    document.getElementById("rental-issue")?.focus()
+                  }}
                 >
                   {t("Remove")}
                 </button>
