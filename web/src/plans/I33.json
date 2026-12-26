@@ -23,6 +23,10 @@
         "Qui peut vérifier cette interruption en urgence ?",
         "Comment demander le rétablissement du service ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "分别记下房东的说法、服务公司的答复以及停供时间。",
+      "questions": ["可以请谁紧急核查停供原因？", "怎样申请尽快恢复被中断的服务？"]
     }
   }
 }
