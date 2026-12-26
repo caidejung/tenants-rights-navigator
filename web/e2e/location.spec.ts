@@ -147,3 +147,20 @@ test("ZIP plus four uses the five-digit area without transmitting the extension"
   }
   expect(requests.join(" ")).not.toMatch(/07102|6789/)
 })
+
+test("incomplete postal input does not fetch the national ZIP index", async ({ page }) => {
+  const requests: string[] = []
+  page.on("request", (r) => {
+    if (r.url().endsWith("/api/postal")) requests.push(r.url())
+  })
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  const zip = page.getByLabel("ZIP code", { exact: true })
+  await zip.fill("07")
+  await zip.press("Tab")
+  await expect(zip).toHaveAttribute("aria-invalid", "true")
+  expect(requests).toHaveLength(0)
+  await zip.fill("07102")
+  await expect(page.getByRole("button", { name: "Use state only · New Jersey" })).toBeVisible()
+  expect(requests).toHaveLength(1)
+})

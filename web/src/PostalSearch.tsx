@@ -8,12 +8,12 @@ import { Status } from "./ui"
 export function PostalSearch({ choices, close }: { choices: Choices; close: () => void }) {
   const { t } = useText()
   const [value, type] = useState("")
-  const postal = usePublicData("postal", value.length > 0)
   const id = useId()
   const entered = value.trim().normalize("NFKC")
   const extended = /^([0-9]{5})-?[0-9]{4}$/.exec(entered)
   const code = extended?.[1] ?? entered
   const complete = /^[0-9]{5}$/.test(code)
+  const postal = usePublicData("postal", complete)
   const [touched, blur] = useState(false)
   const invalid = !!code && !complete && (touched || !/^[0-9]{1,4}$/.test(code))
   const mismatch = postal.data && postal.data.edition !== choices.places.data?.edition
