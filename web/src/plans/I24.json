@@ -5,5 +5,17 @@
     "Which local office handles urgent building concerns?",
     "How can I ask about temporary arrangements if the unit cannot be used?"
   ],
-  "followUp": { "if": "Would you like help finding an inspection?", "issue": "I28" }
+  "followUp": {
+    "if": "Would you like help finding an inspection?",
+    "issue": "I28"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Describe el peligro desde un lugar seguro e indica si afecta una salida. No te acerques para sacar fotos.",
+      "questions": [
+        "¿Quién recibe avisos urgentes sobre el edificio?",
+        "¿Qué opciones tengo si no puedo usar la entrada?"
+      ]
+    }
+  }
 }
