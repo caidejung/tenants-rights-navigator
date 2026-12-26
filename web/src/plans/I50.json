@@ -23,6 +23,10 @@
         "Où vérifier les places disponibles ce soir ?",
         "Quelles autres solutions existe-t-il si le centre est complet ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "想想今晚需要哪些帮助，包括交通、无障碍设施或家人同住的安排。请勿在此公开所在位置。",
+      "questions": ["在哪里能确认今晚还有哪些住处？", "如果第一个安置点已满还有什么选择？"]
     }
   }
 }
