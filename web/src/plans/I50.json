@@ -5,5 +5,17 @@
     "Where can I ask about temporary housing and the terms of my rental?",
     "How can I check what happens to belongings left behind?"
   ],
-  "followUp": { "if": "Is a building hazard keeping you out?", "issue": "I24" }
+  "followUp": {
+    "if": "Is a building hazard keeping you out?",
+    "issue": "I24"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Piensa en lo que necesitas esta noche, como transporte, un lugar accesible o espacio para tu familia. No publiques tu ubicación.",
+      "questions": [
+        "¿Dónde puedo confirmar si hay alojamiento disponible hoy?",
+        "¿Qué alternativas hay si el primer lugar está lleno?"
+      ]
+    }
+  }
 }
