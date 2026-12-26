@@ -5,5 +5,17 @@
     "How do local rules treat the reason for this visit?",
     "How can I ask for a clearer arrangement for future access?"
   ],
-  "followUp": { "if": "Is monitoring also a concern?", "issue": "I32" }
+  "followUp": {
+    "if": "Is monitoring also a concern?",
+    "issue": "I32"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota cada entrada, cuándo te avisaron y qué motivo dieron. Guarda los mensajes si es seguro.",
+      "questions": [
+        "¿Qué reglas locales se aplican a las visitas del propietario?",
+        "¿Cómo solicito que acuerden conmigo las próximas visitas?"
+      ]
+    }
+  }
 }
