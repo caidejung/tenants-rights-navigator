@@ -23,6 +23,10 @@
         "Quelles autorisations dois-je vérifier avant les travaux ?",
         "Comment clarifier le financement de cet aménagement ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "说明遇到的障碍、希望进行的改动以及是否涉及公共区域。",
+      "questions": ["施工前需要确认哪些许可？", "怎样确认无障碍改造费用由谁承担？"]
     }
   }
 }
