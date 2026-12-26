@@ -16,6 +16,13 @@
         "¿Cómo verifico quién está autorizado a recibir el alquiler?",
         "¿Cómo afecta la venta a mi contrato actual?"
       ]
+    },
+    "fr": {
+      "prepare": "Rassemblez les avis de vente et les nouvelles instructions de paiement. Vérifiez le destinataire avant tout transfert.",
+      "questions": [
+        "Comment confirmer qui peut recevoir mon loyer ?",
+        "Quelles conséquences la vente peut-elle avoir sur mon bail ?"
+      ]
     }
   }
 }
