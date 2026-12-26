@@ -16,6 +16,13 @@
         "¿Cómo distingue mi contrato entre visita y ocupante?",
         "¿Cómo solicito una estancia más larga?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez la durée prévue du séjour et la règle qui vous a été signalée. Gardez les renseignements sur vos proches privés.",
+      "questions": [
+        "Comment mon bail distingue-t-il une visite d’une installation ?",
+        "Comment demander une prolongation du séjour ?"
+      ]
     }
   }
 }
