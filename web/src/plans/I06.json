@@ -16,6 +16,13 @@
         "¿Cómo averiguo si comparto el medidor?",
         "¿A quién pido que revise una lectura incorrecta?"
       ]
+    },
+    "fr": {
+      "prepare": "Comparez les dates de facturation, les relevés du compteur et la consommation des mois précédents.",
+      "questions": [
+        "Comment vérifier si le compteur dessert plusieurs logements ?",
+        "À qui demander de revoir une facture anormale ?"
+      ]
     }
   }
 }
