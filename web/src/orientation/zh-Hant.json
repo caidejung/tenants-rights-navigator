@@ -1,0 +1,10 @@
+{
+  "title": "繁體中文",
+  "intro": "本簡介使用英文按鈕名稱。",
+  "fields": [
+    "在 Rental location 輸入郵遞區號，確認租屋所在地。請勿輸入完整地址。",
+    "在 Navigator 選擇租屋問題，查看諮詢時可以提出的問題。",
+    "如需緊急協助，請開啟 Urgent help。收到法院文件時，請儘快尋求法律協助。",
+    "需要口譯時，請說明所需語言，例如「I need a Mandarin interpreter, please.」或「I need a Cantonese interpreter, please.」"
+  ]
+}

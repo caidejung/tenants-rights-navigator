@@ -1,3 +1,4 @@
+import { Orientation } from "./Orientation"
 import { Sheets } from "./Sheets"
 import { useText, languages, type Language } from "./language"
 import { Printer } from "lucide-react"
@@ -141,6 +142,7 @@ export function Guide({ changeLanguage }: { changeLanguage: (lang: Language) => 
           </button>
         ))}
       </div>
+      <Orientation />
       <p className="controls">
         {t(
           "If you need shelter or received court papers, open Urgent help. Seek individual legal help promptly. This site cannot calculate your deadline or give personal legal advice.",

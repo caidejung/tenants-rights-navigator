@@ -1,0 +1,10 @@
+{
+  "title": "Tagalog",
+  "intro": "Maikling gabay gamit ang mga pangalan ng button sa Ingles.",
+  "fields": [
+    "Sa Rental location, ilagay ang ZIP code at kumpirmahin ang lugar ng inuupahan. Huwag ilagay ang buong tirahan.",
+    "Sa Navigator, piliin ang problema at basahin ang mga tanong.",
+    "Buksan ang Urgent help para sa agarang tulong. Kung may natanggap na dokumento mula sa korte, humingi agad ng legal na tulong.",
+    "Para sa tagapagsalin, sabihin ang “I need a Tagalog interpreter, please.”"
+  ]
+}

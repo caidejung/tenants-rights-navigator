@@ -687,3 +687,16 @@ nav {
     break-inside: avoid;
   }
 }
+.orientation details {
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+@media print {
+  .orientation:not(:has(details[open])),
+  .orientation details:not([open]) {
+    display: none;
+  }
+  .orientation details[open] {
+    display: block;
+  }
+}
