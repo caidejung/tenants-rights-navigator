@@ -5,5 +5,17 @@
     "Which local offices handle urgent utility assistance?",
     "What can I do if the account is in someone else’s name?"
   ],
-  "followUp": { "if": "Do you think the landlord interrupted service?", "issue": "I33" }
+  "followUp": {
+    "if": "Do you think the landlord interrupted service?",
+    "issue": "I33"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Identifica el servicio en riesgo y la fecha que figura en el aviso. Si no lo tienes, anota lo que te dijeron.",
+      "questions": [
+        "¿Dónde puedo pedir ayuda urgente para el recibo?",
+        "¿Qué opciones puedo consultar con la compañía antes del corte?"
+      ]
+    }
+  }
 }
