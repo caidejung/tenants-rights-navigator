@@ -23,6 +23,10 @@
         "Existe-t-il une aide urgente pour cette facture ?",
         "Quelles solutions puis-je demander au fournisseur avant la coupure ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "确认可能中断的服务和通知上的日期。如果只接到电话，请记下对方说了什么。",
+      "questions": ["哪里可以申请紧急水电费援助？", "停供前我可以和服务公司商量哪些办法？"]
     }
   }
 }
