@@ -5,5 +5,17 @@
     "Who can help check the reason for the interruption promptly?",
     "Where can I ask about restoring service while a dispute is unresolved?"
   ],
-  "followUp": { "if": "Did the supplier also send a payment warning?", "issue": "I07" }
+  "followUp": {
+    "if": "Did the supplier also send a payment warning?",
+    "issue": "I07"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Distingue lo que dijo el dueño de lo que confirmó la compañía. Anota cuándo se interrumpió el servicio.",
+      "questions": [
+        "¿A quién aviso para pedir una revisión urgente del corte?",
+        "¿Cómo solicito que se restablezca el servicio?"
+      ]
+    }
+  }
 }
