@@ -16,6 +16,13 @@
         "¿Qué permisos debo consultar antes de hacer la obra?",
         "¿Cómo puedo aclarar quién cubre los costos?"
       ]
+    },
+    "fr": {
+      "prepare": "Identifiez l’obstacle, les travaux envisagés et les espaces communs concernés.",
+      "questions": [
+        "Quelles autorisations dois-je vérifier avant les travaux ?",
+        "Comment clarifier le financement de cet aménagement ?"
+      ]
     }
   }
 }
