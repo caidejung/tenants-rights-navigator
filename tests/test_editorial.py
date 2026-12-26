@@ -257,3 +257,23 @@ def test_changed_dependency_does_not_restore_on_repeat_poll(db, client, desk):
     record(db, url, Snapshot("new", None))
     record(db, url, Snapshot("new", None))
     assert not client.get("/api/guidance").json()
+
+
+def test_audit_requires_global_reader_and_omits_private_content(db, desk):
+    from navigator.audit import report
+
+    draft(db, "test", 0, Guidance.model_validate(guide), "private note")
+    draft(
+        db,
+        "test",
+        1,
+        Guidance.model_validate(guide | {"statement": "private draft"}),
+        "private note",
+    )
+    with pytest.raises(PermissionError):
+        report(db, datetime.now(UTC))
+    desk("reader")
+    result = report(db, datetime.now(UTC))
+    assert result["revisions"][0]["changed_fields"] == ["statement"]
+    assert "private" not in str(result)
+    assert result["counts"] == {"verify": 1}
