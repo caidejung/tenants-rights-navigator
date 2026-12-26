@@ -43,3 +43,13 @@ A shared referral link identifies a particular listing and version. If the versi
 If you change issues or filter the results while the site checks for updates before printing, check the new selection and press **Print this summary** again.
 
 On a shared device, select **Clear my choices** when finished. This clears your selections, checklist, and reading settings. Your interface language stays selected until you reload. Close any documents you opened, and collect printouts. Clearing choices cannot remove downloads, browser history, saved copies, or details you submitted to another website.
+
+## Prepare for a conversation
+
+If a spelling suggestion appears, choose it to search again. Open a topic to see the preparation notes. In **Checklist**, mark any documents you already have. These suggestions are optional. The progress count covers the general call steps. No upload is needed.
+
+Select **Download my questions and document list** to save a text file with the selected topics, preparation prompts, questions, and blank document checklist. It works once the plan has loaded. The download omits your location, marked answers, and legal or referral results. Keep the file private and delete it from a shared device.
+
+With listings available, use **Compare** to view costs, languages, and access options. Only the selected versions that still match the current filters appear. Open the contact instructions for the service you prefer. Use **Clear comparison** to discard your list.
+
+In **Guide**, open a worksheet or quick guide before printing. Fill out worksheets privately on paper. The 10 additional language guides explain the English controls and provide interpreter request phrases. They do not translate every page. Request professional assistance for time-sensitive questions.

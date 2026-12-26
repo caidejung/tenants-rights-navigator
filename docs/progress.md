@@ -1,5 +1,18 @@
 # Development progress
 
+## Local release preparation
+
+Use [local release operations](local-release.md) for setup, API routes, and monitoring. The [tenant guide](tenant-guide.md) covers private downloads, optional checklists, and service comparisons. The [evidence map](traceability.md) links changes to requirements. This branch is a local development candidate.
+
+- The 2024 coverage report returned 51 state-level areas, 3,144 county equivalents and counties, 19,479 places, 0 published services, and 0 approved guidance records. All 51 research packets matched their archived HUD pages. The 123 selected URLs require direct review.
+- The 4 interface languages include document checklists for 56 topics. The guide adds 10 short language orientations, 11 English worksheets, a glossary, and privacy instructions. Independent language review remains open.
+- Local validation passed 99 backend tests at 0fc1b48, 155 Vitest tests, and 104 Chromium tests. The last frontend change was 622c9dc. The existing Starlette warning remains. Chromium and WebKit each passed 10 selected journey and privacy checks. Firefox could not open its temporary profile on either attempt.
+- Local release validation passed formatting, linting, type checks, schema drift detection, and compilation. At 4 concurrent workers and 20 requests per route, the measured local p95 times were 9.7 ms for issues, 87.1 ms for locations, 8.8 ms for the empty directory, 6.1 ms for empty guidance, 6.2 ms for sources, 264.5 ms for postal suggestions, and 208.4 ms for municipalities. Populated service performance and hosted latency remain unknown.
+- The workflow YAML and recovery script passed configuration and syntax checks. The Docker engine was offline. Restoration and hosted CI remain untested. License selection and deployment are deferred.
+
+The prior weighted estimate remains about 60% pending independent evaluation. Prioritize qualified pilot review and provider verification, independent accessibility and translation checks, testing with tenants, monitored updates, and recovery drills. Full municipal boundary history, partial service territories, and independently assessed ranking remain open.
+
+
 ## Multilingual preparation
 
 All 56 rental issues have preparation notes and questions for an adviser in English, Spanish, French, and Simplified Chinese. Category prompts remain a fallback for new topics. Some descriptions, external publications, and provider details remain in English.

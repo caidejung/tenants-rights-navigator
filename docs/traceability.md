@@ -184,3 +184,10 @@ Each journey has a browser check for at least part of its path. Later journeys o
 - R06 and J08 use [overlapping issues](../web/e2e/overlap.spec.ts) to exercise library additions, reopening an existing issue, combining related suggestions, moving keyboard focus, and removing an issue. The checks use local test inputs.
 
 For R04 and J05, [preparation tests](../web/src/Preparation.test.ts) check language coverage, distinct questions, and topic links. [Browser tests](../web/e2e/language.spec.ts) select every issue in Spanish, French, and Simplified Chinese and compare the visible preparation and adviser questions with the corresponding plan. Legal explanations require separate review.
+
+## Local release evidence
+
+- R02, R04, R06, R35, and R36 use [language journeys](../web/e2e/language.spec.ts), [document choices](../web/src/records.test.ts), and [offline download checks](../web/e2e/privacy.spec.ts). Exercise J05 without entering an address.
+- R14, R18, R23, and R29 use [directory checks](../web/e2e/directory.spec.ts) for exact versions, matching filters, and withdrawals. Review J24 with a replacement version.
+- R28, R30, R40, and R41 use [review tests](../tests/test_editorial.py), [research reconciliation](../tests/test_leads.py), and [API checks](../tests/test_api.py). Test staff access and investigate reported items before publication.
+- R42 and R43 use [edition comparison](../tests/test_areas.py) and [national reconciliation](../tests/test_nationwide.py). Compare public coverage separately.

@@ -52,3 +52,5 @@ To follow a tenant's experience, start with J04 in the journeys. A former tenant
 ![Navigator with a heating problem selected, location still optional, and shortcuts to questions, contacts, citations, and the checklist](docs/navigator.png)
 
 Run `make release-check` after loading the database. Read the [development and recovery guide](docs/development.md), [contribution process](CONTRIBUTING.md), [conduct policy](CODE_OF_CONDUCT.md), [security policy](SECURITY.md), and [release history](CHANGELOG.md). Public participation and licensing decisions remain with the owner.
+
+See [local release operations and API routes](docs/local-release.md) for coverage reports, service readiness, monitoring, and outstanding release gates.
