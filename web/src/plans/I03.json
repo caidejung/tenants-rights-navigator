@@ -23,6 +23,10 @@
         "Comment obtenir le détail de ma dette locative ?",
         "Qui peut examiner un échéancier avant que je le signe ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "列出尚未付清的月份、已付的部分款项和有异议的收费。",
+      "questions": ["怎样核对欠租明细？", "签署分期付款协议前可以请谁帮忙查看？"]
     }
   }
 }
