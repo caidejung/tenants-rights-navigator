@@ -17,3 +17,11 @@ test("R06 carries both issues to help and lets either be removed", async ({ page
     .click()
   await expect(page.getByLabel("Rental issue")).toHaveValue("I43")
 })
+
+test("related concerns extend the plan without replacing its starting issue", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.locator(".related button").first().click()
+  await expect(page.locator(".topic-plan")).toHaveCount(2)
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
+})

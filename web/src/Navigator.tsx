@@ -56,8 +56,8 @@ export function Navigator({ choices }: { choices: Choices }) {
                 {topic.related
                   .filter((id) => !selected.includes(id))
                   .map((id) => (
-                    <button className="text-link" key={id} onClick={() => choices.setIssue(id)}>
-                      {topics.data?.find((t) => t.code === id)?.title} →
+                    <button className="text-link" key={id} onClick={() => choices.add(id)}>
+                      {t("Add another issue")} · {topics.data?.find((t) => t.code === id)?.title}
                     </button>
                   ))}
               </div>
