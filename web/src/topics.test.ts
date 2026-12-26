@@ -32,3 +32,21 @@ it("matches aliases across languages while preserving topic identity", () => {
   for (const query of ["sin calefaccion", "no heat", "暖气", "froid"])
     expect(findTopics([topic], query)).toEqual([topic])
 })
+
+it("finds everyday Spanish phrases even with the English interface", () => {
+  const catalog = Object.keys(names).map((code) =>
+    localTopic(
+      { code, title: code, description: "", terms: [], group: "", related: [], example: "" },
+      "en",
+    ),
+  )
+  for (const [query, code] of [
+    ["no puedo pagar la renta", "I02"],
+    ["huele a humedad", "I22"],
+    ["el dueño me cortó la luz", "I33"],
+    ["necesito letra grande", "I42"],
+    ["intérprete para la audiencia", "I55"],
+  ]) {
+    expect(findTopics(catalog, query)[0]?.code).toBe(code)
+  }
+})
