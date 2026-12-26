@@ -16,6 +16,13 @@
         "¿Cómo afecta mi contrato a esta subida?",
         "¿Dónde consulto los límites locales?"
       ]
+    },
+    "fr": {
+      "prepare": "Comparez le nouveau montant, la date prévue et les services compris avec votre dernier avis de loyer.",
+      "questions": [
+        "Comment vérifier si la hausse respecte mon bail ?",
+        "Où consulter les limites éventuelles dans ma commune ?"
+      ]
     }
   }
 }
