@@ -23,7 +23,9 @@ test("J04 corrects the rental area without losing the deposit topic", async ({ p
 
 test("J05 browses and follows a topic without a location", async ({ page }) => {
   await page.goto("/#issues")
+  await expect(page.getByRole("status")).toContainText("issues found")
   await page.getByRole("searchbox").fill("deposit refund")
+  await expect(page.getByRole("status")).toHaveText("1 issue found")
   await page.getByText("I haven't received my deposit").click()
   await page.getByText("Explore this issue").click()
   await expect(page.locator(".context")).toContainText("No location selected")

@@ -81,7 +81,7 @@ export function AreaSearch({
           aria-describedby="place-help"
         />
       </label>
-      <p role="status" id="place-help">
+      <p role="status" aria-label={t("City or county name")} id="place-help">
         {phrase.length < 2
           ? t(
               "Use at least 2 letters. Add the state to narrow results. Leave out your street address.",

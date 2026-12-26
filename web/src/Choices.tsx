@@ -169,6 +169,22 @@ function AreaFields({
             ))}
         </select>
       </label>
+      <div className="area-preview" role="status" aria-atomic="true">
+        {state && (
+          <>
+            {t("Rental location")} —{" "}
+            <span lang="en">
+              {[
+                selected?.name,
+                areas.find((a) => a.code === county)?.name,
+                areas.find((a) => a.code === state)?.name,
+              ]
+                .filter(Boolean)
+                .join(", ")}
+            </span>
+          </>
+        )}
+      </div>
       <p className="small">
         {t("Locations use the")} {choices.places.data?.edition}{" "}
         {t(
@@ -241,6 +257,9 @@ export function IssueChoice({ choices }: { choices: Choices }) {
       {topics.data ? (
         <span className="select-icon">
           <ClipboardList aria-hidden="true" />
+          <span className="issue-value" aria-hidden="true">
+            {choices.topic?.title ?? t("Choose an issue")}
+          </span>
           <select
             id="rental-issue"
             value={issue}

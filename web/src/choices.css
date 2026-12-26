@@ -6,7 +6,7 @@
   font-weight: 620;
 }
 .choice > button,
-.select-icon select {
+.issue-value {
   min-height: max(56px, 2.2rem);
   width: 100%;
   background: white;
@@ -27,7 +27,7 @@
   flex: 1;
 }
 .choice > button:hover,
-.select-icon select:hover {
+.select-icon:hover .issue-value {
   border-color: var(--teal);
   box-shadow: 0 0 0 1px var(--teal);
 }
@@ -44,9 +44,29 @@
   min-width: 0;
 }
 .select-icon select {
-  appearance: none;
-  padding: 0 40px 0 46px;
-  text-overflow: ellipsis;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.issue-value {
+  display: flex;
+  align-items: center;
+  padding: 10px 40px 10px 46px;
+  overflow-wrap: anywhere;
+}
+.select-icon:focus-within .issue-value {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+.area-preview:empty {
+  display: none;
+}
+.area-preview {
+  overflow-wrap: anywhere;
+  font-weight: 600;
 }
 .select-icon svg {
   position: absolute;

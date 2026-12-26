@@ -236,7 +236,9 @@ test("J17 Recover from an unmatched county name by keyboard during accommodation
   await page.getByText("Find a city or county by name").press("Enter")
   await page.keyboard.press("Tab")
   await page.keyboard.type("ZZZmissing")
-  await expect(page.getByRole("dialog").getByRole("status")).toContainText("No matches")
+  await expect(
+    page.getByRole("dialog").getByRole("status", { name: "City or county name" }),
+  ).toContainText("No matches")
   await page.keyboard.press("Tab")
   await page.keyboard.press("Escape")
   await expect(trigger).toBeFocused()

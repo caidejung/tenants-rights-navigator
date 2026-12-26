@@ -90,3 +90,42 @@ for (const [lang, title, lookup] of [
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   })
 }
+
+for (const language of ["en", "es", "fr", "zh-Hans"]) {
+  test("R33 enlarged selections remain readable in " + language, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 760 })
+    await page.goto("/")
+    await page.locator(".language select").selectOption(language)
+    await page.addStyleTag({
+      content:
+        ":root{font-size:200%!important} *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}",
+    })
+    const topic = page.locator("#rental-issue")
+    await topic.selectOption("I17")
+    const label = page.locator(".issue-value")
+    await expect(label).toHaveText(await topic.locator("option:checked").innerText())
+    await topic.focus()
+    await expect(topic).toBeFocused()
+    expect(
+      await label.evaluate(
+        (el) => el.scrollHeight <= el.clientHeight && el.scrollWidth <= el.clientWidth,
+      ),
+    ).toBe(true)
+    await page.locator(".choice button").click()
+    const lists = page.locator("dialog select")
+    await lists.first().selectOption("36")
+    await expect(lists).toHaveCount(3)
+    await lists.nth(1).selectOption("3651000")
+    await lists.last().selectOption("36061")
+    const preview = page.locator(".area-preview")
+    await expect(preview).toContainText("New York County")
+    await lists.first().selectOption("34")
+    await expect(preview).toHaveText(/New Jersey$/)
+    await expect(preview).not.toContainText("New York")
+    expect(await page.locator("dialog").evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(
+      true,
+    )
+    await page.keyboard.press("Escape")
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  })
+}
