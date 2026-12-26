@@ -41,3 +41,9 @@ The worker rejects redirects and uses 12-second socket timeouts. It caps a docum
 5. When adding a source, confirm the official destination, issuer, pinpoint, issue codes, and scope. Add an index entry and tests, check the response manually, run a baseline, and review failures. A new monitor must never accept arbitrary tenant or staff URLs.
 
 The Sources view refreshes its metadata every 15 minutes and when the tab becomes visible. Public guidance and referrals have separate refresh and expiry checks. An offline page or printed copy may outlive a correction.
+
+## Locate affected drafts and publications
+
+Use `.venv/bin/python -m navigator.audit` with global reader permission after each scan. Review evidence_alerts alongside the public source report. Each finding identifies the current version, risk, and citation position starting at 1. Use the [review desk](review-desk.md) to inspect the exact source. Invalid submissions require inspection of the whole version. Withdrawn and disputed versions stay in history.
+
+An unavailable check and an earlier source change can both require attention. A later successful scan cannot clear the change without fresh evidence. Check dates on manual citations even when the monitor has no entry. An empty alert list does not establish accuracy or replace editorial review.

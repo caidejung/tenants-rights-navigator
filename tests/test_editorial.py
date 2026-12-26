@@ -384,3 +384,49 @@ def test_restricted_service_rechecks_intersection(client, db, desk):
     db.delete(part)
     db.flush()
     assert client.get("/api/resources").json() == []
+
+
+def test_alerts_identify_each_affected_citation_without_private_links(db, desk):
+    from test_content import source
+
+    from navigator.audit import report
+    from navigator.monitor import Snapshot, record
+    from navigator.references import INDEX
+
+    url = INDEX[0].url.split("#")[0]
+    item = Guidance.model_validate(guide | dict(sources=[source, source | dict(url=INDEX[0].url)]))
+    draft(db, "test", 0, item, "private")
+    desk("reader")
+
+    def alerts():
+        return report(db, datetime.now(UTC))["evidence_alerts"]
+
+    assert alerts() == [
+        dict(
+            kind="guidance",
+            key="test",
+            version=1,
+            citation=2,
+            risk="ordinary",
+            reason="missing_baseline",
+        )
+    ]
+    record(db, url, Snapshot("first", None))
+    assert alerts() == []
+    record(db, url, Snapshot("next", None))
+    record(db, url, None)
+    assert {row["reason"] for row in alerts()} == {"changed_since_retrieval", "unavailable"}
+    record(db, url, Snapshot("next", None))
+    assert [row["reason"] for row in alerts()] == ["changed_since_retrieval"]
+    assert "https" not in str(alerts())
+    desk("author")
+    draft(db, "test", 1, Guidance.model_validate(guide), "replacement")
+    desk("reader")
+    assert alerts() == []
+    future = report(db, datetime.now(UTC) + timedelta(days=2))
+    assert future["counts"] == {"blocked": 1}
+    assert future["evidence_alerts"][0]["reason"] == "outside_review_window"
+    desk("duty")
+    decide(db, "guidance", "test", 2, "withdraw", "closed")
+    desk("reader")
+    assert report(db, datetime.now(UTC) + timedelta(days=2))["evidence_alerts"] == []

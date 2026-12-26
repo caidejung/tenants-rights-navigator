@@ -10,6 +10,8 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from .db import engine
+from .dependencies import observations, source_findings
+from .editorial import decode
 from .models import Edition, Program, Signal
 from .queue import register
 from .staff import require
@@ -26,6 +28,16 @@ def report(db: Session, now: datetime, days: int = 7) -> dict[str, Any]:
         duplicates[signature].append(item.key)
     upcoming = []
     revisions = []
+    checks = observations(db, now)
+    affected = []
+    heads = {
+        (row.kind, row.key, row.version): row
+        for row in db.scalars(
+            select(Edition)
+            .distinct(Edition.kind, Edition.key)
+            .order_by(Edition.kind, Edition.key, Edition.version.desc())
+        )
+    }
     for due, kind, key, version, status in workload:
         if (
             due
@@ -33,9 +45,28 @@ def report(db: Session, now: datetime, days: int = 7) -> dict[str, Any]:
             and now < datetime.fromisoformat(due) <= now + timedelta(days=days)
         ):
             upcoming.append(dict(kind=kind, key=key, version=version, due=due))
+        after = heads.get((kind, key, version))
+        if after and status not in ("withdrawn", "disputed"):
+            try:
+                content = decode.validate_python(after.payload)
+            except ValueError:
+                affected.append(
+                    dict(kind=kind, key=key, version=version, reason="invalid_submission")
+                )
+            else:
+                for citation, reason in source_findings(content, checks, now):
+                    affected.append(
+                        dict(
+                            kind=kind,
+                            key=key,
+                            version=version,
+                            citation=citation,
+                            reason=reason,
+                            risk=content.risk,
+                        )
+                    )
         if version > 1:
             before = db.get(Edition, (kind, key, version - 1))
-            after = db.get(Edition, (kind, key, version))
             if before and after:
                 fields = sorted(
                     k
@@ -49,6 +80,7 @@ def report(db: Session, now: datetime, days: int = 7) -> dict[str, Any]:
         due_soon=upcoming,
         possible_duplicates=[keys for keys in duplicates.values() if len(keys) > 1],
         revisions=revisions,
+        evidence_alerts=affected,
         open_reports=db.scalar(
             select(func.count()).select_from(Signal).where(Signal.resolved.is_(None))
         ),
