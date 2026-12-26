@@ -5,5 +5,17 @@
     "How can I clarify which rule the landlord means?",
     "What response options and time limits should I check promptly?"
   ],
-  "followUp": { "if": "Does the complaint ask you to leave?", "issue": "I48" }
+  "followUp": {
+    "if": "Does the complaint ask you to leave?",
+    "issue": "I48"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota la regla que mencionaron, los hechos y las fechas. Guarda el aviso tal como llegó.",
+      "questions": [
+        "¿Cómo aclaro qué conducta me atribuyen?",
+        "¿Hay algún plazo para contestar o corregir el problema?"
+      ]
+    }
+  }
 }
