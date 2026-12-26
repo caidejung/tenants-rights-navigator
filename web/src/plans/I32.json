@@ -16,6 +16,13 @@
         "¿Quién puede orientarme sobre la privacidad en esa zona?",
         "¿Cómo explico lo observado sin manipular el dispositivo?"
       ]
+    },
+    "fr": {
+      "prepare": "Décrivez le dispositif et la zone observée sans y toucher. Utilisez un moyen de communication privé si possible.",
+      "questions": [
+        "Qui peut m’expliquer les règles de confidentialité dans cet espace ?",
+        "Comment signaler ce que j’ai vu sans me mettre en danger ?"
+      ]
     }
   }
 }
