@@ -23,6 +23,10 @@
         "Qui peut m’expliquer les règles de confidentialité dans cet espace ?",
         "Comment signaler ce que j’ai vu sans me mettre en danger ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "在安全的情况下描述看到的设备和它朝向的区域。尽量使用私人渠道咨询。",
+      "questions": ["谁能解释这一区域的隐私规定？", "不触碰设备的情况下怎样反映问题？"]
     }
   }
 }
