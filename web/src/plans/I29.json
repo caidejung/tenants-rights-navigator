@@ -5,5 +5,17 @@
     "What should I check before agreeing to a charge?",
     "How can I request repayment for work I already paid for?"
   ],
-  "followUp": { "if": "Was the amount taken from a deposit?", "issue": "I18" }
+  "followUp": {
+    "if": "Was the amount taken from a deposit?",
+    "issue": "I18"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Compara el presupuesto, la autorización del trabajo y la factura final. Marca los conceptos dudosos.",
+      "questions": [
+        "¿Cómo se determina quién debe pagar la reparación?",
+        "¿Qué conviene aclarar antes de contratar a alguien?"
+      ]
+    }
+  }
 }
