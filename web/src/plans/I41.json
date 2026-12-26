@@ -23,6 +23,10 @@
         "Comment expliquer mon besoin d’un animal d’assistance ?",
         "Que faire si on me facture des frais pour un animal de compagnie ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "找出关于饲养动物的规定和管理方对申请的答复。请保护个人医疗信息。",
+      "questions": ["怎样说明我对辅助动物的需要？", "如果被要求缴纳宠物费可以怎么办？"]
     }
   }
 }
