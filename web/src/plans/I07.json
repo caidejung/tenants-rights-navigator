@@ -16,6 +16,13 @@
         "¿Dónde puedo pedir ayuda urgente para el recibo?",
         "¿Qué opciones puedo consultar con la compañía antes del corte?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez le service menacé de coupure et la date indiquée. Si vous avez reçu un appel, notez ce qui a été annoncé.",
+      "questions": [
+        "Existe-t-il une aide urgente pour cette facture ?",
+        "Quelles solutions puis-je demander au fournisseur avant la coupure ?"
+      ]
     }
   }
 }
