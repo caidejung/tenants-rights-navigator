@@ -23,6 +23,10 @@
         "Comment confirmer qui peut recevoir mon loyer ?",
         "Quelles conséquences la vente peut-elle avoir sur mon bail ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "整理售房通知和新的付款要求。汇款前请先核实收款方身份。",
+      "questions": ["怎样确认谁有权收取房租？", "出售房屋会怎样影响现有租约？"]
     }
   }
 }
