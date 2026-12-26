@@ -5,5 +5,17 @@
     "Who can help me understand privacy rules for this space?",
     "How can I raise a concern without exposing private images?"
   ],
-  "followUp": { "if": "Are you also concerned about entry into the home?", "issue": "I30" }
+  "followUp": {
+    "if": "Are you also concerned about entry into the home?",
+    "issue": "I30"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Describe desde un sitio seguro el dispositivo que viste y la zona a la que apunta. Usa un canal privado para pedir ayuda.",
+      "questions": [
+        "¿Quién puede orientarme sobre la privacidad en esa zona?",
+        "¿Cómo explico lo observado sin manipular el dispositivo?"
+      ]
+    }
+  }
 }
