@@ -5,5 +5,17 @@
     "How do I confirm which response procedure and time limit apply?",
     "How can I check that a response was received?"
   ],
-  "followUp": { "if": "Do you need help participating in court?", "issue": "I55" }
+  "followUp": {
+    "if": "Do you need help participating in court?",
+    "issue": "I55"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Identifica qué te piden y qué puntos disputas. Ten a mano los documentos del caso para pedir orientación pronto.",
+      "questions": [
+        "¿Dónde verifico cómo y cuándo presentar mi respuesta?",
+        "¿Cómo confirmo que el tribunal la recibió?"
+      ]
+    }
+  }
 }
