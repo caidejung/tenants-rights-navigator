@@ -176,3 +176,9 @@ Each journey has a browser check for at least part of its path. Later journeys o
 | J03, J04, J13, J25, R03, R07–R12, R38, R43 | [Postal relationships](../tests/test_postal.py) and [location journeys](../web/e2e/location.spec.ts) check leading zeros, cross-state results, explicit selection, state-only fallback, name search, private input, and manual recovery. | Verify future geographic editions and investigate unresolved locations. ZIP suggestions cannot establish legal coverage. |
 | J01, J05, J18, J19, R02, R18, R22, R31–R35 | [Topic checks](../web/src/topics.test.ts), [language journeys](../web/e2e/language.spec.ts), and [mobile checks](../web/e2e/access.spec.ts) cover catalog translations, local search, independent filters, focus, narrow views, and urgent access after network failure. | Review translations with speakers of each language and exercise complete tasks with assistive technology. |
 | J09, J12, J16, J17, R04–R06, R36–R39 | [Plan and checklist checks](../web/e2e/language.spec.ts) exercise jump targets, temporary selections, printing, and clearing across routes. | Check physical printouts and shared-device workflows with tenants. |
+
+## Multiple issues and language access
+
+- R02 and J05 use [catalog search checks](../web/src/topics.test.ts) for everyday phrases in Spanish, French, and Simplified Chinese with the English interface. [Ranking checks](../web/src/filter.test.ts) cover exact aliases, partial titles, and descriptions. These editorial examples do not establish R22 performance on independently reviewed referral searches.
+- R03 and J04 use [topic replacement](../web/e2e/journeys.spec.ts) to check that changing the primary issue preserves the rental location.
+- R06 and J08 use [overlapping issues](../web/e2e/overlap.spec.ts) to exercise library additions, reopening an existing issue, combining related suggestions, moving keyboard focus, and removing an issue. The checks use local test inputs.
