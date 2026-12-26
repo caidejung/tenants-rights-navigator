@@ -12,10 +12,13 @@ Use `.venv/bin/python -m navigator.desk ACTION KIND KEY VERSION`. KIND is guidan
 | --- | --- | --- |
 | draft | author | Append a JSON file path and reason. Use version 0 for a new item. A correction immediately hides the prior version. |
 | show | reader | Inspect the exact submitted text, sources, scope, and history. Omit the reason. |
+| compare | reader | Add `--baseline VERSION` to compare an earlier submission with the selected version. |
 | verify | legal or provider | Check the evidence independently. Add a time-zone-aware ISO timestamp with `--due` inside all applicable limits. |
 | approve | editor | Confirm qualifications, exceptions, contact safety, accessibility, and the public wording. |
 | publish | publisher | Check the approved version, then inspect the public response and its alternatives. |
 | dispute or withdraw | duty | Suppress the version. Restoration requires a fresh draft and all reviews. |
+
+Before verifying a correction, inspect changes to scope, citations, and eligibility. The comparison requires access to both versions. List positions start at 0, so reordering entries may display several changes. A missing before or after field indicates an addition or removal. Use show to review both decision histories, even when the content is identical. Keep comparison output private.
 
 Use the [content definitions](../navigator/content.py) for input fields. Program drafts include a complete intake snapshot in entry. The key and operator must match private intake. Compare all other fields to primary evidence, including changes from intake. Guidance covers 1 issue and 1 scope per statement. Only use current general material. Omit individual deadlines, historical interpretation, unresolved conflicts, partial service territories, and services whose access varies by route.
 

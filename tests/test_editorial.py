@@ -277,3 +277,45 @@ def test_audit_requires_global_reader_and_omits_private_content(db, desk):
     assert result["revisions"][0]["changed_fields"] == ["statement"]
     assert "private" not in str(result)
     assert result["counts"] == {"verify": 1}
+
+
+def test_revision_comparison(db, desk, capsys):
+    import argparse
+    import json
+
+    from navigator.desk import run
+
+    draft(db, "test", 0, Guidance.model_validate(guide), "original")
+    revised = guide | dict(area="11", sources=[guide["sources"][0] | {"pinpoint": "updated"}])
+    draft(db, "test", 1, Guidance.model_validate(revised), "correction")
+    args = argparse.Namespace(action="compare", kind="guidance", key="test", version=2, baseline=1)
+    desk("legal")
+    db.add(
+        Permission(
+            login="legal", role="reader", scope="US", expires=datetime.now(UTC) + timedelta(days=1)
+        )
+    )
+    with pytest.raises(PermissionError):
+        run(db, args)
+    assert not capsys.readouterr().out
+    desk("reader")
+    run(db, args)
+    report = json.loads(capsys.readouterr().out)
+    assert report["changes"] == [
+        {"path": "/area", "before": "US", "after": "11"},
+        {"path": "/sources/0/pinpoint", "before": "TEST", "after": "updated"},
+    ]
+    assert report["rationale"] == "correction"
+    args.baseline = 2
+    with pytest.raises(ValueError):
+        run(db, args)
+
+
+def test_revision_distinguishes_missing_and_null():
+    from navigator.desk import changes
+
+    assert changes({"old": None, "sources": [1]}, {"new": None, "sources": []}) == [
+        {"path": "/new", "after": None},
+        {"path": "/old", "before": None},
+        {"path": "/sources/0", "before": 1},
+    ]
