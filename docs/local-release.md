@@ -2,7 +2,9 @@
 
 Run [setup](development.md) and `make load` against a dedicated local PostgreSQL database. Run `make release-check` to lint, type-check, test, build, and exercise a temporary loopback preview. The preview sends 20 requests per route with 4 workers and reports the nearest-rank 95th percentile in milliseconds. It checks privacy headers and matching geographic editions. No external traffic or tenant inputs are necessary for this exercise.
 
-For browser checks, start `make api` and `make web` separately. From web, install the browser engines with `npx playwright install chromium firefox webkit`. From the root, use `make e2e` for Chromium and `make engines` for selected tasks on all engines. Use [recovery checks](development.md) with an isolated Compose instance before any publication decision.
+For browser checks, start `make api` and `make web` separately. From web, install the browser engines with `npx playwright install chromium firefox webkit`. From the root, use `make e2e` for Chromium against the development servers. Avoid editing files during the run because automatic reloads can reset selections and focus.
+
+Run `make engines` against the loaded local database for journey, privacy, and source checks in Chromium, Firefox, and WebKit. This command builds the site, runs the release probes, and launches browser tests against a temporary loopback preview with the compiled site's security headers. It needs no separate web or API process. On macOS, it creates a disposable browser home so Firefox can initialize without an existing profile. Use [recovery checks](development.md) with an isolated Compose instance before any publication decision.
 
 ## Public API
 

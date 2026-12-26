@@ -1,16 +1,53 @@
 """Run a disposable loopback preview against a prepared local database."""
 
+import argparse
 import json
 import math
+import os
 import socket
 import subprocess
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.request import urlopen
 
 
+def browser_checks(port: int) -> None:
+    with TemporaryDirectory(prefix="tenant-browser-") as profile:
+        env = dict(os.environ, TRN_PREVIEW_PORT=str(port))
+        if sys.platform == "darwin":
+            # Firefox needs a profile root even when Playwright supplies a disposable profile.
+            env.setdefault(
+                "PLAYWRIGHT_BROWSERS_PATH", str(Path.home() / "Library/Caches/ms-playwright")
+            )
+            env.update(HOME=profile, CFFIXED_USER_HOME=profile)
+            # Pre-create Downloads before macOS can assign a deletion-protected home folder.
+            (Path(profile) / "Downloads").mkdir(mode=0o700)
+            (Path(profile) / "Library/Application Support/Firefox/Profiles").mkdir(parents=True)
+        subprocess.run(
+            [
+                "npm",
+                "run",
+                "e2e",
+                "--prefix",
+                "web",
+                "--",
+                "--browser=all",
+                "journeys.spec.ts",
+                "privacy.spec.ts",
+                "sources.spec.ts",
+            ],
+            env=env,
+            check=True,
+        )
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--browsers", action="store_true")
+    args = parser.parse_args()
     with socket.socket() as listener:
         listener.bind(("127.0.0.1", 0))
         listener.listen()
@@ -64,6 +101,8 @@ def main() -> None:
                         readings.append(elapsed)
                     p95 = sorted(readings)[math.ceil(len(readings) * 0.95) - 1]
                     print(path, len(readings), "requests, p95", round(p95, 1), "ms")
+            if args.browsers:
+                browser_checks(port)
         finally:
             server.terminate()
             server.wait(timeout=15)

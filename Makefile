@@ -57,7 +57,8 @@ release-check: check
 
 .PHONY: engines
 engines:
-	npm run e2e --prefix web -- --browser=all journeys.spec.ts privacy.spec.ts
+	npm run build --prefix web
+	$(PY)/python tools/release_check.py --browsers
 
 .PHONY: recovery-check
 recovery-check:
