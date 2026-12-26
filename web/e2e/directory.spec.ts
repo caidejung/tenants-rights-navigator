@@ -245,3 +245,12 @@ test("clearing restrictive filters keeps the rental issue and service area", asy
   await expect(page.getByLabel("Rental issue")).toHaveValue("I17")
   await expect(location).toContainText("New Jersey")
 })
+
+test("the directory returns to the selected plan even without local services", async ({ page }) => {
+  await page.route("**/api/resources", (r) => r.fulfill({ json: [] }))
+  await page.goto("/#resources")
+  await page.getByLabel("Rental issue").selectOption("I17")
+  await page.getByLabel("Add another issue").selectOption("I19")
+  await page.getByRole("link", { name: /My questions/ }).click()
+  await expect(page.locator(".topic-plan")).toHaveCount(2)
+})

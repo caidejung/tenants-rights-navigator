@@ -107,6 +107,11 @@ export function Directory({ choices }: { choices: Choices }) {
         )}
       </div>
       <MoreIssues choices={choices} />
+      {choices.issue && (
+        <a className="text-link controls" href="#navigator">
+          {t("Open the navigator")} · {t("My questions")} →
+        </a>
+      )}
       {choices.locality && available.some((r) => r.office) && (
         <label className="browse-all controls">
           <input
