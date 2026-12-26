@@ -5,5 +5,17 @@
     "Which parts of this decision call for immediate action?",
     "What review options and time limits should I discuss with a lawyer?"
   ],
-  "followUp": { "if": "Do you need somewhere else to stay?", "issue": "I50" }
+  "followUp": {
+    "if": "Do you need somewhere else to stay?",
+    "issue": "I50"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Guarda la decisión completa y anota cuándo la recibiste. Consulta pronto las fechas con alguien que pueda revisar el documento.",
+      "questions": [
+        "¿Qué partes de la decisión requieren que haga algo?",
+        "¿Cómo verifico las opciones de revisión y sus plazos?"
+      ]
+    }
+  }
 }
