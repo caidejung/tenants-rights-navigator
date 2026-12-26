@@ -797,5 +797,10 @@
   ],
   "Previous places": ["Lugares anteriores", "Lieux précédents", "上一组地点"],
   "Next places": ["Lugares siguientes", "Lieux suivants", "下一组地点"],
-  "Results": ["Resultados", "Résultats", "结果"]
+  "Results": ["Resultados", "Résultats", "结果"],
+  "Guidance still unverified for this issue": [
+    "Orientación aún sin verificar para este tema",
+    "Informations restant à vérifier pour ce sujet",
+    "这一问题仍缺少以下层级的已核实指引"
+  ]
 }

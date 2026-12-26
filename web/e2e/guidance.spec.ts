@@ -45,3 +45,37 @@ test("T10 keeps broader material while switching locations and suppresses retrac
   await expect(explanations).toHaveCount(0)
   await expect(page.getByText(/haven’t verified local/)).toBeVisible()
 })
+
+test("city evidence cannot hide a missing county or state review", async ({ page }) => {
+  await page.route("**/api/guidance", (r) =>
+    r.fulfill({
+      json: [
+        {
+          key: "test",
+          edition: "2024",
+          area: "3651000",
+          issue: "I17",
+          statement: "TEST",
+          conditions: "TEST",
+          exceptions: "TEST",
+          next_step: "TEST",
+          sources: [],
+          checked_at: "2020-01-01",
+          effective: "2020-01-01",
+          sunset: null,
+          expires_at: "2099-01-01",
+        },
+      ],
+    }),
+  )
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I17")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByLabel("State or district").selectOption("36")
+  await page.getByLabel("City or place").selectOption("3651000")
+  await page.getByLabel("County or equivalent").selectOption("36061")
+  await page.getByText("Apply location").click()
+  const gap = page.getByText(/Guidance still unverified/)
+  await expect(gap).toContainText("Federal · State or district · County or equivalent")
+  await expect(gap).not.toContainText("City or place")
+})

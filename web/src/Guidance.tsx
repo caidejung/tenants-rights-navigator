@@ -32,6 +32,12 @@ export function Guidance({
     Date.now(),
     choices.city,
   )
+  const missing = [
+    ["US", t("Federal")],
+    [state, t("State or district")],
+    [county, t("County or equivalent")],
+    [choices.city, t("City or place")],
+  ].filter(([code]) => code && !rows.some((row) => row.area === code))
   return (
     <>
       {rows.map((r) => {
@@ -73,7 +79,14 @@ export function Guidance({
           </article>
         )
       })}
-      {!rows.some((r) => r.area === (choices.city || county || state || "US")) && (
+      {rows.length > 0 && missing.length > 0 && (
+        <p>
+          {t("Guidance still unverified for this issue")} —{" "}
+          {missing.map(([, label]) => label).join(" · ")}.{" "}
+          {t("This gap doesn’t tell you what protections apply.")}
+        </p>
+      )}
+      {rows.length === 0 && (
         <p>
           {location
             ? t("We haven’t verified local legal guidance for this issue.")
