@@ -23,6 +23,10 @@
         "Qui peut rechercher la cause de cette humidité ?",
         "Comment montrer que la moisissure revient ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下霉斑、异味和潮湿的位置，以及清理或维修后是否再次出现。",
+      "questions": ["谁能检查房屋潮湿的原因？", "如何记录霉斑反复出现的情况？"]
     }
   }
 }
