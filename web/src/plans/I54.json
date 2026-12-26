@@ -5,5 +5,17 @@
     "What information should I organize for this hearing?",
     "Who can help if I cannot attend as scheduled or my connection fails?"
   ],
-  "followUp": { "if": "Do you need interpretation or another way to participate?", "issue": "I55" }
+  "followUp": {
+    "if": "Do you need interpretation or another way to participate?",
+    "issue": "I55"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Localiza la fecha, la hora y la forma de asistir. Ordena tus documentos según los hechos que quieras explicar.",
+      "questions": [
+        "¿Cómo confirmo si la audiencia es presencial o virtual?",
+        "¿Qué procedimiento debo seguir para presentar documentos?"
+      ]
+    }
+  }
 }
