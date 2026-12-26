@@ -25,3 +25,15 @@ test("related concerns extend the plan without replacing its starting issue", as
   await expect(page.locator(".topic-plan")).toHaveCount(2)
   await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
 })
+
+test("additional concerns also contribute suggestions without duplicates", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  const related = page.locator(".related button")
+  await expect(related.first()).toBeVisible()
+  const count = await related.count()
+  await page.getByLabel("Add another issue").selectOption("I17")
+  const labels = await related.allTextContents()
+  expect(labels.length).toBeGreaterThan(count)
+  expect(new Set(labels).size).toBe(labels.length)
+})

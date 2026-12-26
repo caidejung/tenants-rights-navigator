@@ -13,6 +13,11 @@ import { NationalLinks } from "./ui"
 export function Navigator({ choices }: { choices: Choices }) {
   const { t, lang } = useText()
   const { topic, topics, location, selected } = choices
+  const related = new Set(
+    topics.data?.filter((item) => selected.includes(item.code)).flatMap((item) => item.related),
+  )
+  const suggestions =
+    topics.data?.filter((item) => related.has(item.code) && !selected.includes(item.code)) ?? []
   const feed = usePublication("guidance")
   return (
     <div className="wrap page">
@@ -51,16 +56,18 @@ export function Navigator({ choices }: { choices: Choices }) {
                 )
               })}
               <Checklist choices={choices} />
-              <h3 className="related">{t("Related issues")}</h3>
-              <div className="related">
-                {topic.related
-                  .filter((id) => !selected.includes(id))
-                  .map((id) => (
-                    <button className="text-link" key={id} onClick={() => choices.add(id)}>
-                      {t("Add another issue")} · {topics.data?.find((t) => t.code === id)?.title}
-                    </button>
-                  ))}
-              </div>
+              {suggestions.length > 0 && (
+                <section className="related">
+                  <h3>{t("Related issues")}</h3>
+                  <div className="related">
+                    {suggestions.map(({ code, title }) => (
+                      <button className="text-link" key={code} onClick={() => choices.add(code)}>
+                        {t("Add another issue")} · {title}
+                      </button>
+                    ))}
+                  </div>
+                </section>
+              )}
             </>
           ) : (
             <p>
