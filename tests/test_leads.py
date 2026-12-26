@@ -27,3 +27,23 @@ def test_wrong_state_or_empty_extraction_blocks_packet():
     result = packet("01", page, date.today())
     assert result["status"] == "unverified"
     assert result["links"] == ["https://example.invalid"]
+
+
+def test_research_packets_are_unpublished_and_scoped():
+    import json
+
+    from navigator.catalog import CATALOG
+    from navigator.reconcile import HUD, ROOT, compare
+
+    catalog = CATALOG.read_text()
+    assert len(list(ROOT.glob("*.json"))) == len(HUD) == 51
+    for ref in HUD:
+        row = json.loads((ROOT / f"{ref.area}.json").read_text())
+        assert row["source"] == ref.url and row["state"] == ref.area
+        assert all("| " + issue + " |" in catalog for issue in row["issues"])
+        assert row["links"] and row["status"] == "unverified"
+    result = compare(
+        "01", b'<h1>Alabama Homepage</h1><a href="https://example.invalid">Tenant help</a>'
+    )
+    assert result["status"] == "review" and result["missing"]
+    assert result["other_candidates"] == ["https://example.invalid"]
