@@ -5,5 +5,17 @@
     "What would help distinguish a routine change from possible retaliation?",
     "How can I seek help if the original problem is still unresolved?"
   ],
-  "followUp": { "if": "Has anyone pressured or threatened you?", "issue": "I31" }
+  "followUp": {
+    "if": "Has anyone pressured or threatened you?",
+    "issue": "I31"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota por separado la fecha de tu queja y los cambios posteriores en el trato, el alquiler o los servicios.",
+      "questions": [
+        "¿Cómo puedo valorar si los hechos están relacionados?",
+        "¿Qué opciones tengo para seguir informando del problema con seguridad?"
+      ]
+    }
+  }
 }
