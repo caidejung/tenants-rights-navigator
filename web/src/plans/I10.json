@@ -5,5 +5,17 @@
     "How can I find out what happens at the end of this term?",
     "What should I check before accepting new terms?"
   ],
-  "followUp": { "if": "Is the proposed rent changing?", "issue": "I01" }
+  "followUp": {
+    "if": "Is the proposed rent changing?",
+    "issue": "I01"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Revisa la fecha final y cualquier oferta de renovación. Compara el precio y las condiciones propuestas.",
+      "questions": [
+        "¿Qué ocurre si aún no me ofrecen renovar?",
+        "¿Cómo puedo pedir tiempo para revisar los cambios?"
+      ]
+    }
+  }
 }
