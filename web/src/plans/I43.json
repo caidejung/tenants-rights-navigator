@@ -16,6 +16,13 @@
         "¿Cómo puedo valorar si los hechos están relacionados?",
         "¿Qué opciones tengo para seguir informando del problema con seguridad?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez la date de votre réclamation puis les changements de loyer, de services ou de comportement qui ont suivi.",
+      "questions": [
+        "Comment évaluer un lien possible avec ma réclamation ?",
+        "Comment continuer à signaler le problème en sécurité ?"
+      ]
     }
   }
 }
