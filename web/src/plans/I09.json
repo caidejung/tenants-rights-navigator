@@ -16,6 +16,13 @@
         "¿Cómo aclaro qué conducta me atribuyen?",
         "¿Hay algún plazo para contestar o corregir el problema?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez la règle invoquée, les faits reprochés et la date de réception du message.",
+      "questions": [
+        "Comment obtenir des précisions sur ce qui m’est reproché ?",
+        "Comment vérifier si je dois répondre ou corriger la situation rapidement ?"
+      ]
     }
   }
 }
