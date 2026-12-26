@@ -5,5 +5,17 @@
     "Which office handles inspections for this rental?",
     "How can I ask about privacy, access, and getting a copy of the findings?"
   ],
-  "followUp": { "if": "Are you worried about pressure after reporting a problem?", "issue": "I43" }
+  "followUp": {
+    "if": "Are you worried about pressure after reporting a problem?",
+    "issue": "I43"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Prepara una lista de problemas por habitación y de las reparaciones que ya se intentaron.",
+      "questions": [
+        "¿Qué oficina inspecciona mi tipo de vivienda?",
+        "¿Cómo puedo conseguir el informe de la visita?"
+      ]
+    }
+  }
 }
