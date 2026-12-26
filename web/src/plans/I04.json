@@ -5,5 +5,17 @@
     "Where should I look for the terms behind this charge?",
     "How can I question the fee while keeping regular rent separate?"
   ],
-  "followUp": { "if": "Is the wording in your agreement confusing?", "issue": "I08" }
+  "followUp": {
+    "if": "Is the wording in your agreement confusing?",
+    "issue": "I08"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Busca el nombre del cargo, el importe y la fecha. Compara el recibo con el contrato si lo tienes.",
+      "questions": [
+        "¿Cómo pido que me expliquen este cargo?",
+        "¿Qué hago si la misma cuota aparece dos veces?"
+      ]
+    }
+  }
 }
