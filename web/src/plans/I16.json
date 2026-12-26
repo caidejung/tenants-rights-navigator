@@ -23,6 +23,10 @@
         "Comment savoir qui conserve mon dépôt aujourd’hui ?",
         "Comment demander une confirmation du transfert du dépôt ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "整理缴纳押金的凭证以及更换房东或管理人员的通知。",
+      "questions": ["如何查明现在由谁保管押金？", "怎样要求对方确认押金已经移交？"]
     }
   }
 }
