@@ -4,6 +4,7 @@ import type { Choices } from "./Choices"
 import type { Topic } from "./data"
 
 export interface Plan {
+  localized?: Partial<Record<"es" | "fr" | "zh-Hans", { prepare: string; questions: string[] }>>
   prepare: string
   missing: string
   questions: string[]
@@ -17,7 +18,8 @@ export function Preparation({ topic, choices }: { topic: Topic; choices: Choices
   const next = choices.topics.data?.find((t) => t.code === plan?.followUp.issue)
   if (lang !== "en") {
     const notes: Record<string, string[]> = prompts
-    const prompt = notes[topic.groupKey ?? ""]?.[column[lang]]
+    const translation = plan?.localized?.[lang]
+    const prompt = translation?.prepare ?? notes[topic.groupKey ?? ""]?.[column[lang]]
     return (
       <>
         <h3>{t("Before you ask for help")}</h3>
@@ -25,8 +27,14 @@ export function Preparation({ topic, choices }: { topic: Topic; choices: Choices
         <p>{t("You can still ask for help if you don’t have records.")}</p>
         <h3>{t("Questions to ask a legal adviser")}</h3>
         <ul>
-          <li>{t("Which rules apply to my rental?")}</li>
-          <li>{t("What steps can I take, and how much time do I have?")}</li>
+          {(
+            translation?.questions ?? [
+              t("Which rules apply to my rental?"),
+              t("What steps can I take, and how much time do I have?"),
+            ]
+          ).map((question) => (
+            <li key={question}>{question}</li>
+          ))}
         </ul>
         {next && !choices.selected.includes(next.code) && (
           <div className="follow-up">

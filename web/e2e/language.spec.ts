@@ -118,3 +118,15 @@ test("checklist survives navigation and translation without persistence", async 
     await page.evaluate(() => Object.keys(localStorage).concat(Object.keys(sessionStorage))),
   ).toEqual([])
 })
+test("former tenants see deposit return questions in their selected language", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.locator("#rental-issue").selectOption("I17")
+  for (const [language, phrase] of [
+    ["es", "devolviste las llaves"],
+    ["fr", "remise des clés"],
+    ["zh-Hans", "交还钥匙"],
+  ]) {
+    await page.locator(".language select").selectOption(language)
+    await expect(page.locator(".topic-plan")).toContainText(phrase)
+  }
+})

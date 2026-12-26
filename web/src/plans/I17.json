@@ -5,5 +5,31 @@
     "How do I check the local rules for returning a deposit?",
     "What can I do if I cannot reach the former manager?"
   ],
-  "followUp": { "if": "Did you receive only part of the deposit?", "issue": "I18" }
+  "followUp": {
+    "if": "Did you receive only part of the deposit?",
+    "issue": "I18"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota cuándo te mudaste y cuándo devolviste las llaves. Ten a mano los mensajes sobre la devolución y cualquier comprobante de entrega.",
+      "questions": [
+        "¿Qué requisitos se aplican en la localidad de mi antigua vivienda?",
+        "¿Cómo puedo solicitar el depósito si ya no encuentro al administrador?"
+      ]
+    },
+    "fr": {
+      "prepare": "Notez la date du déménagement et celle de la remise des clés. Rassemblez les messages concernant le dépôt et les justificatifs de remise.",
+      "questions": [
+        "Quelles règles concernent le dépôt de mon ancien logement ?",
+        "Comment demander la restitution si je ne retrouve plus le gestionnaire ?"
+      ]
+    },
+    "zh-Hans": {
+      "prepare": "记下搬出和交还钥匙的日期。整理交接记录及询问退还押金的消息。",
+      "questions": [
+        "原出租屋所在地有哪些退还押金的规定？",
+        "联系不上原来的管理人员时，可以向谁提出退款请求？"
+      ]
+    }
+  }
 }
