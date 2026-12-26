@@ -18,6 +18,13 @@ export function Directory({ choices }: { choices: Choices }) {
   const [language, setLanguage] = useState("")
   const [contact, setContact] = useState("")
   const [access, setAccess] = useState("")
+  function clearFilters() {
+    setQuery("")
+    setService("")
+    setAccess("")
+    setContact("")
+    setLanguage("")
+  }
   const available = (records.data ?? []).filter(
     (r) => r.edition === choices.places.data?.edition && Date.parse(r.expires_at) > Date.now(),
   )
@@ -169,14 +176,16 @@ export function Directory({ choices }: { choices: Choices }) {
                   )}
                 </p>
               )}
+              {choices.selected.length > 0 &&
+                (query || service || access || contact || language) && (
+                  <button className="text-link" onClick={clearFilters}>
+                    {t("Clear filters and keep my issues")}
+                  </button>
+                )}
               <button
                 className="text-link"
                 onClick={() => {
-                  setQuery("")
-                  setService("")
-                  setAccess("")
-                  setContact("")
-                  setLanguage("")
+                  clearFilters()
                   choices.clearIssues()
                 }}
               >

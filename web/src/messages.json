@@ -804,5 +804,10 @@
     "这一问题仍缺少以下层级的已核实指引"
   ],
   "Scheduled end date": ["Fecha de finalización prevista", "Date de fin prévue", "预计终止日期"],
-  "Contact method": ["Forma de contacto", "Mode de contact", "联系方式"]
+  "Contact method": ["Forma de contacto", "Mode de contact", "联系方式"],
+  "Clear filters and keep my issues": [
+    "Quitar filtros y conservar mis temas",
+    "Effacer les filtres et garder mes sujets",
+    "清除筛选条件并保留我的问题"
+  ]
 }
