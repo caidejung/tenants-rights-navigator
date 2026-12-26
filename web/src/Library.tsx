@@ -96,6 +96,15 @@ export function Library({ choices }: { choices: Choices }) {
                       ) : (
                         <p lang="en">{topic.description}</p>
                       )}
+                      {choices.selected.length > 0 && !choices.selected.includes(topic.code) && (
+                        <a
+                          href="#navigator"
+                          className="text-link"
+                          onClick={() => choices.add(topic.code)}
+                        >
+                          {t("Add another issue")} · {topic.title}
+                        </a>
+                      )}
                       <a
                         href="#navigator"
                         className="text-link"

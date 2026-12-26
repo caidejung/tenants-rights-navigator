@@ -37,3 +37,14 @@ test("additional concerns also contribute suggestions without duplicates", async
   expect(labels.length).toBeGreaterThan(count)
   expect(new Set(labels).size).toBe(labels.length)
 })
+
+test("a library search can add to the current plan", async ({ page }) => {
+  await page.goto("/#navigator")
+  await page.getByLabel("Rental issue").selectOption("I19")
+  await page.getByRole("link", { name: "Issue library", exact: true }).first().click()
+  await page.getByLabel("Search issues").fill("deposit refund")
+  await page.locator(".group summary").first().click()
+  await page.getByRole("link", { name: /Add another issue/ }).click()
+  await expect(page.getByLabel("Rental issue")).toHaveValue("I19")
+  await expect(page.locator(".topic-plan")).toHaveCount(2)
+})
