@@ -23,6 +23,10 @@
         "Comment mon bail distingue-t-il une visite d’une installation ?",
         "Comment demander une prolongation du séjour ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下访客预计停留的时间和房东提到的规定。请勿在此填写访客个人资料。",
+      "questions": ["租约怎样区分访客和住户？", "如何申请让亲友多住一段时间？"]
     }
   }
 }
