@@ -1,0 +1,48 @@
+name: Tenant workflows
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      database:
+        image: postgres:17
+        env:
+          POSTGRES_USER: navigator
+          POSTGRES_DB: navigator
+          POSTGRES_PASSWORD: isolated-ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U navigator"
+          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      POSTGRES_PORT: "5432"
+      POSTGRES_PASSWORD: isolated-ci
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+      - run: make setup
+      - run: make load
+      - run: make release-check
+      - run: npx playwright install --with-deps chromium firefox webkit
+        working-directory: web
+      - name: Test tenant journeys on loopback
+        run: |
+          make api &
+          make web &
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:5173/
+          curl --fail --retry 15 --retry-connrefused --retry-delay 1 http://127.0.0.1:8000/api/ready
+          make e2e
+          make engines

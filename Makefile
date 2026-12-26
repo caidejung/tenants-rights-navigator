@@ -54,3 +54,7 @@ monitor:
 .PHONY: release-check
 release-check: check
 	$(PY)/python tools/release_check.py
+
+.PHONY: engines
+engines:
+	npm run e2e --prefix web -- --browser=all journeys.spec.ts privacy.spec.ts
