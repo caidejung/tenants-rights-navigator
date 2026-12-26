@@ -23,6 +23,10 @@
         "Quelles possibilités ai-je pour partir plus tôt ?",
         "Comment confirmer les frais et les modalités de remise des clés ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下希望搬走的日期和租约剩余时间，查看有关提前搬出的条款。",
+      "questions": ["有哪些提前结束租约的选择？", "如何书面确认费用和交钥匙的安排？"]
     }
   }
 }
