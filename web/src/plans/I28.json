@@ -16,6 +16,13 @@
         "¿Qué oficina inspecciona mi tipo de vivienda?",
         "¿Cómo puedo conseguir el informe de la visita?"
       ]
+    },
+    "fr": {
+      "prepare": "Listez les problèmes pièce par pièce et précisez les travaux déjà tentés.",
+      "questions": [
+        "Quel service inspecte ce type de logement ?",
+        "Comment obtenir une copie du rapport d’inspection ?"
+      ]
     }
   }
 }
