@@ -22,3 +22,9 @@ Use familiar housing terms and short headings. Put the rental location, issue, a
 | Privacy | Synthetic leak checks with no exposed input divided by executed leak checks, with any leak blocking release |
 
 Use fixed test sets or explicit research consent. Keep raw tenant inputs out of metrics. Report an empty denominator as unavailable, along with date, environment, and sample size for actual observations.
+
+## Evaluate directory synonyms locally
+
+Run `node web/evaluate.ts < .local/benchmark.json` with a fixed, independently judged evaluation set. Keep the input private and use invented search phrases without tenant details. The [input definition](../web/evaluate.ts) requires a revision label, geographic edition, UTC capture timestamp ending in Z, public resources and topics from the same snapshot, and synonym pairs. Use the resources and issues API arrays for resources and topics. Each pair needs a unique id, 2 distinct terms, and the expected program key. Optional state, county, city, and issue filters apply to both terms. Confirm geographic combinations independently.
+
+Record the commit, input digest, catalog language, review evidence, and result. Only unexpired services in the selected edition at capture time compete. Missing targets still count as misses. R22 requires both terms in every pair to find the target in the top 5. A null rank indicates no match. Exit 0 means all pairs passed, 1 means misses or an empty set, and 2 indicates invalid input. The [synthetic tests](../web/src/evaluation.test.ts) exercise scoring only. No independently reviewed benchmark is available yet.
