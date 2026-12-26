@@ -23,6 +23,10 @@
         "Quelles parties de cette décision demandent une action de ma part ?",
         "Comment vérifier les recours possibles et leurs délais ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "保留完整裁决并记下收到日期，尽快请法律专业人士核对有关时间要求。",
+      "questions": ["裁决中哪些内容需要我采取行动？", "怎样核实可以申请复核的途径和期限？"]
     }
   }
 }
