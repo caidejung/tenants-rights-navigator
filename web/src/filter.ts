@@ -52,9 +52,9 @@ export function findResources(
       16 * direct +
       8 * Number(exact) +
       4 * Number(linked) +
-      (filters.city && row.areas.includes(filters.city)
+      (county && row.areas.includes(county)
         ? 2
-        : Number(!!county && row.areas.includes(county)))
+        : Number(!!filters.city && row.areas.includes(filters.city)))
     )
   }
   return records

@@ -118,7 +118,7 @@ it("prioritizes explicitly matched municipal and county services among equally r
     city: "3451000",
     service: "",
   }
-  expect(findResources(rows, filters).map((r) => r.key)).toEqual(["3451000", "34013", "34"])
+  expect(findResources(rows, filters).map((r) => r.key)).toEqual(["34013", "3451000", "34"])
   expect(findResources(rows, { ...filters, county: "" }).map((r) => r.key)).toEqual([
     "3451000",
     "34",
