@@ -802,5 +802,6 @@
     "Orientación aún sin verificar para este tema",
     "Informations restant à vérifier pour ce sujet",
     "这一问题仍缺少以下层级的已核实指引"
-  ]
+  ],
+  "Scheduled end date": ["Fecha de finalización prevista", "Date de fin prévue", "预计终止日期"]
 }

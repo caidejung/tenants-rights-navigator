@@ -74,6 +74,11 @@ export function Guidance({
               {t("Effective from")} {utcDate(r.effective)} (UTC).{" "}
               {t("Earlier events may follow different rules.")}
             </p>
+            {r.sunset && (
+              <p>
+                {t("Scheduled end date")} · {utcDate(r.sunset)} (UTC)
+              </p>
+            )}
             <Evidence record={r} />
             <Report record={r} kind="guidance" />
           </article>

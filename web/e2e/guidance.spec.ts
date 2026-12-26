@@ -20,7 +20,7 @@ test("T10 keeps broader material while switching locations and suppresses retrac
     next_step: "TEST",
     checked_at: "2020-01-01",
     effective: "2020-01-01",
-    sunset: null,
+    sunset: area === "34013" ? "2098-01-15T23:00:00-05:00" : null,
     expires_at: "2099-01-01",
     sources: [evidence],
   }))
@@ -39,6 +39,9 @@ test("T10 keeps broader material while switching locations and suppresses retrac
   await expect(explanations.last().getByRole("link")).toHaveAttribute(
     "href",
     "https://example.invalid",
+  )
+  await expect(page.getByText(/Scheduled end date/)).toHaveText(
+    "Scheduled end date · 2098-01-16 (UTC)",
   )
   active = false
   await page.evaluate(() => window.dispatchEvent(new Event("pageshow")))
