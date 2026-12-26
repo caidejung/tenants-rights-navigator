@@ -16,6 +16,13 @@
         "¿Qué alternativas tengo para terminar antes?",
         "¿Cómo confirmo por escrito los gastos y la entrega de llaves?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez la date de départ souhaitée et le temps restant sur le bail. Repérez les clauses de départ anticipé.",
+      "questions": [
+        "Quelles possibilités ai-je pour partir plus tôt ?",
+        "Comment confirmer les frais et les modalités de remise des clés ?"
+      ]
     }
   }
 }
