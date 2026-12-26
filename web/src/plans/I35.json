@@ -16,6 +16,13 @@
         "¿Cómo solicito el motivo del rechazo?",
         "¿Quién puede revisar si los requisitos se aplicaron de forma justa?"
       ]
+    },
+    "fr": {
+      "prepare": "Comparez les critères de l’annonce avec les motifs donnés lors du refus. Conservez les échanges disponibles.",
+      "questions": [
+        "Comment demander les raisons du rejet de mon dossier ?",
+        "Qui peut examiner la façon dont les critères ont été appliqués ?"
+      ]
     }
   }
 }
