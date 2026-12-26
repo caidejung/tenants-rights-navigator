@@ -35,3 +35,25 @@ def test_snapshot_promotion_and_replay(db):
     assert db.get(Release, EDITION).active
     with pytest.raises(ValueError):
         install(db, rows[:1], True)
+
+
+def test_failed_cache_promotion_can_be_retried(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from pathlib import Path
+
+    from navigator.locations import read
+
+    source = tmp_path / "release"
+    source.write_bytes(b"snapshot")
+    path = tmp_path / "cache"
+    digest = sha256(source.read_bytes()).hexdigest()
+
+    def interrupted(*args):
+        raise OSError("Interrupted")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "replace", interrupted)
+        with pytest.raises(OSError, match="Interrupted"):
+            read(path, source.as_uri(), digest)
+    assert list(tmp_path.iterdir()) == [source]
+    assert read(path, source.as_uri(), digest) == path.read_bytes() == b"snapshot"

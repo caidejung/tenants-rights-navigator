@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict
 from hashlib import sha256
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from urllib.request import urlopen
 
 from sqlalchemy import func, select, update
@@ -26,7 +27,14 @@ def read(path: Path, url: str, digest: str) -> bytes:
     if sha256(data).hexdigest() != digest:
         raise ValueError(f"Unexpected contents in {path.name}. Review the source release.")
     if not path.exists():
-        path.write_bytes(data)
+        with NamedTemporaryFile(dir=path.parent, delete=False) as pending:
+            temporary = Path(pending.name)
+            try:
+                pending.write(data)
+                pending.flush()
+                temporary.replace(path)
+            finally:
+                temporary.unlink(missing_ok=True)
     return data
 
 
