@@ -5,5 +5,28 @@
     "Who handles urgent heating complaints in my area?",
     "What can I ask for if the heating system keeps failing?"
   ],
-  "followUp": { "if": "Do you need somewhere else to stay?", "issue": "I50" }
+  "followUp": {
+    "if": "Do you need somewhere else to stay?",
+    "issue": "I50"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Anota cuándo dejó de funcionar la calefacción, qué habitaciones están frías y qué te respondió el personal de mantenimiento. Si no tienes termómetro, describe cuándo vuelve el calor y cuánto dura.",
+      "questions": [
+        "¿Quién atiende problemas urgentes de calefacción en mi localidad?",
+        "¿Qué puedo pedir si la calefacción vuelve a fallar?"
+      ]
+    },
+    "fr": {
+      "prepare": "Notez quand le chauffage est tombé en panne, les pièces touchées et la réponse du service d’entretien. Sans thermomètre, indiquez à quels moments le chauffage fonctionne.",
+      "questions": [
+        "À qui signaler une panne urgente de chauffage dans ma commune ?",
+        "Que puis-je demander si les pannes se répètent ?"
+      ]
+    },
+    "zh-Hans": {
+      "prepare": "记下暖气停止供暖的时间、受影响的房间和维修人员的答复。如果没有温度计，可以描述哪些时候有暖气、哪些时候没有。",
+      "questions": ["本地哪个部门受理紧急供暖问题？", "如果暖气反复出故障，我可以提出哪些要求？"]
+    }
+  }
 }
