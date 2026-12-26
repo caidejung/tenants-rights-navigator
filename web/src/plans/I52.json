@@ -16,6 +16,13 @@
         "¿Cómo confirmo con el tribunal qué documentos recibí?",
         "¿Dónde verifico si tengo que responder o comparecer?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez le tribunal et les dates sur les documents. Demandez rapidement une aide juridique et gardez le numéro de dossier privé.",
+      "questions": [
+        "Comment confirmer la nature de ces documents auprès du tribunal ?",
+        "Où vérifier les dates de réponse ou de comparution ?"
+      ]
     }
   }
 }
