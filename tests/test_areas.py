@@ -57,3 +57,17 @@ def test_failed_cache_promotion_can_be_retried(tmp_path, monkeypatch):
             read(path, source.as_uri(), digest)
     assert list(tmp_path.iterdir()) == [source]
     assert read(path, source.as_uri(), digest) == path.read_bytes() == b"snapshot"
+
+
+def test_download_rejects_trailing_bytes_beyond_limit(tmp_path, monkeypatch):
+    from hashlib import sha256
+
+    from navigator import locations
+
+    monkeypatch.setattr(locations, "MAX_DOWNLOAD_BYTES", 4)
+    source = tmp_path / "source"
+    source.write_bytes(b"12345")
+    cache = tmp_path / "cache"
+    with pytest.raises(ValueError, match="size limit"):
+        locations.read(cache, source.as_uri(), sha256(b"1234").hexdigest())
+    assert not cache.exists()

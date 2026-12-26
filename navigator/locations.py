@@ -14,6 +14,7 @@ from .census import EDITION, GAZETTEER, REFERENCE, Location, parse
 from .db import engine
 from .models import Area, Release
 
+MAX_DOWNLOAD_BYTES = 16_000_000
 ARCHIVE_HASH = "3c337402b5c6e8d5aa26b4278ccf4edc8989f2683765b3ffbf22296cdb2df3a0"
 REFERENCE_HASH = "abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9"
 
@@ -23,7 +24,9 @@ def read(path: Path, url: str, digest: str) -> bytes:
         data = path.read_bytes()
     else:
         with urlopen(url, timeout=45) as response:
-            data = response.read(16_000_000)
+            data = response.read(MAX_DOWNLOAD_BYTES + 1)
+            if len(data) > MAX_DOWNLOAD_BYTES:
+                raise ValueError(f"Download exceeds the size limit for {path.name}.")
     if sha256(data).hexdigest() != digest:
         raise ValueError(f"Unexpected contents in {path.name}. Review the source release.")
     if not path.exists():
