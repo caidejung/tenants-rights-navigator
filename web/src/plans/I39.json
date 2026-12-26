@@ -16,6 +16,13 @@
         "¿Cómo puedo pedir una excepción a esta regla?",
         "¿Qué información es necesaria para explicar mi solicitud?"
       ]
+    },
+    "fr": {
+      "prepare": "Décrivez la règle qui gêne votre accès au logement et le changement souhaité. Gardez votre diagnostic privé.",
+      "questions": [
+        "Comment demander une dérogation liée à mon handicap ?",
+        "Quelles informations faut-il fournir pour expliquer ce besoin ?"
+      ]
     }
   }
 }
