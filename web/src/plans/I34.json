@@ -23,6 +23,10 @@
         "Comment savoir où mes affaires ont été déposées ?",
         "Comment demander à les récupérer en sécurité ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "列出不见的物品及上次见到它们的时间，保留有关搬动物品的消息。",
+      "questions": ["如何查明我的物品被放在哪里？", "怎样在避免冲突的情况下取回物品？"]
     }
   }
 }
