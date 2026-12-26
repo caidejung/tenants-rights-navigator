@@ -5,5 +5,17 @@
     "How can I confirm who currently holds the deposit?",
     "What records can help me track a transfer?"
   ],
-  "followUp": { "if": "Have you moved out without a refund?", "issue": "I17" }
+  "followUp": {
+    "if": "Have you moved out without a refund?",
+    "issue": "I17"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Reúne el comprobante del depósito y los avisos de cambio de dueño o administrador.",
+      "questions": [
+        "¿Cómo averiguo quién tiene ahora el depósito?",
+        "¿Qué constancia puedo pedir si cambió la administración?"
+      ]
+    }
+  }
 }
