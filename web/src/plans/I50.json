@@ -16,6 +16,13 @@
         "¿Dónde puedo confirmar si hay alojamiento disponible hoy?",
         "¿Qué alternativas hay si el primer lugar está lleno?"
       ]
+    },
+    "fr": {
+      "prepare": "Précisez vos besoins pour cette nuit, y compris le transport, l’accessibilité ou l’accueil de vos proches. Gardez votre position privée.",
+      "questions": [
+        "Où vérifier les places disponibles ce soir ?",
+        "Quelles autres solutions existe-t-il si le centre est complet ?"
+      ]
     }
   }
 }
