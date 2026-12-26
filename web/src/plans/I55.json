@@ -16,6 +16,13 @@
         "¿A quién pido apoyo para participar en la audiencia?",
         "¿Qué hago si todavía no han confirmado el apoyo solicitado?"
       ]
+    },
+    "fr": {
+      "prepare": "Précisez le besoin d’interprétation, d’accès physique ou de connexion. Contactez le tribunal dès que possible.",
+      "questions": [
+        "À qui demander une aide pour participer à l’audience ?",
+        "Que faire si je n’ai aucune confirmation de cet aménagement ?"
+      ]
     }
   }
 }
