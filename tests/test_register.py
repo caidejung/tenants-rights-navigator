@@ -67,3 +67,19 @@ def test_future_register_snapshots_do_not_replace_current_feed_or_trigger_alerts
     current = latest(db, now)
     assert current.documents and current.documents[0].title == "TEST"
     assert not any(message.startswith("revised HUD") for message in alerts(db, now, now))
+
+
+def test_report_exit_status_distinguishes_database_failure(monkeypatch, capsys):
+    from sqlalchemy.exc import SQLAlchemyError
+
+    from navigator import source_report
+
+    def unavailable():
+        raise SQLAlchemyError("private connection detail")
+
+    monkeypatch.setattr(source_report, "engine", unavailable)
+    assert source_report.main([]) == 2
+    output = capsys.readouterr()
+    assert output.out == ""
+    assert "connectivity" in output.err
+    assert "private connection detail" not in output.err

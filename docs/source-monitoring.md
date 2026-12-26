@@ -10,7 +10,7 @@ After [setup](development.md), use the same database settings as the local API. 
 | --- | --- | --- |
 | Collect once | `make sources` | The HUD publication count and an outcome per document |
 | Collect now and repeat | `make monitor` | Leave the foreground process running. It waits 24 hours after each pass and retries database errors after 15 minutes. Stop with Ctrl+C. |
-| Inspect gaps and recent changes | `.venv/bin/python -m navigator.source_report --days 7` | Exit 1 with findings or 0 with none. Investigate any execution error separately. A clean run cannot certify coverage. |
+| Inspect gaps and recent changes | `.venv/bin/python -m navigator.source_report --days 7` | Exit 1 with findings or 0 with none. Exit 2 indicates invalid arguments or a database error. Check standard error before paging a content reviewer. A clean run cannot certify coverage. |
 | Inspect blocked content | `.venv/bin/python -m navigator.queue` | Requires global reader access. Compare blocked versions with the report and check expiring reviews. |
 
 The local worker stops with the process. For recurring operation across restarts, use a scheduler on a maintained host with persistent PostgreSQL and a private environment file. An example cron entry follows. Replace the directory with the absolute checkout path. Install only under the designated operator account. Configure delivery of job errors and output to the responsible team. Do not also run the foreground worker.

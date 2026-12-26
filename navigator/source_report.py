@@ -1,9 +1,11 @@
 """Inspect monitoring gaps and recent changes without reading tenant or editorial data."""
 
 import argparse
+import sys
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from .db import engine
@@ -52,13 +54,24 @@ def alerts(db: Session, now: datetime, since: datetime) -> list[str]:
     return messages
 
 
-if __name__ == "__main__":
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--days", type=int, default=7, choices=range(1, 366), metavar="1–365")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     now = datetime.now(UTC)
-    with Session(engine()) as db:
-        findings = alerts(db, now, now - timedelta(days=args.days))
-        for finding in findings:
-            print(finding)
-        raise SystemExit(1 if findings else 0)
+    try:
+        with Session(engine()) as db:
+            findings = alerts(db, now, now - timedelta(days=args.days))
+    except SQLAlchemyError:
+        print(
+            "Could not read monitoring records. Check database connectivity and migrations.",
+            file=sys.stderr,
+        )
+        return 2
+    for finding in findings:
+        print(finding)
+    return 1 if findings else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
