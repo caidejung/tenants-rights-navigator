@@ -16,6 +16,13 @@
         "¿Cómo averiguo dónde están mis pertenencias?",
         "¿Qué opciones tengo para recuperarlas sin enfrentarme a nadie?"
       ]
+    },
+    "fr": {
+      "prepare": "Listez les objets manquants et la dernière fois où vous les avez vus. Conservez les messages sur leur déplacement.",
+      "questions": [
+        "Comment savoir où mes affaires ont été déposées ?",
+        "Comment demander à les récupérer en sécurité ?"
+      ]
     }
   }
 }
