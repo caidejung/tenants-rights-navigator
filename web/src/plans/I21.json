@@ -16,6 +16,13 @@
         "¿Cómo solicito que revisen el origen de la fuga?",
         "¿A quién consulto por daños a mis cosas?"
       ]
+    },
+    "fr": {
+      "prepare": "Depuis un endroit sûr, repérez où l’eau apparaît et si la fuite suit la pluie ou l’utilisation d’un appareil.",
+      "questions": [
+        "Comment faire vérifier la cause de la fuite ?",
+        "À qui signaler les dégâts sur mes affaires ?"
+      ]
     }
   }
 }
