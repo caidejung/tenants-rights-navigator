@@ -68,3 +68,21 @@ it("finds everyday French phrases even with the English interface", () => {
     expect(findTopics(catalog, query)[0]?.code).toBe(code)
   }
 })
+
+it("finds everyday Chinese phrases even with the English interface", () => {
+  const catalog = Object.keys(names).map((code) =>
+    localTopic(
+      { code, title: code, description: "", terms: [], group: "", related: [], example: "" },
+      "en",
+    ),
+  )
+  for (const [query, code] of [
+    ["付不起房租怎么办", "I02"],
+    ["墙上长霉了", "I22"],
+    ["房东断水断电", "I33"],
+    ["需要大字版文件", "I42"],
+    ["开庭需要翻译", "I55"],
+  ]) {
+    expect(findTopics(catalog, query)[0]?.code).toBe(code)
+  }
+})
