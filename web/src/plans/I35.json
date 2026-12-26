@@ -23,6 +23,10 @@
         "Comment demander les raisons du rejet de mon dossier ?",
         "Qui peut examiner la façon dont les critères ont été appliqués ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "对照招租广告列出的条件和拒绝申请时给出的理由，保留已有的往来信息。",
+      "questions": ["如何询问拒绝租房申请的具体原因？", "谁可以帮忙判断审核标准是否公平执行？"]
     }
   }
 }
