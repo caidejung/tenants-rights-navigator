@@ -23,6 +23,10 @@
         "Où parler des menaces en toute confidentialité ?",
         "Comment éviter une rencontre en tête à tête avec le propriétaire ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "选择安全的求助方式。如果情况允许，记下威胁发生的时间和对方的原话。",
+      "questions": ["哪里可以保密咨询房东威胁的问题？", "怎样避免与房东单独见面？"]
     }
   }
 }
