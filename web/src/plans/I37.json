@@ -16,6 +16,13 @@
         "¿Qué reglas se aplican a esta forma de pago en mi ciudad?",
         "¿Con quién puedo hablar si rechazaron mi vale?"
       ]
+    },
+    "fr": {
+      "prepare": "Notez le moyen de paiement refusé et le motif donné. Retrouvez les échanges avec le programme d’aide.",
+      "questions": [
+        "Comment vérifier les règles locales sur ce moyen de paiement ?",
+        "Qui peut intervenir si mon bon de logement est refusé ?"
+      ]
     }
   }
 }
