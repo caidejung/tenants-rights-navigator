@@ -16,6 +16,13 @@
         "¿Cómo confirmo si la audiencia es presencial o virtual?",
         "¿Qué procedimiento debo seguir para presentar documentos?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez le jour, l’heure et le mode de participation. Classez les documents dans l’ordre des faits.",
+      "questions": [
+        "Comment confirmer si je dois me déplacer ou me connecter ?",
+        "Comment présenter mes documents à l’audience ?"
+      ]
     }
   }
 }
