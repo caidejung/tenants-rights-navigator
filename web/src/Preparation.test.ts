@@ -26,3 +26,22 @@ it("covers every active issue with distinct preparation material", () => {
     copy.reduce((sum, p) => sum + p.questions.length, 0),
   )
 })
+
+it("keeps localized plans complete and specific to the selected issue", () => {
+  const seen = new Set<string>()
+  for (const plan of Object.values(plans)) {
+    for (const [language, copy] of Object.entries(plan.localized ?? {})) {
+      expect(["es", "fr", "zh-Hans"]).toContain(language)
+      expect(copy.prepare).toMatch(/^.{8,400}[.。]$/)
+      expect(copy.questions.length).toBeGreaterThanOrEqual(2)
+      for (const question of copy.questions) {
+        expect(question).toMatch(/^.{6,180}[?？]$/)
+        if (language === "es") expect(question.startsWith("¿")).toBe(true)
+      }
+      for (const text of [copy.prepare, ...copy.questions]) {
+        expect(seen.has(text), text).toBe(false)
+        seen.add(text)
+      }
+    }
+  }
+})
