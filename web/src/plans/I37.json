@@ -23,6 +23,10 @@
         "Comment vérifier les règles locales sur ce moyen de paiement ?",
         "Qui peut intervenir si mon bon de logement est refusé ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "记下被拒绝的付款方式和对方给出的理由，整理住房援助项目的相关通知。",
+      "questions": ["本地对这种租金支付方式有哪些规定？", "住房券被拒收时可以联系谁？"]
     }
   }
 }
