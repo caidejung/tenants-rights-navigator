@@ -16,6 +16,13 @@
         "¿Qué ocurre si aún no me ofrecen renovar?",
         "¿Cómo puedo pedir tiempo para revisar los cambios?"
       ]
+    },
+    "fr": {
+      "prepare": "Relevez la date de fin du bail et comparez les conditions proposées avec les conditions actuelles.",
+      "questions": [
+        "Que se passe-t-il si je ne reçois aucune offre de renouvellement ?",
+        "Comment demander un délai pour examiner le nouveau bail ?"
+      ]
     }
   }
 }
