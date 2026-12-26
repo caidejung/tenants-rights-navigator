@@ -1,5 +1,13 @@
 # Development progress
 
+## Search and multi-issue plans
+
+The issue library now searches everyday Spanish, French, and Simplified Chinese phrases across the catalog. An exact alias ranks above a partial title or description within its group. The group with the highest ranked match appears first. Tenants can add issues from the library, jump between questions, and return to their plan from the directory. See the [acceptance checks](traceability.md).
+
+The directory supports phone and in-person filters when reviewed listings exist. Changes to a plan or referral result set cancel pending print checks. Partial guidance identifies missing levels of coverage. [Source monitoring](source-monitoring.md) flags gaps between HUD publication batches and excludes future observations from comparisons.
+
+At revision 7ec7948, 92 backend tests, 76 frontend unit tests, and 95 Chromium tests passed locally. Formatting, linting, type checks, schema drift detection, and the production build passed. The existing Starlette warning remains. Directory and guidance checks use isolated fixtures. Independent language review, referral ranking evaluation, qualified editorial approval, and deployment remain open. The estimate remains about 60%.
+
 ## Location search and source monitoring · 2026-12-25
 
 Tenants can enter a ZIP+4 code, correct their ZIP without downloading the index again, or page through a city or county search. A complete ZIP triggers the first postal index request. Among otherwise equally relevant referrals, an explicitly selected county ranks ahead of a matching city, which ranks ahead of a statewide service. The directory still requires confirmed geographic reach. See the [tenant guide](tenant-guide.md).
