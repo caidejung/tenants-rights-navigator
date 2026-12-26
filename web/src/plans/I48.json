@@ -16,6 +16,13 @@
         "¿Qué tipo de aviso recibí y cómo verifico las fechas?",
         "¿Cómo averiguo si ya existe un caso en el tribunal?"
       ]
+    },
+    "fr": {
+      "prepare": "Conservez les pages et l’enveloppe. Notez la date de réception et demandez rapidement une aide juridique même si le dossier est incomplet.",
+      "questions": [
+        "Quel type d’avis ai-je reçu et comment vérifier les dates ?",
+        "Comment savoir si une procédure est déjà en cours ?"
+      ]
     }
   }
 }
