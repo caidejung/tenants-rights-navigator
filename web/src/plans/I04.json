@@ -16,6 +16,13 @@
         "¿Cómo pido que me expliquen este cargo?",
         "¿Qué hago si la misma cuota aparece dos veces?"
       ]
+    },
+    "fr": {
+      "prepare": "Repérez le nom et le montant des frais sur la facture. Cherchez la clause correspondante dans le bail si vous l’avez.",
+      "questions": [
+        "Comment demander le motif de ces frais ?",
+        "À qui signaler une facturation en double ?"
+      ]
     }
   }
 }
