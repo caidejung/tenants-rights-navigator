@@ -23,6 +23,10 @@
         "Comment faire rectifier mon relevé de loyer ?",
         "Comment montrer que j’ai payé sans reçu ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "核对付款日期和账单上抵扣的月份。如果现金付款没有收据，可以回想当时谁在场。",
+      "questions": ["怎样申请更正租金记录？", "哪些材料有助于说明我付过现金？"]
     }
   }
 }
