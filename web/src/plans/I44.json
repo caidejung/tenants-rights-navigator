@@ -23,6 +23,10 @@
         "Comment vérifier si mon logement relève d’un plafonnement ?",
         "Où trouver les exceptions éventuelles aux limites de loyer ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "确认出租屋所在地区、住房类型和以往涨租情况。请勿在此填写详细地址。",
+      "questions": ["怎样查询我的住房是否受租金上限约束？", "在哪里可以查到相关例外情况？"]
     }
   }
 }
