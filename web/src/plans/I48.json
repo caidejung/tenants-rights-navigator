@@ -5,5 +5,17 @@
     "How can I tell whether a court is involved?",
     "Which dates need immediate attention, and where can I confirm them?"
   ],
-  "followUp": { "if": "Do you also have court papers?", "issue": "I52" }
+  "followUp": {
+    "if": "Do you also have court papers?",
+    "issue": "I52"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Guarda todas las páginas y el sobre. Anota cuándo recibiste el aviso y busca ayuda jurídica pronto, aunque te falte alguna página.",
+      "questions": [
+        "¿Qué tipo de aviso recibí y cómo verifico las fechas?",
+        "¿Cómo averiguo si ya existe un caso en el tribunal?"
+      ]
+    }
+  }
 }
