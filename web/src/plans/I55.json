@@ -23,6 +23,10 @@
         "À qui demander une aide pour participer à l’audience ?",
         "Que faire si je n’ai aucune confirmation de cet aménagement ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "确认是否需要口译、无障碍通道或连线帮助，尽早联系法院。",
+      "questions": ["我可以向谁申请出庭所需的协助？", "如果所需安排还没得到确认该怎么办？"]
     }
   }
 }
