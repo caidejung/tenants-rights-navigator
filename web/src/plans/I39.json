@@ -5,5 +5,17 @@
     "How can I explain the connection between the barrier and the change?",
     "What information might be requested, and how can I protect my privacy?"
   ],
-  "followUp": { "if": "Would a physical change to the home also help?", "issue": "I40" }
+  "followUp": {
+    "if": "Would a physical change to the home also help?",
+    "issue": "I40"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Identifica la regla que te dificulta usar la vivienda y el cambio que te ayudaría. No escribas aquí tu diagnóstico.",
+      "questions": [
+        "¿Cómo puedo pedir una excepción a esta regla?",
+        "¿Qué información es necesaria para explicar mi solicitud?"
+      ]
+    }
+  }
 }
