@@ -47,6 +47,12 @@ def report(
         approved_guidance=len(legal),
         guidance_by_area=Counter(record.area for record in legal),
         published_services=len(programs),
+        services_by_place_and_county=Counter(
+            f"{city}/{county}"
+            for program in programs
+            for city, counties in program.county_limits.items()
+            for county in counties
+        ),
         service_matches_by_area=Counter(code for service in programs for code in service.areas),
     )
     if areas or issues:

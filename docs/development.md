@@ -48,7 +48,7 @@ Global readers use `.venv/bin/python -m navigator.intake --list` to inspect subm
 | edition, areas, issues | Active edition as text, list of geographic codes as strings, and list of catalog IDs |
 | eligibility | Optional published criteria, omitted when unknown |
 
-Use a distinct key per offering. This milestone supports only whole-area scope, a single operator per submission, and a web intake method. Do not submit partial territories or other services the current schema cannot represent accurately. Submission never publishes a record. Follow the [review desk](review-desk.md) for separate editorial actions. Permanent withdrawal requires global duty permission. Never insert approval rows manually.
+Use a distinct key per offering. Intake records candidate areas, a single operator per submission, and a web intake method. Specify place restrictions by county in the reviewed program draft. Omit territories that cannot be expressed accurately. Submission never publishes a record. Follow the [review desk](review-desk.md) for separate editorial actions. Permanent withdrawal requires global duty permission. Never insert approval rows manually.
 
 ## Local recovery rehearsal
 

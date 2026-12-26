@@ -50,6 +50,9 @@ export function findResources(
     normalize(query) ? findTopics(filters.catalog ?? [], query).map((t) => t.code) : [],
   )
   const selected = filters.selected ?? (issue ? [issue] : [])
+  function matchesPart(row: Resource) {
+    return Boolean(filters.city && county && row.county_limits?.[filters.city]?.includes(county))
+  }
   function score(row: Resource) {
     const direct = selected.filter((id) => row.issues.includes(id)).length
     const exact =
@@ -62,9 +65,11 @@ export function findResources(
       16 * direct +
       8 * Number(exact) +
       4 * Number(linked) +
-      (county && row.areas.includes(county)
-        ? 2
-        : Number(!!filters.city && row.areas.includes(filters.city)))
+      (matchesPart(row)
+        ? 3
+        : county && row.areas.includes(county)
+          ? 2
+          : Number(!!filters.city && row.areas.includes(filters.city)))
     )
   }
   return records
@@ -77,6 +82,7 @@ export function findResources(
         (filters.contact !== "visit" || !!r.visit) &&
         (!filters.access || r.access.includes(filters.access)) &&
         (!state ||
+          matchesPart(r) ||
           (!!filters.city && r.areas.includes(filters.city)) ||
           r.areas.includes(state) ||
           Boolean(county && r.areas.includes(county))) &&

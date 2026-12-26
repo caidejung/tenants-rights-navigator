@@ -9,14 +9,18 @@ from sqlalchemy.orm import Session
 from .content import Content, Guidance, Offering, validate_window
 from .dependencies import observations, validate_sources
 from .intake import Key
-from .models import Area, Decision, Edition, Issue, Program, Release
+from .models import Area, CountyPart, Decision, Edition, Issue, Program, Release
 from .staff import require
 
 decode: TypeAdapter[Content] = TypeAdapter(Content)  # type: ignore[arg-type]
 
 
 def territories(item: Content) -> set[str]:
-    return {item.area} if isinstance(item, Guidance) else item.entry.areas
+    if isinstance(item, Guidance):
+        return {item.area}
+    return item.entry.areas | {
+        county for counties in item.county_limits.values() for county in counties
+    }
 
 
 def check_scope(db: Session, key: str, item: Content) -> None:
@@ -31,6 +35,21 @@ def check_scope(db: Session, key: str, item: Content) -> None:
         ):
             raise ValueError("Inactive or mismatched submission")
         edition, issues = entry.edition, entry.issues
+        if item.county_limits:
+            known = set(
+                db.execute(
+                    select(CountyPart.place, CountyPart.county).where(
+                        CountyPart.edition == edition,
+                        CountyPart.place.in_(item.county_limits.keys()),
+                    )
+                ).tuples()
+            )
+            if any(
+                (city, county) not in known
+                for city, counties in item.county_limits.items()
+                for county in counties
+            ):
+                raise ValueError("Unrecognized county portion")
     else:
         edition, issues = item.edition, {item.issue}
     codes = territories(item) - {"US"}

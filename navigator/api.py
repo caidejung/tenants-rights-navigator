@@ -16,7 +16,7 @@ from starlette.middleware.base import RequestResponseEndpoint
 from .content import Citation, Guidance, Offering, Office
 from .db import session
 from .dependencies import check_status, observations
-from .editorial import lock
+from .editorial import lock, territories
 from .intake import Key
 from .limits import ReportLimit
 from .models import (
@@ -171,6 +171,7 @@ class Resource(BaseModel):
     visit: str | None
     office: Office | None
     area_names: dict[str, str]
+    county_limits: dict[str, list[str]]
     languages: list[str]
     access: list[str]
     cost: str
@@ -186,7 +187,8 @@ def resources(db: DB) -> list[Resource]:
         if not isinstance(item, Offering) or not check.due:
             continue
         entry = item.entry
-        missing = entry.areas - labels.keys()
+        scope = territories(item)
+        missing = scope - labels.keys()
         if missing:
             for area in db.scalars(
                 select(Area).where(Area.edition == entry.edition, Area.code.in_(missing))
@@ -208,8 +210,8 @@ def resources(db: DB) -> list[Resource]:
                 checked_at=check.at,
                 expires_at=check.due,
                 issues=sorted(entry.issues),
-                areas=sorted(entry.areas),
-                area_names={code: labels[code] for code in sorted(entry.areas)},
+                areas=sorted(entry.areas - item.county_limits.keys()),
+                area_names={code: labels[code] for code in sorted(scope)},
                 **item.model_dump(exclude={"entry", "kind", "risk", "accepting_inquiries"}),
             )
         )

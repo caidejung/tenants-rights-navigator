@@ -152,3 +152,21 @@ def test_only_public_visits_have_coordinates():
     assert (
         Offering.model_validate(offering | dict(office=point, visit="TEST")).office.longitude == 0
     )
+
+
+@pytest.mark.parametrize(
+    "areas,limits",
+    [
+        (["1100001"], {"1100001": []}),
+        (["1100001"], {"1100001": ["11001", "11001"]}),
+        (["1100001"], {"1100001": ["34001"]}),
+        (["1100001"], {"1100002": ["11001"]}),
+        (["1100001", "11"], {"1100001": ["11001"]}),
+        (["1100001", "11001"], {"1100001": ["11001"]}),
+    ],
+)
+def test_ambiguous_county_limits(areas, limits):
+    with pytest.raises(ValueError):
+        Offering.model_validate(
+            offering | dict(entry=entry | dict(areas=areas), county_limits=limits)
+        )

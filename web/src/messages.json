@@ -744,6 +744,11 @@
     "距所选地区参考点的估计距离"
   ],
   "Call": ["Llamar", "Appeler", "致电"],
+  "Only within these counties": [
+    "Solo dentro de estos condados",
+    "Uniquement dans ces comtés",
+    "仅限以下县内的区域"
+  ],
   "Service area": ["Zona de servicio", "Zone desservie", "服务范围"],
   "Cost": ["Costo", "Coût", "费用"],
   "Limits": ["Límites", "Restrictions", "限制"],

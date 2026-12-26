@@ -20,6 +20,8 @@ export function Referral({
   shared?: boolean
 }) {
   const { t } = useText()
+  const areaName = (code: string) =>
+    r.area_names?.[code] ?? areas.get(code) ?? t("Check with provider")
   const Title = shared ? "h2" : "h3"
   const Contact = shared ? "h3" : "h4"
   return (
@@ -53,10 +55,14 @@ export function Referral({
           .join(" · ") || t("Check with the provider")}
       </p>
       <p>
-        {t("Service area")} —{" "}
-        {r.areas
-          .map((code) => r.area_names?.[code] ?? areas.get(code) ?? t("Check with provider"))
-          .join(" · ")}
+        {t("Service area")} — {r.areas.map(areaName).join(" · ")}
+        {Object.entries(r.county_limits ?? {}).map(([city, counties]) => (
+          <span key={city}>
+            <br />
+            <strong>{areaName(city)}</strong> — {t("Only within these counties")} —{" "}
+            {counties.map(areaName).join(" · ")}
+          </span>
+        ))}
       </p>
       <Eligibility record={r} />
       <p>

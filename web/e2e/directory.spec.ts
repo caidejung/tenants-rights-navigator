@@ -290,3 +290,41 @@ test("comparison retains exact versions across pages and hides replaced services
   await page.getByText("Clear comparison").click()
   await expect(page.locator(".compare")).toHaveCount(0)
 })
+
+test("R12 a partial service needs both confirmed areas and retains limits when shared", async ({
+  page,
+}) => {
+  await page.route("**/api/resources", (route) =>
+    route.fulfill({
+      json: [
+        {
+          ...item,
+          areas: [],
+          county_limits: { "3651000": ["36061"] },
+          area_names: { "3651000": "TEST CITY", "36061": "TEST COUNTY" },
+        },
+      ],
+    }),
+  )
+  await page.goto("/#resources")
+  const record = page.getByRole("article")
+  await expect(record).toContainText("Only within these counties")
+  const open = () => page.getByRole("button", { name: /Rental location/ }).click()
+  const apply = () => page.getByText("Apply location").click()
+  await open()
+  await page.getByLabel("State or district").selectOption("36")
+  await page.getByLabel("County or equivalent").selectOption("36061")
+  await apply()
+  await expect(record).toHaveCount(0)
+  await open()
+  await page.getByLabel("City or place").selectOption("3651000")
+  await page.getByLabel("County or equivalent").selectOption("36047")
+  await apply()
+  await expect(record).toHaveCount(0)
+  await open()
+  await page.getByLabel("County or equivalent").selectOption("36061")
+  await apply()
+  await record.getByText("Open this version to share").click()
+  await expect(page.getByRole("heading", { name: "Shared referral" })).toBeVisible()
+  await expect(record).toContainText("TEST CITY — Only within these counties — TEST COUNTY")
+})

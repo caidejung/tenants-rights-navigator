@@ -50,6 +50,7 @@ export interface Explanation extends Publication {
 export interface Resource extends Publication {
   office?: { latitude: number; longitude: number } | null
   area_names?: Record<string, string>
+  county_limits?: Record<string, string[]>
   instructions: string
   phone: string | null
   visit: string | null

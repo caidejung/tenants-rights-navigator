@@ -342,3 +342,45 @@ def test_pilot_coverage_is_explicit_and_current(db, desk):
     for areas, issues in [(["34"], None), (["US"], ["I999"]), (None, ["I17"])]:
         with pytest.raises(ValueError):
             report(db, areas=areas, issues=issues)
+
+
+def test_restricted_service_rechecks_intersection(client, db, desk):
+    from test_content import entry, offering
+
+    from navigator.content import Offering
+    from navigator.coverage_report import report
+    from navigator.editorial import territories
+    from navigator.intake import submit
+    from navigator.models import Area, CountyPart, Locality
+
+    for code in ["1100001", "11001", "11002"]:
+        db.add(Area(edition="2024", code=code, name=code, state="11", abbreviation="DC"))
+    db.flush()
+    db.add(Locality(edition="2024", code="1100001", latitude=0, longitude=0))
+    db.flush()
+    part = CountyPart(edition="2024", place="1100001", county="11001")
+    db.add(part)
+    data = offering | dict(entry=entry | dict(areas=["1100001"]))
+    item = Offering.model_validate(data | dict(county_limits={"1100001": ["11001"]}))
+    assert territories(item) == {"1100001", "11001"}
+    submit(db, item.entry)
+    with pytest.raises(ValueError, match="county portion"):
+        draft(
+            db,
+            "test",
+            0,
+            Offering.model_validate(data | dict(county_limits={"1100001": ["11002"]})),
+            "test",
+        )
+    draft(db, "test", 0, item, "test")
+    publish(db, desk, "program")
+    (row,) = client.get("/api/resources").json()
+    assert row["areas"] == []
+    assert row["county_limits"] == {"1100001": ["11001"]}
+    assert set(row["area_names"]) == territories(item)
+    stats = report(db, areas=["1100001", "11001"], issues=["I17"])
+    assert stats["pilot"]["with_services"] == 0
+    assert stats["services_by_place_and_county"] == {"1100001/11001": 1}
+    db.delete(part)
+    db.flush()
+    assert client.get("/api/resources").json() == []

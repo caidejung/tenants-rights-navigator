@@ -82,6 +82,7 @@ class Office(StrictText):
 class Offering(StrictText):
     kind: Literal["program"]
     entry: Submission
+    county_limits: dict[str, list[str]] = Field(default_factory=dict)
     sources: list[Citation] = Field(min_length=1, max_length=20)
     risk: Literal["ordinary", "changing", "emergency"]
     instructions: str
@@ -96,6 +97,21 @@ class Offering(StrictText):
 
     @model_validator(mode="after")
     def provider(self) -> Self:
+        for city, counties in self.county_limits.items():
+            if (
+                city not in self.entry.areas
+                or not re.fullmatch(r"[0-9]{7}", city)
+                or city[:2] in self.entry.areas
+                or not counties
+                or len(set(counties)) != len(counties)
+                or any(
+                    not re.fullmatch(r"[0-9]{5}", county)
+                    or county[:2] != city[:2]
+                    or county in self.entry.areas
+                    for county in counties
+                )
+            ):
+                raise ValueError("Specify distinct county portions without broader coverage")
         if self.office and not self.visit:
             raise ValueError("Only include coordinates for a public visit address")
         if not any(
