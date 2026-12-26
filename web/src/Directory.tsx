@@ -216,7 +216,20 @@ export function Directory({ choices }: { choices: Choices }) {
           <Sources choices={choices} />
         </div>
       </div>
-      {results.length > 0 && <Print feed="resources" rows={records.data} retry={records.retry} />}
+      {results.length > 0 && (
+        <Print
+          key={JSON.stringify([
+            results.map((r) => [r.key, r.version]),
+            choices.selected,
+            choices.location,
+            lang,
+            near,
+          ])}
+          feed="resources"
+          rows={records.data}
+          retry={records.retry}
+        />
+      )}
     </div>
   )
 }

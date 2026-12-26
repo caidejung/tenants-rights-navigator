@@ -70,3 +70,28 @@ test("changing a topic cancels the previous print check", async ({ page }) => {
   await expect(print).toBeEnabled()
   await expect(page).not.toHaveTitle("UNEXPECTED PRINT")
 })
+
+test("filtering referrals cancels printing the original result set", async ({ page }) => {
+  const { item } = await import("./fixture")
+  await page.route("**/api/resources", (route) =>
+    route.fulfill({ json: [item, { ...item, key: "visit", visit: "TEST LOCATION" }] }),
+  )
+  await page.goto("/#resources")
+  await expect(page.getByRole("article")).toHaveCount(2)
+  let release!: () => void
+  const hold = new Promise<void>((resolve) => {
+    release = resolve
+  })
+  await page.route("**/api/resources", async (route) => {
+    await hold
+    await route.abort()
+  })
+  const failed = page.waitForEvent("requestfailed", (r) => r.url().endsWith("/api/resources"))
+  await page.getByText("Print this summary").click()
+  await expect(page.getByText("Checking for changes…")).toBeVisible()
+  await page.getByLabel("Contact method").selectOption("visit")
+  await failed
+  release()
+  await expect(page.getByRole("article")).toHaveCount(1)
+  await expect(page.getByText("Print this summary")).toBeEnabled()
+})
