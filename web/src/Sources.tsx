@@ -1,6 +1,6 @@
 import { useText } from "./language"
 import { useEffect, useState } from "react"
-import type { Choices } from "./Choices"
+import { type Choices, LocationChoice } from "./Choices"
 import { usePublicData, type SourcePage } from "./data"
 import { External, Status } from "./ui"
 import { normalize } from "./filter"
@@ -16,7 +16,7 @@ function Entry({ page }: { page: SourcePage }) {
           ? t("Federal statute")
           : r.area.length === 7
             ? t("City office")
-            : r.issuer.includes("Judiciary")
+            : r.area.length === 2 && r.issuer.includes("Judiciary")
               ? t("State court")
               : t("Government information")}
       </p>
@@ -80,7 +80,8 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
   const query = normalize(q)
   const matches = (sources.data ?? [])
     .filter(({ reference: r, credits }) => {
-      const scope = r.area === "US" || r.area === choices.city || r.area === state
+      const scope =
+        r.area === "US" || r.area === choices.city || r.area === choices.county || r.area === state
       return (
         (all ||
           (scope &&
@@ -116,6 +117,7 @@ export function Sources({ choices, full = false }: { choices: Choices; full?: bo
       {full && (
         <>
           <Publications />
+          {!all && <LocationChoice choices={choices} />}
           <label>
             {t("Search by topic, publisher, or citation")}
             <input

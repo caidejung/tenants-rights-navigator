@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from .api import guidance, resources
 from .db import engine
-from .models import Area, CountyPart, Release
+from .models import Area, CountyPart, Issue, Release
 
 
 def snapshot(db: Session, edition: str) -> dict[str, tuple[str, tuple[str, ...]]]:
@@ -27,7 +27,13 @@ def snapshot(db: Session, edition: str) -> dict[str, tuple[str, tuple[str, ...]]
     return areas
 
 
-def report(db: Session, previous: str | None = None) -> dict[str, object]:
+def report(
+    db: Session,
+    previous: str | None = None,
+    *,
+    areas: list[str] | None = None,
+    issues: list[str] | None = None,
+) -> dict[str, object]:
     edition = db.scalar(select(Release.edition).where(Release.active))
     if not edition:
         raise ValueError("Activate a geographic edition before reporting coverage")
@@ -43,6 +49,39 @@ def report(db: Session, previous: str | None = None) -> dict[str, object]:
         published_services=len(programs),
         service_matches_by_area=Counter(code for service in programs for code in service.areas),
     )
+    if areas or issues:
+        requested = set(areas or [])
+        catalog = set(db.scalars(select(Issue.code)))
+        topics = set(issues or catalog)
+        if not requested or requested - (active.keys() | {"US"}):
+            raise ValueError("Select recognized areas or US")
+        if not topics or topics - catalog:
+            raise ValueError("Select known rental issues")
+        explanations = Counter((row.area, row.issue) for row in legal if row.claim != "procedure")
+        procedures = Counter((row.area, row.issue) for row in legal if row.claim == "procedure")
+        services = Counter(
+            (area, issue)
+            for program in programs
+            for area in program.areas
+            for issue in program.issues
+        )
+        pairs = [(area, issue) for area in sorted(requested) for issue in sorted(topics)]
+        result["pilot"] = dict(
+            planned_pairs=len(pairs),
+            with_guidance=sum(bool(explanations[p] or procedures[p]) for p in pairs),
+            with_services=sum(bool(services[p]) for p in pairs),
+            by_area={
+                area: {
+                    issue: dict(
+                        explanations=explanations[area, issue],
+                        procedures=procedures[area, issue],
+                        services=services[area, issue],
+                    )
+                    for issue in sorted(topics)
+                }
+                for area in sorted(requested)
+            },
+        )
     if previous:
         old = snapshot(db, previous)
         result["changes"] = dict(
@@ -59,6 +98,12 @@ def report(db: Session, previous: str | None = None) -> dict[str, object]:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--previous")
+    parser.add_argument("--area", action="append", help="Exact pilot area code, repeatable")
+    parser.add_argument("--issue", action="append", help="Pilot topic, defaults to all issues")
     args = parser.parse_args()
     with Session(engine()) as db:
-        print(json.dumps(report(db, args.previous), indent=2, sort_keys=True))
+        try:
+            result = report(db, args.previous, areas=args.area, issues=args.issue)
+        except ValueError as exc:
+            parser.error(str(exc))
+        print(json.dumps(result, indent=2, sort_keys=True))

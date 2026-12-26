@@ -91,3 +91,37 @@ test("a failed publication check keeps the agency index available", async ({ pag
   await expect(page.getByText(/Recent publications are unavailable/)).toBeVisible()
   await expect(page.getByText("Check the full Federal Register index")).toBeVisible()
 })
+
+test("R12 shows county references only after confirmation and removes them on correction", async ({
+  page,
+}) => {
+  await page.route("**/api/sources", (route) =>
+    route.fulfill({
+      json: ["34013", "34003"].map((area) => ({
+        reference: {
+          area,
+          title: "TEST " + area,
+          issuer: "TEST",
+          citation: "TEST",
+          url: "https://example.invalid/" + area,
+          issues: [],
+        },
+        outcome: "manual",
+      })),
+    }),
+  )
+  await page.goto("/#sources")
+  const choose = async (county: string) => {
+    await page.getByRole("button", { name: /Rental location/ }).click()
+    await page.getByLabel("State or district").selectOption("34")
+    await page.getByLabel("County or equivalent").selectOption(county)
+    await page.getByText("Apply location").click()
+  }
+  await choose("")
+  await expect(page.getByText("0 sources found")).toBeVisible()
+  await choose("34013")
+  await expect(page.getByRole("link", { name: /TEST 34013/ })).toBeVisible()
+  await choose("34003")
+  await expect(page.getByRole("link", { name: /TEST 34013/ })).toHaveCount(0)
+  await expect(page.getByRole("link", { name: /TEST 34003/ })).toBeVisible()
+})

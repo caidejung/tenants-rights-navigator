@@ -319,3 +319,26 @@ def test_revision_distinguishes_missing_and_null():
         {"path": "/old", "before": None},
         {"path": "/sources/0", "before": 1},
     ]
+
+
+def test_pilot_coverage_is_explicit_and_current(db, desk):
+    from navigator.coverage_report import report
+
+    draft(db, "test", 0, Guidance.model_validate(guide), "test")
+    publish(db, desk)
+
+    def pilot():
+        return report(db, areas=["US", "11", "US"], issues=["I17", "I17"])["pilot"]
+
+    result = pilot()
+    assert result["planned_pairs"] == 2
+    assert result["with_guidance"] == 1
+    assert result["with_services"] == 0
+    assert result["by_area"]["US"]["I17"]["explanations"] == 1
+    assert result["by_area"]["11"]["I17"]["explanations"] == 0
+    desk("duty")
+    decide(db, "guidance", "test", 1, "withdraw", "test")
+    assert pilot()["with_guidance"] == 0
+    for areas, issues in [(["34"], None), (["US"], ["I999"]), (None, ["I17"])]:
+        with pytest.raises(ValueError):
+            report(db, areas=areas, issues=issues)
