@@ -23,6 +23,10 @@
         "À qui m’adresser si mes demandes restent sans réponse ?",
         "Comment demander une date de fin des travaux ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "按时间整理报修记录、答复和未兑现的上门安排。电话报修可以记下大概日期。",
+      "questions": ["一直没人回复报修请求时可以找谁？", "怎样要求对方说明预计完工时间？"]
     }
   }
 }
