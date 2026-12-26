@@ -5,5 +5,17 @@
     "What does this clause mean in everyday terms?",
     "How can I check which version of the agreement applies?"
   ],
-  "followUp": { "if": "Did someone say you broke a rule?", "issue": "I09" }
+  "followUp": {
+    "if": "Did someone say you broke a rule?",
+    "issue": "I09"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Marca la frase que te cuesta entender y busca los anexos. Si no tienes copia, recuerda las condiciones que acordaste.",
+      "questions": [
+        "¿Cómo consigo una copia del contrato vigente?",
+        "¿Qué significa esta cláusula en mi situación?"
+      ]
+    }
+  }
 }
