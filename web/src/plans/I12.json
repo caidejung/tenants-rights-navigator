@@ -23,6 +23,10 @@
         "Quelle différence y a-t-il entre céder mon bail et sous-louer ?",
         "Comment savoir si je resterai responsable du loyer ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "想清楚自己是否打算搬回来，并查看有关转租或由他人接手的约定。",
+      "questions": ["转租和转让租约对我有什么不同影响？", "怎样确认以后是否还要承担租金？"]
     }
   }
 }
