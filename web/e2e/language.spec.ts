@@ -199,3 +199,12 @@ test("only expanded translations and worksheets accompany the main print guide",
   await expect(page.locator(".sheets details:visible")).toHaveCount(1)
   await expect(page.getByText("Month covered")).toBeVisible()
 })
+
+test("the glossary and privacy explanation follow the guide language", async ({ page }) => {
+  await page.goto("/#guide")
+  await page.locator(".language select").selectOption("fr")
+  await expect(page.locator(".guide dt")).toHaveCount(4)
+  await expect(page.getByText("Confidentialité sur cet appareil")).toBeVisible()
+  await page.locator(".language select").selectOption("zh-Hans")
+  await expect(page.getByText("本设备上的隐私")).toBeVisible()
+})

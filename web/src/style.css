@@ -742,3 +742,10 @@ nav {
     border: 1px solid ButtonText;
   }
 }
+.guide dt {
+  font-weight: 700;
+  margin-block-start: 1rem;
+}
+.guide dd {
+  margin-inline-start: 0;
+}

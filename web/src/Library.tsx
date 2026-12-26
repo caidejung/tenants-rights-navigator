@@ -1,3 +1,4 @@
+import { plans } from "./Preparation"
 import { useText } from "./language"
 import { useState } from "react"
 import { ChevronDown, Search } from "lucide-react"
@@ -115,7 +116,12 @@ export function Library({ choices }: { choices: Choices }) {
                           <p>You might search for “{topic.example}”</p>
                         </>
                       ) : (
-                        <p lang="en">{topic.description}</p>
+                        <>
+                          <p>
+                            {plans["./plans/" + topic.code + ".json"]?.localized?.[lang]?.prepare}
+                          </p>
+                          <p lang="en">{topic.description}</p>
+                        </>
                       )}
                       {choices.selected.length > 0 && !choices.selected.includes(topic.code) && (
                         <a

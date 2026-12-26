@@ -156,6 +156,32 @@ export function Guide({ changeLanguage }: { changeLanguage: (lang: Language) => 
           </li>
         ))}
       </ol>
+      <section>
+        <h2>{t("Words used in this guide")}</h2>
+        <dl>
+          <dt>{t("Service area")}</dt>
+          <dd>{t("Where a program says it offers help. Its office may be somewhere else.")}</dd>
+          <dt>{t("Eligibility")}</dt>
+          <dd>{t("The conditions a provider considers when deciding who can receive help.")}</dd>
+          <dt>{t("Citation")}</dt>
+          <dd>
+            {t("A reference to the source of a statement, often with a section or page number.")}
+          </dd>
+          <dt>{t("Jurisdiction")}</dt>
+          <dd>{t("Here, the government area connected to a rule or court process.")}</dd>
+        </dl>
+        <h2>{t("Privacy on this device")}</h2>
+        <p>
+          {t(
+            "Searches, ZIP entries, and checklist answers stay in this tab. The site requests public data from the server. A problem report sends the item, version, and reason you choose.",
+          )}
+        </p>
+        <p>
+          {t(
+            "Clear your choices on a shared device. Downloads, browser history, and information given to other sites require separate cleanup.",
+          )}
+        </p>
+      </section>
       <Sheets />
       <div className="row">
         <a className="primary" href="#navigator">

@@ -838,5 +838,43 @@
     "El archivo incluye tus temas. Borrar la sesión no elimina las descargas.",
     "Ce fichier contient vos sujets. Effacer la session laisse les fichiers téléchargés sur cet appareil.",
     "文件包含所选问题。清除会话不会删除已下载的文件。"
+  ],
+  "Words used in this guide": ["Palabras de esta guía", "Vocabulaire du guide", "指南用语"],
+  "Where a program says it offers help. Its office may be somewhere else.": [
+    "Dónde ofrece ayuda un programa. Su oficina puede estar en otro lugar.",
+    "Territoire où un programme propose son aide. Son bureau peut être ailleurs.",
+    "项目提供帮助的地区，可能与办公室所在地不同。"
+  ],
+  "The conditions a provider considers when deciding who can receive help.": [
+    "Condiciones que considera el proveedor para decidir quién recibe ayuda.",
+    "Conditions prises en compte pour déterminer qui peut obtenir de l’aide.",
+    "机构决定谁可获得援助时考虑的条件。"
+  ],
+  "Citation": ["Referencia", "Référence", "引文"],
+  "A reference to the source of a statement, often with a section or page number.": [
+    "Indica la fuente de una afirmación, a menudo con la sección o página.",
+    "Indication de la source, souvent avec une section ou une page.",
+    "说明信息出处，通常标明条款或页码。"
+  ],
+  "Jurisdiction": ["Jurisdicción", "Territoire de compétence", "管辖范围"],
+  "Here, the government area connected to a rule or court process.": [
+    "Aquí, el territorio asociado con una norma o trámite judicial.",
+    "Ici, le territoire associé à une règle ou à une procédure judiciaire.",
+    "这里指与某项规定或法院程序相关的行政区域。"
+  ],
+  "Privacy on this device": [
+    "Privacidad en este dispositivo",
+    "Confidentialité sur cet appareil",
+    "本设备上的隐私"
+  ],
+  "Searches, ZIP entries, and checklist answers stay in this tab. The site requests public data from the server. A problem report sends the item, version, and reason you choose.": [
+    "Las búsquedas, el código postal y las respuestas quedan en esta pestaña. El sitio solicita datos públicos al servidor. Al informar de un error se envían el elemento, la versión y el motivo elegido.",
+    "Les recherches, le code postal et les réponses restent dans cet onglet. Le site demande les données publiques au serveur. Un signalement transmet la fiche, la version et le motif choisi.",
+    "搜索、邮编和清单答案保留在本标签页。网站向服务器请求公开数据。提交问题报告会发送条目、版本和所选原因。"
+  ],
+  "Clear your choices on a shared device. Downloads, browser history, and information given to other sites require separate cleanup.": [
+    "En un dispositivo compartido, borra tus selecciones. El historial, las descargas y los datos enviados a otros sitios se gestionan por separado.",
+    "Sur un appareil partagé, effacez vos choix. Gérez séparément les téléchargements, l’historique et les données fournies à d’autres sites.",
+    "在共用设备上请清除选择。下载、浏览记录和提交给其他网站的信息需要另行处理。"
   ]
 }
