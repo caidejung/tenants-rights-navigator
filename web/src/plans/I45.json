@@ -16,6 +16,13 @@
         "¿Cómo podemos presentar una solicitud conjunta?",
         "¿Quién puede orientarnos sobre la organización de inquilinos?"
       ]
+    },
+    "fr": {
+      "prepare": "Définissez ensemble les problèmes et les solutions souhaitées. Demandez la permission avant de partager des noms.",
+      "questions": [
+        "Comment transmettre une demande collective ?",
+        "Qui peut conseiller un groupe de locataires ?"
+      ]
     }
   }
 }
