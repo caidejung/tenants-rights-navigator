@@ -16,6 +16,13 @@
         "¿Qué reglas locales se aplican a las visitas del propietario?",
         "¿Cómo solicito que acuerden conmigo las próximas visitas?"
       ]
+    },
+    "fr": {
+      "prepare": "Relevez les dates des visites, les motifs donnés et le moment où vous avez été prévenu.",
+      "questions": [
+        "Quelles règles locales concernent les visites du propriétaire ?",
+        "Comment convenir des horaires des prochaines visites ?"
+      ]
     }
   }
 }
