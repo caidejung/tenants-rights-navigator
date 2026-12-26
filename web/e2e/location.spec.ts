@@ -113,3 +113,19 @@ test("place search accepts the state before the county", async ({ page }) => {
     await expect(page.getByRole("button", { name: "Essex County, Massachusetts" })).toHaveCount(0)
   }
 })
+
+test("tenants can reach later place matches and narrow a new search", async ({ page }) => {
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  await page.getByText("Find a city or county by name").click()
+  const search = page.getByRole("searchbox")
+  await search.fill("county")
+  await page.getByRole("button", { name: "Next places" }).click()
+  await expect(page.getByText(/Results 13–24/)).toBeVisible()
+  await page.getByRole("button", { name: "Previous places" }).click()
+  await expect(page.getByText(/Results 1–12/)).toBeVisible()
+  await page.getByRole("button", { name: "Next places" }).click()
+  await search.fill("NJ Essex")
+  await expect(page.getByRole("button", { name: "Essex County, New Jersey" })).toBeVisible()
+  await expect(page.getByRole("button", { name: "Next places" })).toHaveCount(0)
+})

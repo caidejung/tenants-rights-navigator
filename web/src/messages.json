@@ -784,11 +784,6 @@
     "résultats. Choisissez le lieu et confirmez.",
     "个结果。请选择并确认地区。"
   ],
-  "Showing the first 12. Add more letters to narrow results.": [
-    "Se muestran los primeros 12. Escribe más letras para reducir la lista.",
-    "Les 12 premiers sont affichés. Précisez votre recherche.",
-    "显示前 12 个结果。请继续输入以缩小范围。"
-  ],
   "Use state only": ["Usar solo el estado", "Utiliser seulement l’État", "仅选择州"],
   "Suggestions use 2020 Census ZIP areas. Confirm where you rented.": [
     "Sugerencias basadas en zonas postales del censo de 2020. Confirma dónde alquilaste.",
@@ -799,5 +794,8 @@
     "Cambiaron los datos de ubicación. Recarga la página o elige manualmente.",
     "Les lieux ont changé. Actualisez la page ou choisissez manuellement.",
     "地区数据已更改，请刷新页面或手动选择。"
-  ]
+  ],
+  "Previous places": ["Lugares anteriores", "Lieux précédents", "上一组地点"],
+  "Next places": ["Lugares siguientes", "Lieux suivants", "下一组地点"],
+  "Results": ["Resultados", "Résultats", "结果"]
 }

@@ -14,6 +14,8 @@ export function AreaSearch({
 }) {
   const { t } = useText()
   const [query, setQuery] = useState("")
+  const [offset, setOffset] = useState(0)
+  const pageSize = 12
   const phrase = normalize(query)
   const index = useMemo(() => {
     const states = new Map(areas.filter((a) => !a.state).map((a) => [a.code, a]))
@@ -57,7 +59,10 @@ export function AreaSearch({
           type="search"
           autoComplete="off"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => {
+            setOffset(0)
+            setQuery(e.target.value)
+          }}
           aria-describedby="place-help"
         />
       </label>
@@ -69,11 +74,15 @@ export function AreaSearch({
           : matches.length
             ? matches.length + " " + t("matches. Choose a place, then apply your location.")
             : t("No matches. Try a shorter name or use the lists below.")}{" "}
-        {matches.length > 12 && t("Showing the first 12. Add more letters to narrow results.")}
+        {matches.length > pageSize && (
+          <>
+            {t("Results")} {offset + 1}–{Math.min(offset + pageSize, matches.length)}
+          </>
+        )}
       </p>
       {matches.length > 0 && (
         <ul>
-          {matches.slice(0, 12).map(({ code, label }) => (
+          {matches.slice(offset, offset + pageSize).map(({ code, label }) => (
             <li key={code}>
               <button
                 className="text-link"
@@ -87,6 +96,7 @@ export function AreaSearch({
                   const details = e.currentTarget.closest("details")!
                   details.open = false
                   details.querySelector("summary")?.focus()
+                  setOffset(0)
                   setQuery("")
                 }}
               >
@@ -95,6 +105,24 @@ export function AreaSearch({
             </li>
           ))}
         </ul>
+      )}
+      {matches.length > pageSize && (
+        <div>
+          <button
+            type="button"
+            disabled={offset === 0}
+            onClick={() => setOffset(offset - pageSize)}
+          >
+            {t("Previous places")}
+          </button>
+          <button
+            type="button"
+            disabled={offset + pageSize >= matches.length}
+            onClick={() => setOffset(offset + pageSize)}
+          >
+            {t("Next places")}
+          </button>
+        </div>
       )}
     </details>
   )
