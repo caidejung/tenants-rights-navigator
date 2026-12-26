@@ -129,3 +129,21 @@ test("tenants can reach later place matches and narrow a new search", async ({ p
   await expect(page.getByRole("button", { name: "Essex County, New Jersey" })).toBeVisible()
   await expect(page.getByRole("button", { name: "Next places" })).toHaveCount(0)
 })
+
+test("ZIP plus four uses the five-digit area without transmitting the extension", async ({
+  page,
+}) => {
+  const requests: string[] = []
+  page.on("request", (r) => requests.push(r.url() + (r.postData() ?? "")))
+  await page.goto("/")
+  await page.getByRole("button", { name: /Rental location/ }).click()
+  const zip = page.getByLabel("ZIP code", { exact: true })
+  for (const value of ["07102-6789", "071026789"]) {
+    await zip.fill(value)
+    await expect(zip).toHaveAttribute("aria-invalid", "false")
+    await expect(
+      page.getByRole("button", { name: "Newark city, Essex County, New Jersey" }),
+    ).toBeVisible()
+  }
+  expect(requests.join(" ")).not.toMatch(/07102|6789/)
+})
