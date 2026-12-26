@@ -16,6 +16,13 @@
         "¿Cómo pido una revisión de las zonas comunes?",
         "¿Qué debo preguntar antes de una visita de control de plagas?"
       ]
+    },
+    "fr": {
+      "prepare": "Indiquez les pièces touchées, les dates où vous avez vu des nuisibles et les traitements déjà effectués.",
+      "questions": [
+        "Comment demander une inspection des parties communes ?",
+        "Que faut-il prévoir avant une intervention contre les nuisibles ?"
+      ]
     }
   }
 }
