@@ -5,5 +5,17 @@
     "Can we arrange a confidential way to discuss unwanted contact?",
     "What options can I explore without contacting the landlord myself?"
   ],
-  "followUp": { "if": "Did the pressure start after a complaint?", "issue": "I43" }
+  "followUp": {
+    "if": "Did the pressure start after a complaint?",
+    "issue": "I43"
+  },
+  "localized": {
+    "es": {
+      "prepare": "Piensa en una forma segura de pedir ayuda. Si puedes, recuerda las palabras usadas y cuándo ocurrieron las amenazas.",
+      "questions": [
+        "¿Dónde puedo hablar de las amenazas de forma confidencial?",
+        "¿Cómo puedo comunicarme sin reunirme a solas con el dueño?"
+      ]
+    }
+  }
 }
