@@ -23,6 +23,10 @@
         "Comment retrouver la version du bail qui me concerne ?",
         "Quel effet cette clause peut-elle avoir sur ma location ?"
       ]
+    },
+    "zh-Hans": {
+      "prepare": "标出读不懂的条款并找出附件。如果没有租约副本，请回想当时约定的条件。",
+      "questions": ["怎样取得目前有效的租约副本？", "这项条款对我的租住情况有什么影响？"]
     }
   }
 }
